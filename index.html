@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Diecast Radar UK</title>
+
+    <!-- PWA Manifest & Mobile App Meta Tags -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#050510">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Diecast Radar">
     
     <!-- Tailwind CSS for Styling -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -99,7 +106,7 @@
             </div>
             
             <div class="flex items-center gap-2.5">
-                <button id="garage-btn" class="text-slate-400 hover:text-radar-cyan transition flex flex-col items-center" onclick="openGarageModal()">
+                <button id="garage-btn" class="text-slate-400 hover:text-radar-cyan transition flex flex-col items-center" onclick="openGarageModal()" title="My Garage ISO">
                     <i class="fas fa-warehouse text-sm"></i>
                 </button>
                 <div id="user-profile" class="hidden items-center gap-1.5 bg-black/40 px-2.5 py-1.5 rounded-full border border-slate-800">
@@ -118,6 +125,24 @@
             </div>
         </div>
     </header>
+
+    <!-- PWA Install Banner (Hidden until supported browser triggers install prompt) -->
+    <div id="pwa-install-banner" class="hidden bg-radar-cyan/10 border-b border-radar-cyan/30">
+        <div class="max-w-md mx-auto px-4 py-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs text-slate-200">
+                <i class="fas fa-mobile-alt text-radar-cyan"></i>
+                <span>Install <strong class="text-white">Diecast Radar</strong> to your home screen</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button id="pwa-install-btn" type="button" class="bg-radar-cyan text-black text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md hover:bg-green-400 transition">
+                    Install
+                </button>
+                <button id="pwa-dismiss-btn" type="button" class="text-slate-400 hover:text-white px-1.5 py-1 text-xs" title="Dismiss">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- Main Content Area -->
     <main class="max-w-md mx-auto w-full px-4 pt-4 pb-24 space-y-4 custom-scrollbar">
@@ -200,23 +225,35 @@
         </button>
     </div>
 
-    <!-- TRANSMIT INTEL MODAL -->
+    <!-- TRANSMIT / EDIT INTEL MODAL -->
     <div id="report-modal" class="fixed inset-0 bg-black/90 z-[100] hidden items-end sm:items-center justify-center backdrop-blur-sm">
-        <div class="bg-radar-panel w-full max-w-md rounded-t-2xl sm:rounded-2xl border border-slate-800 p-5 transform transition-transform translate-y-full" id="modal-content">
+        <div class="bg-radar-panel w-full max-w-md rounded-t-2xl sm:rounded-2xl border border-slate-800 p-5 transform transition-transform translate-y-full max-h-[90vh] overflow-y-auto custom-scrollbar" id="modal-content">
             <div class="flex justify-between items-center mb-5">
-                <h2 class="text-lg font-bold text-white uppercase tracking-wider"><i class="fas fa-satellite-dish text-radar-cyan mr-2"></i> Transmit Intel</h2>
+                <h2 id="report-modal-title" class="text-lg font-bold text-white uppercase tracking-wider"><i class="fas fa-satellite-dish text-radar-cyan mr-2"></i> Transmit Intel</h2>
                 <button onclick="closeModal()" class="text-slate-400 hover:text-white bg-slate-800 rounded-full w-8 h-8 flex items-center justify-center transition">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
             <form id="report-form" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-400 mb-1.5 tracking-wider uppercase">Store Location</label>
+                    <label class="block text-xs font-bold text-slate-400 mb-1.5 tracking-wider uppercase">Store &amp; Town / City</label>
                     <div class="relative">
                         <i class="fas fa-store absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500"></i>
                         <input type="text" id="store-name" required placeholder="e.g. Smyths Toys, Manchester" class="w-full bg-black border border-slate-700 rounded-lg py-2.5 pl-10 pr-3 text-white text-sm focus:border-radar-cyan focus:ring-1 focus:ring-radar-cyan outline-none transition">
                     </div>
                 </div>
+
+                <!-- Map Pin Privacy Toggle -->
+                <div class="bg-black/50 border border-slate-800 rounded-lg p-3">
+                    <label class="flex items-start gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" id="use-live-gps" class="mt-0.5 accent-green-500 w-4 h-4 rounded cursor-pointer">
+                        <div>
+                            <span class="text-xs font-bold text-slate-200 block">I'm at the store right now (Use Live GPS)</span>
+                            <span class="text-[10px] text-slate-400 leading-snug block mt-0.5">Leave unchecked to protect your privacy — we'll automatically pin the store/town you typed instead of your current location.</span>
+                        </div>
+                    </label>
+                </div>
+
                 <div>
                     <label class="block text-xs font-bold text-slate-400 mb-1.5 tracking-wider uppercase">What's on the pegs?</label>
                     <textarea id="car-details" required placeholder="e.g. 2027 A Case just dropped, loads of Mainlines..." rows="3" class="w-full bg-black border border-slate-700 rounded-lg py-2.5 px-3 text-white text-sm focus:border-radar-cyan focus:ring-1 focus:ring-radar-cyan outline-none transition custom-scrollbar"></textarea>
@@ -238,7 +275,7 @@
                 </div>
                 <div class="flex gap-3 pt-2">
                     <button type="button" class="flex-1 bg-black border border-slate-700 text-slate-300 py-3 rounded-lg font-bold text-xs tracking-wider uppercase hover:bg-slate-800 transition" onclick="closeModal()">Abort</button>
-                    <button type="submit" class="flex-1 bg-radar-cyan text-black py-3 rounded-lg font-bold text-xs tracking-wider uppercase shadow-[0_0_15px_rgba(34,197,94,0.3)] hover:bg-green-400 transition flex items-center justify-center gap-2">
+                    <button type="submit" id="report-submit-btn" class="flex-1 bg-radar-cyan text-black py-3 rounded-lg font-bold text-xs tracking-wider uppercase shadow-[0_0_15px_rgba(34,197,94,0.3)] hover:bg-green-400 transition flex items-center justify-center gap-2">
                         <i class="fas fa-paper-plane"></i> Transmit
                     </button>
                 </div>
@@ -252,6 +289,16 @@
             <div class="flex justify-between items-center mb-4 border-b border-slate-800 pb-3">
                 <h2 class="text-lg font-bold text-white uppercase tracking-wider"><i class="fas fa-warehouse text-radar-cyan mr-2"></i> My Garage ISO</h2>
                 <button onclick="closeGarageModal()" class="text-slate-400 hover:text-white transition"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            <div id="garage-rank-banner" class="hidden mb-4 bg-black/50 border border-slate-800 rounded-lg p-3 flex items-center justify-between">
+                <div>
+                    <div class="text-[10px] text-slate-400 uppercase tracking-wider font-mono">Your Hunter Rank</div>
+                    <div id="garage-rank-title" class="text-sm font-bold text-white mt-0.5"></div>
+                </div>
+                <div class="text-right">
+                    <div id="garage-rank-points" class="text-sm font-bold text-radar-cyan font-mono"></div>
+                    <div class="text-[10px] text-slate-500 uppercase">Intel Pts</div>
+                </div>
             </div>
             <p class="text-xs text-slate-400 mb-4 leading-relaxed">List your Top 5 most wanted cars. Slot #1 is your <span class="text-radar-cyan font-bold">Top Grail</span> and will attach to your radar posts to let the community know what to look out for!</p>
             <form id="garage-form" class="space-y-3">
@@ -296,8 +343,16 @@
     <!-- Firebase SDKs -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, limit, serverTimestamp, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-        import { getAuth, signInWithPopup, signInWithRedirect, getRedirectResult, setPersistence, browserLocalPersistence, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import {
+            getFirestore, collection, addDoc, onSnapshot, query, orderBy, limit,
+            serverTimestamp, doc, getDoc, setDoc, updateDoc, deleteDoc,
+            arrayUnion, arrayRemove, increment
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import {
+            getAuth, signInWithPopup, signInWithRedirect, getRedirectResult,
+            setPersistence, browserLocalPersistence, GoogleAuthProvider,
+            onAuthStateChanged, signOut
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         // ==========================================
         // PASTE YOUR FIREBASE CONFIG KEYS BELOW
@@ -318,12 +373,60 @@
         let map, markers = [];
         let uploadedBase64Image = null;
         let allReports = [];
+        let hunterScores = {};
+        let editingReportId = null;
+        let deferredInstallPrompt = null;
 
         const loginBtn = document.getElementById('login-btn');
         const logoutBtn = document.getElementById('logout-btn');
         const profileDiv = document.getElementById('user-profile');
 
-        // Always attach Login & Logout listeners so buttons never feel dead
+        // ==========================================
+        // 1. PWA SERVICE WORKER & INSTALL BANNER
+        // ==========================================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(err => {
+                    console.warn('Service Worker registration skipped:', err);
+                });
+            });
+        }
+
+        const pwaBanner = document.getElementById('pwa-install-banner');
+        const pwaInstallBtn = document.getElementById('pwa-install-btn');
+        const pwaDismissBtn = document.getElementById('pwa-dismiss-btn');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            if (!sessionStorage.getItem('pwa_dismissed')) {
+                pwaBanner.classList.remove('hidden');
+            }
+        });
+
+        pwaInstallBtn.addEventListener('click', async () => {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            const { outcome } = await deferredInstallPrompt.userChoice;
+            if (outcome === 'accepted') {
+                pwaBanner.classList.add('hidden');
+            }
+            deferredInstallPrompt = null;
+        });
+
+        pwaDismissBtn.addEventListener('click', () => {
+            pwaBanner.classList.add('hidden');
+            sessionStorage.setItem('pwa_dismissed', 'true');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            pwaBanner.classList.add('hidden');
+            deferredInstallPrompt = null;
+        });
+
+        // ==========================================
+        // 2. LOGIN & LOGOUT HANDLERS
+        // ==========================================
         loginBtn.addEventListener('click', async () => {
             if (!auth) {
                 alert("Firebase is not connected yet. Please paste your Firebase config keys into index.html on GitHub.");
@@ -335,7 +438,6 @@
             } catch (err) {
                 console.warn("Popup login error:", err.code, err.message);
                 if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment' || err.code === 'auth/cancelled-popup-request') {
-                    // Mobile browser blocked the popup — seamlessly switch to redirect login
                     try {
                         await signInWithRedirect(auth, provider);
                     } catch (redirErr) {
@@ -418,10 +520,8 @@
                     const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || 'Hunter')}&background=0b1120&color=22c55e`;
                     document.getElementById('user-avatar').src = user.photoURL || fallbackAvatar;
 
-                    // Load saved Radar Call Sign from local storage first for instant display
                     let savedCallsign = localStorage.getItem(`radar_username_${user.uid}`);
 
-                    // Also check Firestore so the Radar Call Sign syncs across devices
                     if (!savedCallsign && db) {
                         try {
                             const userSnap = await getDoc(doc(db, "users", user.uid));
@@ -449,7 +549,73 @@
                     profileDiv.classList.add('hidden');
                     profileDiv.classList.remove('flex');
                 }
+                // Re-render feed so Edit/Delete & Vouch states update immediately on login/logout
+                renderFeed(document.getElementById('search-input').value);
             });
+        }
+
+        // ==========================================
+        // 3. HUNTER RANK SYSTEM
+        // ==========================================
+        function computeHunterScores() {
+            const scores = {};
+            allReports.forEach(r => {
+                const key = r.userId || r.user || 'Anonymous Hunter';
+                if (!scores[key]) scores[key] = 0;
+                scores[key] += 10; // +10 pts per stock report
+                if (r.image) scores[key] += 5; // +5 bonus pts for photo verification
+                scores[key] += (r.vouches || 0) * 5; // +5 pts per 🔥 Thanks received
+            });
+            hunterScores = scores;
+        }
+
+        function getHunterRank(points) {
+            if (points >= 200) return { title: 'Master Hunter', icon: '🏆', classes: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40' };
+            if (points >= 100) return { title: 'Elite Recon', icon: '🛰️', classes: 'bg-purple-500/20 text-purple-300 border-purple-500/40' };
+            if (points >= 50) return { title: 'Peg Veteran', icon: '⚡', classes: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40' };
+            if (points >= 20) return { title: 'Peg Hunter', icon: '🎯', classes: 'bg-radar-cyan/15 text-radar-cyan border-radar-cyan/30' };
+            return { title: 'Rookie Spotter', icon: '🔰', classes: 'bg-slate-800 text-slate-400 border-slate-700' };
+        }
+
+        // ==========================================
+        // 4. PRIVACY-FIRST STORE GEOCODING
+        // ==========================================
+        async function geocodeStoreLocation(storeText) {
+            const queryNominatim = async (q) => {
+                const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=gb&limit=1&q=${encodeURIComponent(q)}`;
+                const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+                if (!res.ok) return null;
+                const data = await res.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
+                }
+                return null;
+            };
+
+            try {
+                // Attempt 1: Full store + town text (e.g. "Smyths Toys, Manchester")
+                let coords = await queryNominatim(storeText);
+                if (coords) return coords;
+
+                // Attempt 2: Fallback to town/city after the last comma
+                if (storeText.includes(',')) {
+                    const townPart = storeText.split(',').pop().trim();
+                    if (townPart.length >= 2) {
+                        coords = await queryNominatim(townPart);
+                        if (coords) return coords;
+                    }
+                }
+
+                // Attempt 3: Fallback to last 2 words (e.g. "Aldi Bootle" -> "Bootle")
+                const words = storeText.trim().split(/\s+/);
+                if (words.length > 1) {
+                    coords = await queryNominatim(words[words.length - 1]);
+                    if (coords) return coords;
+                }
+            } catch (err) {
+                console.warn("Store geocoding failed:", err);
+            }
+            return null;
         }
 
         // Tab Switching
@@ -477,10 +643,36 @@
             }
         }
 
-        // Report Stock Modal Controls
-        window.openModal = function() {
+        // Report Stock Modal Controls (Create & Edit)
+        window.openModal = function(reportToEdit = null) {
             const modal = document.getElementById('report-modal');
             const content = document.getElementById('modal-content');
+            const titleEl = document.getElementById('report-modal-title');
+            const submitBtn = document.getElementById('report-submit-btn');
+
+            if (reportToEdit) {
+                editingReportId = reportToEdit.id;
+                titleEl.innerHTML = '<i class="fas fa-pen text-radar-cyan mr-2"></i> Edit Intel';
+                submitBtn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
+                document.getElementById('store-name').value = reportToEdit.store || '';
+                document.getElementById('car-details').value = reportToEdit.details || '';
+                document.getElementById('use-live-gps').checked = false;
+
+                if (reportToEdit.image) {
+                    uploadedBase64Image = reportToEdit.image;
+                    document.getElementById('image-preview').src = reportToEdit.image;
+                    document.getElementById('image-preview-container').style.display = 'block';
+                } else {
+                    window.removePhoto();
+                }
+            } else {
+                editingReportId = null;
+                titleEl.innerHTML = '<i class="fas fa-satellite-dish text-radar-cyan mr-2"></i> Transmit Intel';
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Transmit';
+                document.getElementById('report-form').reset();
+                window.removePhoto();
+            }
+
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             setTimeout(() => content.classList.remove('translate-y-full'), 10);
@@ -494,6 +686,7 @@
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
                 document.getElementById('report-form').reset();
+                editingReportId = null;
                 window.removePhoto();
             }, 300);
         }
@@ -502,6 +695,16 @@
         window.openGarageModal = function() {
             for (let i = 1; i <= 5; i++) {
                 document.getElementById(`iso-${i}`).value = localStorage.getItem(`iso-${i}`) || '';
+            }
+            const rankBanner = document.getElementById('garage-rank-banner');
+            if (currentUser) {
+                const pts = hunterScores[currentUser.uid] || 0;
+                const rank = getHunterRank(pts);
+                document.getElementById('garage-rank-title').textContent = `${rank.icon} ${rank.title}`;
+                document.getElementById('garage-rank-points').textContent = `${pts} PTS`;
+                rankBanner.classList.remove('hidden');
+            } else {
+                rankBanner.classList.add('hidden');
             }
             const modal = document.getElementById('garage-modal');
             modal.classList.remove('hidden');
@@ -649,7 +852,9 @@
             });
         }
 
-        // Transmit Intel Form Submission
+        // ==========================================
+        // 5. CREATE, EDIT, DELETE & VOUCH ACTIONS
+        // ==========================================
         document.getElementById('report-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!db) { closeModal(); return; }
@@ -657,43 +862,119 @@
                 window.openCallsignModal(true);
                 return;
             }
-            const btn = e.submitter;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Transmitting...';
+
+            const btn = document.getElementById('report-submit-btn');
+            const storeText = document.getElementById('store-name').value.trim();
+            const detailsText = document.getElementById('car-details').value.trim();
+            const useLiveGps = document.getElementById('use-live-gps').checked;
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Pinning Store...';
+
             try {
                 let coords = null;
-                if ("geolocation" in navigator) {
+                if (useLiveGps && "geolocation" in navigator) {
                     coords = await new Promise((res) => navigator.geolocation.getCurrentPosition(
                         p => res({ lat: p.coords.latitude, lng: p.coords.longitude }),
                         () => res(null),
                         { timeout: 5000 }
                     ));
                 }
-                await addDoc(collection(db, "reports"), {
-                    store: document.getElementById('store-name').value.trim(),
-                    details: document.getElementById('car-details').value.trim(),
-                    timestamp: serverTimestamp(),
-                    user: currentCallsign || 'Anonymous Hunter',
-                    avatar: currentUser ? currentUser.photoURL : null,
-                    image: uploadedBase64Image,
-                    grail: localStorage.getItem('iso-1') || null,
-                    location: coords
-                });
+                // Default (or GPS fallback): Geocode the store/town text to protect user privacy
+                if (!coords) {
+                    coords = await geocodeStoreLocation(storeText);
+                }
+
+                if (editingReportId) {
+                    const updatePayload = {
+                        store: storeText,
+                        details: detailsText,
+                        image: uploadedBase64Image,
+                        editedAt: serverTimestamp()
+                    };
+                    if (coords) updatePayload.location = coords;
+                    await updateDoc(doc(db, "reports", editingReportId), updatePayload);
+                } else {
+                    await addDoc(collection(db, "reports"), {
+                        store: storeText,
+                        details: detailsText,
+                        timestamp: serverTimestamp(),
+                        user: currentCallsign || 'Anonymous Hunter',
+                        userId: currentUser ? currentUser.uid : null,
+                        avatar: currentUser ? currentUser.photoURL : null,
+                        image: uploadedBase64Image,
+                        grail: localStorage.getItem('iso-1') || null,
+                        location: coords,
+                        vouches: 0,
+                        vouchedBy: []
+                    });
+                }
                 closeModal();
             } catch (error) {
                 console.error("Transmit failed:", error);
+                alert("Could not save report: " + error.message);
             } finally {
-                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Transmit';
+                btn.disabled = false;
+                btn.innerHTML = editingReportId
+                    ? '<i class="fas fa-save"></i> Save Changes'
+                    : '<i class="fas fa-paper-plane"></i> Transmit';
             }
         });
 
+        window.editReport = function(reportId) {
+            const report = allReports.find(r => r.id === reportId);
+            if (!report) return;
+            window.openModal(report);
+        }
+
+        window.deleteReport = async function(reportId) {
+            if (!db || !currentUser) return;
+            if (!confirm("Delete this radar report permanently?")) return;
+            try {
+                await deleteDoc(doc(db, "reports", reportId));
+            } catch (err) {
+                console.error("Delete failed:", err);
+                alert("Could not delete post: " + err.message);
+            }
+        }
+
+        window.toggleVouch = async function(reportId) {
+            if (!db) return;
+            if (!currentUser) {
+                alert("Please log in to give a 🔥 Thanks to fellow hunters!");
+                return;
+            }
+            const report = allReports.find(r => r.id === reportId);
+            if (!report) return;
+
+            if (report.userId && report.userId === currentUser.uid) {
+                alert("You can't vouch your own post — let other hunters thank you!");
+                return;
+            }
+
+            const vouchedBy = Array.isArray(report.vouchedBy) ? report.vouchedBy : [];
+            const alreadyVouched = vouchedBy.includes(currentUser.uid);
+
+            try {
+                await updateDoc(doc(db, "reports", reportId), {
+                    vouchedBy: alreadyVouched ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid),
+                    vouches: increment(alreadyVouched ? -1 : 1)
+                });
+            } catch (err) {
+                console.error("Vouch failed:", err);
+                alert("Could not update Thanks: " + err.message);
+            }
+        }
+
         // Live Feed Listener & Rendering
         function loadFeed() {
-            const q = query(collection(db, "reports"), orderBy("timestamp", "desc"), limit(25));
+            const q = query(collection(db, "reports"), orderBy("timestamp", "desc"), limit(50));
             onSnapshot(q, (snapshot) => {
                 allReports = [];
                 snapshot.forEach((docSnap) => {
-                    allReports.push(docSnap.data());
+                    allReports.push({ id: docSnap.id, ...docSnap.data() });
                 });
+                computeHunterScores();
                 renderFeed(document.getElementById('search-input').value);
                 if (map) window.refreshMapMarkers();
             });
@@ -718,6 +999,7 @@
 
             filtered.forEach(data => {
                 const timeString = data.timestamp ? timeAgo(data.timestamp.toDate()) : 'Just now';
+                const editedBadge = data.editedAt ? ' <span class="text-slate-500 italic">(edited)</span>' : '';
                 const avatarUrl = data.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(data.user || 'Hunter')}&background=0b1120&color=22c55e`;
                 const storeText = data.store || 'Unknown Store';
                 const detailsText = data.details || '';
@@ -727,22 +1009,36 @@
                 const nearestStoreUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(brandWord + ' near me')}`;
                 const ebayUrl = `https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent(detailsText)}&LH_Sold=1&LH_Complete=1`;
 
+                // Hunter Rank calculation
+                const scoreKey = data.userId || data.user || 'Anonymous Hunter';
+                const rank = getHunterRank(hunterScores[scoreKey] || 0);
+
+                // Ownership & Vouch state
+                const isOwner = Boolean(currentUser && data.userId && data.userId === currentUser.uid);
+                const vouchCount = Math.max(0, data.vouches || 0);
+                const hasVouched = Boolean(currentUser && Array.isArray(data.vouchedBy) && data.vouchedBy.includes(currentUser.uid));
+
                 const card = document.createElement('div');
                 card.className = "bg-radar-panel border border-slate-800 rounded-xl p-4 shadow-lg space-y-3";
                 card.innerHTML = `
                     <div class="flex items-start justify-between gap-2">
-                        <div class="flex items-center gap-2.5">
-                            <img src="${avatarUrl}" alt="Avatar" class="w-8 h-8 rounded-full border border-radar-cyan/40 object-cover">
-                            <div>
-                                <div class="text-xs font-bold text-white flex items-center gap-1.5">
-                                    <span>${escapeHtml(data.user || 'Anonymous Hunter')}</span>
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <img src="${avatarUrl}" alt="Avatar" class="w-8 h-8 rounded-full border border-radar-cyan/40 object-cover shrink-0">
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold text-white flex items-center flex-wrap gap-1.5">
+                                    <span class="truncate max-w-[130px]">${escapeHtml(data.user || 'Anonymous Hunter')}</span>
+                                    <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider border ${rank.classes}">
+                                        ${rank.icon} ${rank.title}
+                                    </span>
                                 </div>
-                                <div class="text-[10px] text-slate-400 font-mono">${timeString}</div>
+                                <div class="text-[10px] text-slate-400 font-mono">${timeString}${editedBadge}</div>
                             </div>
                         </div>
-                        <a href="${exactStoreUrl}" target="_blank" class="text-right group">
-                            <span class="inline-flex items-center gap-1 bg-radar-cyan/10 text-radar-cyan border border-radar-cyan/30 px-2.5 py-1 rounded-full text-[11px] font-bold group-hover:bg-radar-cyan group-hover:text-black transition">
-                                <i class="fas fa-store text-[10px]"></i> ${escapeHtml(storeText)} <i class="fas fa-external-link-alt text-[9px] ml-0.5"></i>
+                        <a href="${exactStoreUrl}" target="_blank" class="text-right group shrink-0 max-w-[44%]">
+                            <span class="inline-flex items-center gap-1 bg-radar-cyan/10 text-radar-cyan border border-radar-cyan/30 px-2.5 py-1 rounded-full text-[11px] font-bold group-hover:bg-radar-cyan group-hover:text-black transition max-w-full">
+                                <i class="fas fa-store text-[10px] shrink-0"></i>
+                                <span class="truncate">${escapeHtml(storeText)}</span>
+                                <i class="fas fa-external-link-alt text-[9px] ml-0.5 shrink-0"></i>
                             </span>
                         </a>
                     </div>
@@ -760,6 +1056,26 @@
                             <img src="${data.image}" alt="Stock Photo" class="w-full max-h-64 object-cover">
                         </div>` : ''}
 
+                    <!-- Vouch / Thanks + Owner Edit/Delete Bar -->
+                    <div class="flex items-center justify-between pt-1">
+                        <button type="button" onclick="toggleVouch('${data.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider transition border ${hasVouched ? 'bg-orange-500/20 text-orange-400 border-orange-500/50 shadow-[0_0_10px_rgba(249,115,22,0.2)]' : 'bg-black/50 text-slate-300 border-slate-700 hover:border-orange-500/40 hover:text-orange-400'}">
+                            <span>🔥</span>
+                            <span>Thanks</span>
+                            <span class="font-mono ${hasVouched ? 'text-orange-300' : 'text-slate-400'}">${vouchCount}</span>
+                        </button>
+
+                        ${isOwner ? `
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="editReport('${data.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-slate-800/80 text-slate-300 hover:text-radar-cyan hover:border-radar-cyan/40 border border-slate-700 transition" title="Edit Post">
+                                    <i class="fas fa-pen"></i> Edit
+                                </button>
+                                <button type="button" onclick="deleteReport('${data.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-red-950/50 text-red-400 hover:bg-red-900/60 border border-red-800/50 transition" title="Delete Post">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>` : ''}
+                    </div>
+
+                    <!-- Action Buttons: eBay & Nearest Store -->
                     <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800/80">
                         <a href="${ebayUrl}" target="_blank" class="flex items-center justify-center gap-1.5 bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/30 py-2 px-3 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">
                             <i class="fas fa-tags"></i> Check eBay Prices
