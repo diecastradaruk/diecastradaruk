@@ -91,6 +91,14 @@
 </head>
 <body class="antialiased selection:bg-radar-cyan selection:text-black">
 
+    <!-- In-App Toast Notification Banner -->
+    <div id="radar-toast" class="fixed top-16 left-1/2 transform -translate-x-1/2 z-[150] w-[92%] max-w-md hidden">
+        <div id="radar-toast-inner" class="bg-radar-panel border border-radar-cyan/50 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5">
+            <i id="radar-toast-icon" class="fas fa-info-circle text-radar-cyan shrink-0"></i>
+            <span id="radar-toast-msg" class="leading-snug"></span>
+        </div>
+    </div>
+
     <!-- Top Navigation Bar -->
     <header class="bg-radar-panel border-b border-slate-800 sticky top-0 z-50 shadow-md">
         <div class="max-w-md mx-auto px-4 h-14 flex items-center justify-between">
@@ -340,6 +348,18 @@
         </div>
     </div>
 
+    <!-- CUSTOM CONFIRMATION MODAL -->
+    <div id="confirm-modal" class="fixed inset-0 bg-black/90 z-[130] hidden items-center justify-center backdrop-blur-sm p-4">
+        <div class="bg-radar-panel w-full max-w-sm rounded-2xl border border-slate-800 p-5 shadow-2xl space-y-4">
+            <h3 id="confirm-modal-title" class="text-base font-bold text-white uppercase tracking-wider">Confirm Action</h3>
+            <p id="confirm-modal-msg" class="text-xs text-slate-300 leading-relaxed"></p>
+            <div class="flex gap-3 pt-1">
+                <button id="confirm-cancel-btn" type="button" class="flex-1 bg-black border border-slate-700 text-slate-300 py-2.5 rounded-lg font-bold text-xs tracking-wider uppercase hover:bg-slate-800 transition">Cancel</button>
+                <button id="confirm-ok-btn" type="button" class="flex-1 bg-red-600 text-white py-2.5 rounded-lg font-bold text-xs tracking-wider uppercase hover:bg-red-500 transition">Confirm</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Firebase SDKs -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -376,10 +396,59 @@
         let hunterScores = {};
         let editingReportId = null;
         let deferredInstallPrompt = null;
+        let toastTimer = null;
 
         const loginBtn = document.getElementById('login-btn');
         const logoutBtn = document.getElementById('logout-btn');
         const profileDiv = document.getElementById('user-profile');
+
+        // ==========================================
+        // IN-APP TOAST & CONFIRMATION HELPERS
+        // ==========================================
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('radar-toast');
+            const inner = document.getElementById('radar-toast-inner');
+            const icon = document.getElementById('radar-toast-icon');
+            const msg = document.getElementById('radar-toast-msg');
+
+            msg.textContent = message;
+            if (isError) {
+                inner.className = "bg-radar-panel border border-red-500/60 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5";
+                icon.className = "fas fa-exclamation-triangle text-red-400 shrink-0";
+            } else {
+                inner.className = "bg-radar-panel border border-radar-cyan/50 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5";
+                icon.className = "fas fa-check-circle text-radar-cyan shrink-0";
+            }
+
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
+        }
+
+        function showConfirmModal(title, message, okLabel = 'Confirm') {
+            return new Promise((resolve) => {
+                const modal = document.getElementById('confirm-modal');
+                document.getElementById('confirm-modal-title').textContent = title;
+                document.getElementById('confirm-modal-msg').textContent = message;
+                const okBtn = document.getElementById('confirm-ok-btn');
+                const cancelBtn = document.getElementById('confirm-cancel-btn');
+                okBtn.textContent = okLabel;
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+
+                const cleanup = (result) => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    okBtn.onclick = null;
+                    cancelBtn.onclick = null;
+                    resolve(result);
+                };
+
+                okBtn.onclick = () => cleanup(true);
+                cancelBtn.onclick = () => cleanup(false);
+            });
+        }
 
         // ==========================================
         // 1. PWA SERVICE WORKER & INSTALL BANNER
@@ -429,7 +498,7 @@
         // ==========================================
         loginBtn.addEventListener('click', async () => {
             if (!auth) {
-                alert("Firebase is not connected yet. Please paste your Firebase config keys into index.html on GitHub.");
+                showToast("Firebase is not connected yet. Paste your Firebase keys into index.html on GitHub.", true);
                 return;
             }
             const provider = new GoogleAuthProvider();
@@ -441,21 +510,23 @@
                     try {
                         await signInWithRedirect(auth, provider);
                     } catch (redirErr) {
-                        alert("Login error: " + redirErr.message);
+                        showToast("Login error: " + redirErr.message, true);
                     }
                 } else if (err.code !== 'auth/popup-closed-by-user') {
-                    alert("Login failed (" + err.code + "): " + err.message);
+                    showToast("Login failed (" + err.code + "): " + err.message, true);
                 }
             }
         });
 
         logoutBtn.addEventListener('click', async () => {
             if (!auth) return;
-            if (confirm("Log out of Diecast Radar UK?")) {
+            const confirmed = await showConfirmModal("Log Out", "Log out of Diecast Radar UK?", "Log Out");
+            if (confirmed) {
                 try {
                     await signOut(auth);
+                    showToast("Logged out successfully.");
                 } catch (err) {
-                    alert("Logout failed: " + err.message);
+                    showToast("Logout failed: " + err.message, true);
                 }
             }
         });
@@ -481,7 +552,7 @@
             }
         } catch (err) {
             console.error("Firebase init error:", err);
-            alert("Firebase failed to initialize: " + err.message);
+            showToast("Firebase failed to initialize: " + err.message, true);
         }
 
         // Daily Intel Fun Facts
@@ -549,7 +620,6 @@
                     profileDiv.classList.add('hidden');
                     profileDiv.classList.remove('flex');
                 }
-                // Re-render feed so Edit/Delete & Vouch states update immediately on login/logout
                 renderFeed(document.getElementById('search-input').value);
             });
         }
@@ -562,9 +632,9 @@
             allReports.forEach(r => {
                 const key = r.userId || r.user || 'Anonymous Hunter';
                 if (!scores[key]) scores[key] = 0;
-                scores[key] += 10; // +10 pts per stock report
-                if (r.image) scores[key] += 5; // +5 bonus pts for photo verification
-                scores[key] += (r.vouches || 0) * 5; // +5 pts per 🔥 Thanks received
+                scores[key] += 10;
+                if (r.image) scores[key] += 5;
+                scores[key] += (r.vouches || 0) * 5;
             });
             hunterScores = scores;
         }
@@ -593,11 +663,9 @@
             };
 
             try {
-                // Attempt 1: Full store + town text (e.g. "Smyths Toys, Manchester")
                 let coords = await queryNominatim(storeText);
                 if (coords) return coords;
 
-                // Attempt 2: Fallback to town/city after the last comma
                 if (storeText.includes(',')) {
                     const townPart = storeText.split(',').pop().trim();
                     if (townPart.length >= 2) {
@@ -606,7 +674,6 @@
                     }
                 }
 
-                // Attempt 3: Fallback to last 2 words (e.g. "Aldi Bootle" -> "Bootle")
                 const words = storeText.trim().split(/\s+/);
                 if (words.length > 1) {
                     coords = await queryNominatim(words[words.length - 1]);
@@ -722,6 +789,7 @@
                 localStorage.setItem(`iso-${i}`, document.getElementById(`iso-${i}`).value.trim());
             }
             window.closeGarageModal();
+            showToast("Garage ISO list saved!");
         });
 
         // Radar Call Sign Modal Controls
@@ -783,6 +851,7 @@
             }
 
             window.closeCallsignModal();
+            showToast(`Radar Call Sign set to @${cleanCallsign}`);
         });
 
         // Photo Upload & Compression
@@ -857,7 +926,11 @@
         // ==========================================
         document.getElementById('report-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (!db) { closeModal(); return; }
+            if (!db) {
+                showToast("Connect your Firebase keys in index.html to post live intel.", true);
+                closeModal();
+                return;
+            }
             if (currentUser && !currentCallsign) {
                 window.openCallsignModal(true);
                 return;
@@ -880,7 +953,6 @@
                         { timeout: 5000 }
                     ));
                 }
-                // Default (or GPS fallback): Geocode the store/town text to protect user privacy
                 if (!coords) {
                     coords = await geocodeStoreLocation(storeText);
                 }
@@ -894,6 +966,7 @@
                     };
                     if (coords) updatePayload.location = coords;
                     await updateDoc(doc(db, "reports", editingReportId), updatePayload);
+                    showToast("Intel updated!");
                 } else {
                     await addDoc(collection(db, "reports"), {
                         store: storeText,
@@ -908,11 +981,12 @@
                         vouches: 0,
                         vouchedBy: []
                     });
+                    showToast("Intel transmitted to UK Radar!");
                 }
                 closeModal();
             } catch (error) {
                 console.error("Transmit failed:", error);
-                alert("Could not save report: " + error.message);
+                showToast("Could not save report: " + error.message, true);
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = editingReportId
@@ -929,26 +1003,28 @@
 
         window.deleteReport = async function(reportId) {
             if (!db || !currentUser) return;
-            if (!confirm("Delete this radar report permanently?")) return;
+            const confirmed = await showConfirmModal("Delete Intel", "Delete this radar report permanently?", "Delete");
+            if (!confirmed) return;
             try {
                 await deleteDoc(doc(db, "reports", reportId));
+                showToast("Report deleted.");
             } catch (err) {
                 console.error("Delete failed:", err);
-                alert("Could not delete post: " + err.message);
+                showToast("Could not delete post: " + err.message, true);
             }
         }
 
         window.toggleVouch = async function(reportId) {
             if (!db) return;
             if (!currentUser) {
-                alert("Please log in to give a 🔥 Thanks to fellow hunters!");
+                showToast("Please log in to give a 🔥 Thanks to fellow hunters!", true);
                 return;
             }
             const report = allReports.find(r => r.id === reportId);
             if (!report) return;
 
             if (report.userId && report.userId === currentUser.uid) {
-                alert("You can't vouch your own post — let other hunters thank you!");
+                showToast("You can't vouch your own post — let other hunters thank you!", true);
                 return;
             }
 
@@ -962,7 +1038,7 @@
                 });
             } catch (err) {
                 console.error("Vouch failed:", err);
-                alert("Could not update Thanks: " + err.message);
+                showToast("Could not update Thanks: " + err.message, true);
             }
         }
 
@@ -1009,11 +1085,9 @@
                 const nearestStoreUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(brandWord + ' near me')}`;
                 const ebayUrl = `https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent(detailsText)}&LH_Sold=1&LH_Complete=1`;
 
-                // Hunter Rank calculation
                 const scoreKey = data.userId || data.user || 'Anonymous Hunter';
                 const rank = getHunterRank(hunterScores[scoreKey] || 0);
 
-                // Ownership & Vouch state
                 const isOwner = Boolean(currentUser && data.userId && data.userId === currentUser.uid);
                 const vouchCount = Math.max(0, data.vouches || 0);
                 const hasVouched = Boolean(currentUser && Array.isArray(data.vouchedBy) && data.vouchedBy.includes(currentUser.uid));
