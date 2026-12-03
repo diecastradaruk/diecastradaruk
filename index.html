@@ -11,18 +11,18 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Diecast Radar">
-    
-    <!-- Tailwind CSS for Styling -->
+
+    <!-- Tailwind CSS (CDN) -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- FontAwesome for Icons -->
+
+    <!-- FontAwesome 6 (CDN) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Leaflet JS for Maps -->
+
+    <!-- Leaflet 1.9.4 JS & CSS (CDN) -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <!-- Tailwind Config for Custom Colors -->
+    <!-- Tailwind Config for Custom Radar Palette -->
     <script>
         tailwind.config = {
             theme: {
@@ -50,11 +50,12 @@
             color: #e2e8f0;
             -webkit-tap-highlight-color: transparent;
         }
-        
+
         .custom-scrollbar::-webkit-scrollbar { width: 4px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
-        
+
+        /* Glowing Radar Logo */
         .radar-logo-container {
             position: relative; width: 32px; height: 32px; border-radius: 50%;
             background: radial-gradient(circle, rgba(34,197,94,0.2) 0%, rgba(5,5,16,1) 100%);
@@ -72,19 +73,21 @@
         .radar-car { position: relative; z-index: 10; color: #fff; font-size: 14px; text-shadow: 0 0 5px #22c55e; }
         @keyframes sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
+        /* Dark Mode Leaflet Map Tiles */
         .leaflet-tile { filter: brightness(0.6) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3) brightness(0.7); }
-        
+
         .gps-pulse {
             width: 16px; height: 16px; background-color: #22c55e; border-radius: 50%;
             box-shadow: 0 0 0 0 rgba(34,197,94, 0.7); animation: pulse-ring 1.5s infinite cubic-bezier(0.66, 0, 0, 1);
             border: 2px solid #fff;
         }
         @keyframes pulse-ring { to { box-shadow: 0 0 0 15px rgba(34,197,94, 0); } }
-        
+
+        /* Photo Upload Preview */
         #image-preview-container { display: none; position: relative; width: 100%; height: 150px; border-radius: 0.5rem; overflow: hidden; margin-top: 0.5rem; }
         #image-preview { width: 100%; height: 100%; object-fit: cover; }
         #remove-image-btn {
-            position: absolute; top: 5px; right: 5px; background: rgba(0,0,0,0.7); color: white; border-radius: 50%;
+            position: absolute; top: 5px; right: 5px; background: rgba(0,0,0,0.75); color: white; border-radius: 50%;
             width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer;
         }
     </style>
@@ -92,7 +95,7 @@
 <body class="antialiased selection:bg-radar-cyan selection:text-black">
 
     <!-- In-App Toast Notification Banner -->
-    <div id="radar-toast" class="fixed top-16 left-1/2 transform -translate-x-1/2 z-[150] w-[92%] max-w-md hidden">
+    <div id="radar-toast" class="fixed top-16 left-1/2 transform -translate-x-1/2 z-[200] w-[92%] max-w-md hidden">
         <div id="radar-toast-inner" class="bg-radar-panel border border-radar-cyan/50 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5">
             <i id="radar-toast-icon" class="fas fa-info-circle text-radar-cyan shrink-0"></i>
             <span id="radar-toast-msg" class="leading-snug"></span>
@@ -101,32 +104,45 @@
 
     <!-- Top Navigation Bar -->
     <header class="bg-radar-panel border-b border-slate-800 sticky top-0 z-50 shadow-md">
-        <div class="max-w-md mx-auto px-4 h-14 flex items-center justify-between">
+        <div class="max-w-md mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
+            <!-- Brand Logo -->
             <div class="flex items-center gap-2 shrink-0">
                 <div class="radar-logo-container">
                     <div class="radar-grid"></div>
                     <div class="radar-sweep"></div>
                     <i class="fas fa-car-side radar-car"></i>
                 </div>
-                <div class="font-bold text-sm tracking-widest uppercase">
+                <div class="font-bold text-xs sm:text-sm tracking-widest uppercase">
                     <span class="text-white">Diecast </span><span class="text-radar-cyan">Radar</span> <span class="text-[10px] text-slate-500">UK</span>
                 </div>
             </div>
-            
-            <div class="flex items-center gap-2.5">
-                <button id="garage-btn" class="text-slate-400 hover:text-radar-cyan transition flex flex-col items-center" onclick="openGarageModal()" title="My Garage ISO">
-                    <i class="fas fa-warehouse text-sm"></i>
+
+            <!-- Right Controls: Inbox, Garage, Auth -->
+            <div class="flex items-center gap-2">
+                <!-- Trade Inbox Button (Visible when logged in) -->
+                <button id="inbox-btn" type="button" onclick="openInboxModal()" class="hidden relative text-slate-300 hover:text-radar-cyan transition w-8 h-8 rounded-full bg-black/40 border border-slate-800 items-center justify-center" title="Trade DM Inbox">
+                    <i class="fas fa-comment-dots text-sm"></i>
+                    <span id="inbox-unread-badge" class="hidden absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-white text-[9px] font-black flex items-center justify-center shadow-[0_0_8px_rgba(239,68,68,0.8)]">0</span>
                 </button>
+
+                <!-- My Garage Button -->
+                <button id="garage-btn" type="button" onclick="openGarageModal()" class="text-slate-400 hover:text-radar-cyan transition w-8 h-8 rounded-full bg-black/40 border border-slate-800 flex items-center justify-center" title="My Garage &amp; Trade Pass">
+                    <i class="fas fa-warehouse text-xs"></i>
+                </button>
+
+                <!-- Logged-In Call Sign Pill -->
                 <div id="user-profile" class="hidden items-center gap-1.5 bg-black/40 px-2.5 py-1.5 rounded-full border border-slate-800">
                     <button type="button" onclick="openCallsignModal()" class="flex items-center gap-1.5 hover:text-radar-cyan transition group" title="Change Radar Call Sign">
-                        <img id="user-avatar" src="" alt="Profile" class="w-5 h-5 rounded-full border border-slate-700 shrink-0">
-                        <span id="user-name" class="text-xs font-bold text-slate-300 group-hover:text-radar-cyan transition max-w-[95px] truncate"></span>
+                        <span class="w-2 h-2 rounded-full bg-radar-cyan shrink-0"></span>
+                        <span id="user-name" class="text-xs font-bold text-slate-200 group-hover:text-radar-cyan transition max-w-[82px] truncate"></span>
                         <i class="fas fa-pen text-[9px] text-slate-500 group-hover:text-radar-cyan transition shrink-0"></i>
                     </button>
-                    <button id="logout-btn" type="button" class="ml-1 text-slate-400 hover:text-red-500 transition flex items-center justify-center w-6 h-5 border-l border-slate-700 pl-2 shrink-0" title="Log Out">
+                    <button id="logout-btn" type="button" class="ml-0.5 text-slate-400 hover:text-red-500 transition flex items-center justify-center w-5 h-5 border-l border-slate-700 pl-1.5 shrink-0" title="Log Out">
                         <i class="fas fa-sign-out-alt text-xs"></i>
                     </button>
                 </div>
+
+                <!-- Login Button -->
                 <button id="login-btn" type="button" class="bg-radar-cyan/10 text-radar-cyan border border-radar-cyan/30 px-3 py-1.5 rounded-full text-xs font-bold tracking-wider hover:bg-radar-cyan/20 transition">
                     LOGIN
                 </button>
@@ -134,7 +150,16 @@
         </div>
     </header>
 
-    <!-- PWA Install Banner (Hidden until supported browser triggers install prompt) -->
+    <!-- NEW: Live Founding Hunter 50 Free-For-Life Banner -->
+    <div id="founders-banner" class="bg-gradient-to-r from-amber-500/15 via-yellow-500/10 to-amber-500/15 border-b border-amber-500/30">
+        <div class="max-w-md mx-auto px-4 py-2 text-center">
+            <p id="founders-banner-text" class="text-[11px] text-amber-200 font-semibold leading-snug">
+                👑 <span class="text-amber-400 font-bold tracking-wide">FOUNDING HUNTER OFFER: 50 / 50 SPOTS LEFT</span> — Sign in &amp; set your Call Sign to unlock Trade DMs FREE FOR LIFE!
+            </p>
+        </div>
+    </div>
+
+    <!-- PWA Install Banner (Shown when supported browser triggers install prompt) -->
     <div id="pwa-install-banner" class="hidden bg-radar-cyan/10 border-b border-radar-cyan/30">
         <div class="max-w-md mx-auto px-4 py-2 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 text-xs text-slate-200">
@@ -154,9 +179,9 @@
 
     <!-- Main Content Area -->
     <main class="max-w-md mx-auto w-full px-4 pt-4 pb-24 space-y-4 custom-scrollbar">
-        
-        <!-- 1. Daily Intel Fact (Top) -->
-        <div id="daily-fact-container" class="bg-black/40 border border-radar-cyan/20 p-3 rounded-lg flex items-start gap-3 shadow-lg shadow-radar-cyan/5">
+
+        <!-- 1. Daily Intel Fact -->
+        <div id="daily-fact-container" class="bg-black/40 border border-radar-cyan/20 p-3 rounded-xl flex items-start gap-3 shadow-lg shadow-radar-cyan/5">
             <i class="fas fa-lightbulb text-radar-cyan text-xl mt-0.5 animate-pulse"></i>
             <div>
                 <h3 class="text-[10px] font-bold text-radar-cyan uppercase tracking-wider mb-1">Daily Intel</h3>
@@ -164,8 +189,8 @@
             </div>
         </div>
 
-        <!-- 2. Whatnot Referral Link (Full Width) -->
-        <a href="https://whatnot.com/invite/any_deloreans" target="_blank" class="w-full bg-gradient-to-r from-yellow-500/10 to-yellow-600/10 border border-yellow-500/30 rounded-lg p-3 flex items-center justify-center gap-3 transition-all hover:bg-yellow-500/20 shadow-sm">
+        <!-- 2. Whatnot £10 Credit Referral Banner -->
+        <a href="https://whatnot.com/invite/any_deloreans" target="_blank" rel="noopener noreferrer" class="w-full bg-gradient-to-r from-yellow-500/10 to-yellow-600/10 border border-yellow-500/30 rounded-xl p-3 flex items-center justify-center gap-3 transition-all hover:bg-yellow-500/20 shadow-sm">
             <i class="fas fa-gift text-yellow-500 text-xl drop-shadow-[0_0_5px_rgba(234,179,8,0.5)]"></i>
             <div class="text-center">
                 <div class="text-yellow-400 font-bold text-sm tracking-wide leading-tight">Get a Free £10 on Whatnot</div>
@@ -173,37 +198,40 @@
             </div>
         </a>
 
-        <!-- 3. Navigation Tabs -->
-        <div class="flex rounded-lg overflow-hidden border border-slate-700 bg-black/50 p-1 gap-1">
-            <button onclick="switchTab('feed')" id="tab-feed" class="flex-1 py-2 text-xs font-bold tracking-wider rounded-md bg-radar-cyan text-black transition-all">
+        <!-- 3. 3-Tab Navigation -->
+        <div class="flex rounded-xl overflow-hidden border border-slate-700 bg-black/50 p-1 gap-1">
+            <button onclick="switchTab('feed')" id="tab-feed" class="flex-1 py-2 text-xs font-bold tracking-wider rounded-lg bg-radar-cyan text-black transition-all">
                 <i class="fas fa-list-ul mr-1"></i> FEED
             </button>
-            <button onclick="switchTab('map')" id="tab-map" class="flex-1 py-2 text-xs font-bold tracking-wider rounded-md text-slate-400 hover:text-white transition-all">
+            <button onclick="switchTab('map')" id="tab-map" class="flex-1 py-2 text-xs font-bold tracking-wider rounded-lg text-slate-400 hover:text-white transition-all">
                 <i class="fas fa-map mr-1"></i> MAP
             </button>
-            <button onclick="switchTab('videos')" id="tab-videos" class="flex-1 py-2 text-xs font-bold tracking-wider rounded-md text-slate-400 hover:text-white transition-all">
+            <button onclick="switchTab('videos')" id="tab-videos" class="flex-1 py-2 text-xs font-bold tracking-wider rounded-lg text-slate-400 hover:text-white transition-all">
                 <i class="fab fa-youtube mr-1 text-red-500"></i> VIDEOS
             </button>
         </div>
 
         <!-- 4. Search Bar -->
         <div id="search-container" class="relative">
-            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500"></i>
-            <input type="text" id="search-input" placeholder="Search by car, store, or city..." class="w-full bg-black/60 border border-slate-700 rounded-lg py-2.5 pl-10 pr-4 text-white placeholder-slate-500 focus:outline-none focus:border-radar-cyan focus:ring-1 focus:ring-radar-cyan transition-all text-sm">
+            <i class="fas fa-search absolute left-3.5 top-1/2 transform -translate-y-1/2 text-slate-500"></i>
+            <input type="text" id="search-input" placeholder="Search by car, store, or city..." class="w-full bg-black/60 border border-slate-700 rounded-xl py-2.5 pl-10 pr-4 text-white placeholder-slate-500 focus:outline-none focus:border-radar-cyan focus:ring-1 focus:ring-radar-cyan transition-all text-sm">
         </div>
 
-        <!-- 5. Radar Active Status -->
-        <div class="flex items-center justify-between bg-radar-panel border border-slate-800 rounded-lg p-3">
+        <!-- 5. Radar Active Status Bar + Quick Report Stock Button -->
+        <div class="flex items-center justify-between bg-radar-panel border border-slate-800 rounded-xl p-3">
             <div class="flex items-center gap-2">
                 <div class="w-2.5 h-2.5 rounded-full bg-radar-cyan animate-pulse shadow-[0_0_8px_#22c55e]"></div>
-                <span class="text-xs font-bold text-radar-cyan tracking-wider uppercase">Radar Active</span>
+                <div>
+                    <div class="text-xs font-bold text-radar-cyan tracking-wider uppercase leading-none">Radar Active</div>
+                    <div class="text-[9px] text-slate-400 font-mono tracking-widest uppercase mt-0.5"><i class="fas fa-satellite-dish mr-1"></i> Scanning UK</div>
+                </div>
             </div>
-            <div class="text-[10px] text-slate-400 font-mono tracking-widest uppercase">
-                <i class="fas fa-satellite-dish mr-1"></i> Scanning UK
-            </div>
+            <button type="button" onclick="openModal()" class="bg-radar-cyan text-black px-3 py-1.5 rounded-lg font-bold text-[11px] tracking-wider uppercase hover:bg-green-400 transition shadow-[0_0_12px_rgba(34,197,94,0.3)] flex items-center gap-1.5">
+                <i class="fas fa-plus"></i> Report Stock
+            </button>
         </div>
 
-        <!-- 6. Intel Feeds (The Views) -->
+        <!-- 6. Views: Feed, Map, Videos -->
         <div id="view-feed" class="space-y-4">
             <div id="feed-list" class="space-y-4 pb-4"></div>
         </div>
@@ -212,7 +240,7 @@
             <div id="map" class="w-full h-full bg-[#050510]"></div>
             <div class="absolute bottom-4 left-4 z-[400] bg-black/80 border border-radar-cyan/30 px-3 py-1.5 rounded-full flex items-center gap-2 shadow-lg backdrop-blur-sm">
                 <div class="w-2 h-2 rounded-full bg-radar-cyan animate-pulse"></div>
-                <span class="text-[10px] font-bold text-radar-cyan tracking-wider uppercase">Live Tracking</span>
+                <span class="text-[10px] font-bold text-radar-cyan tracking-wider uppercase">Live UK Radar Pins</span>
             </div>
         </div>
 
@@ -223,20 +251,21 @@
             </div>
             <div id="news-feed-list" class="grid grid-cols-1 gap-4"></div>
         </div>
-
     </main>
 
     <!-- Floating Action Button -->
-    <div class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-40 w-full max-w-md px-4 flex justify-center pointer-events-none">
-        <button onclick="openModal()" class="pointer-events-auto bg-radar-cyan text-black px-6 py-3.5 rounded-full font-bold text-sm tracking-wider uppercase shadow-[0_0_20px_rgba(34,197,94,0.4)] hover:scale-105 hover:bg-green-400 transition-all flex items-center gap-2 border-2 border-black">
+    <div class="fixed bottom-5 left-1/2 transform -translate-x-1/2 z-40 w-full max-w-md px-4 flex justify-center pointer-events-none">
+        <button onclick="openModal()" class="pointer-events-auto bg-radar-cyan text-black px-6 py-3 rounded-full font-bold text-xs tracking-wider uppercase shadow-[0_0_20px_rgba(34,197,94,0.4)] hover:scale-105 hover:bg-green-400 transition-all flex items-center gap-2 border-2 border-black">
             <i class="fas fa-crosshairs"></i> Report Stock
         </button>
     </div>
 
-    <!-- TRANSMIT / EDIT INTEL MODAL -->
+    <!-- ========================================== -->
+    <!-- TRANSMIT / EDIT INTEL MODAL                -->
+    <!-- ========================================== -->
     <div id="report-modal" class="fixed inset-0 bg-black/90 z-[100] hidden items-end sm:items-center justify-center backdrop-blur-sm">
         <div class="bg-radar-panel w-full max-w-md rounded-t-2xl sm:rounded-2xl border border-slate-800 p-5 transform transition-transform translate-y-full max-h-[90vh] overflow-y-auto custom-scrollbar" id="modal-content">
-            <div class="flex justify-between items-center mb-5">
+            <div class="flex justify-between items-center mb-4">
                 <h2 id="report-modal-title" class="text-lg font-bold text-white uppercase tracking-wider"><i class="fas fa-satellite-dish text-radar-cyan mr-2"></i> Transmit Intel</h2>
                 <button onclick="closeModal()" class="text-slate-400 hover:text-white bg-slate-800 rounded-full w-8 h-8 flex items-center justify-center transition">
                     <i class="fas fa-times"></i>
@@ -244,10 +273,27 @@
             </div>
             <form id="report-form" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-400 mb-1.5 tracking-wider uppercase">Store &amp; Town / City</label>
+                    <label class="block text-xs font-bold text-slate-400 mb-1.5 tracking-wider uppercase">Car / Model Spotted</label>
                     <div class="relative">
-                        <i class="fas fa-store absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500"></i>
-                        <input type="text" id="store-name" required placeholder="e.g. Smyths Toys, Manchester" class="w-full bg-black border border-slate-700 rounded-lg py-2.5 pl-10 pr-3 text-white text-sm focus:border-radar-cyan focus:ring-1 focus:ring-radar-cyan outline-none transition">
+                        <i class="fas fa-car absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500"></i>
+                        <input type="text" id="car-name" required placeholder="e.g. Hot Wheels Nissan Skyline GT-R (STH)" class="w-full bg-black border border-slate-700 rounded-lg py-2.5 pl-10 pr-3 text-white text-sm focus:border-radar-cyan focus:ring-1 focus:ring-radar-cyan outline-none transition">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 mb-1.5 tracking-wider uppercase">Store Name</label>
+                        <div class="relative">
+                            <i class="fas fa-store absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500 text-xs"></i>
+                            <input type="text" id="store-name" required placeholder="e.g. Smyths, B&M" class="w-full bg-black border border-slate-700 rounded-lg py-2.5 pl-9 pr-2.5 text-white text-sm focus:border-radar-cyan focus:ring-1 focus:ring-radar-cyan outline-none transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 mb-1.5 tracking-wider uppercase">Town / City</label>
+                        <div class="relative">
+                            <i class="fas fa-map-marker-alt absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500 text-xs"></i>
+                            <input type="text" id="town-name" required placeholder="e.g. Liverpool" class="w-full bg-black border border-slate-700 rounded-lg py-2.5 pl-9 pr-2.5 text-white text-sm focus:border-radar-cyan focus:ring-1 focus:ring-radar-cyan outline-none transition">
+                        </div>
                     </div>
                 </div>
 
@@ -256,16 +302,17 @@
                     <label class="flex items-start gap-2.5 cursor-pointer select-none">
                         <input type="checkbox" id="use-live-gps" class="mt-0.5 accent-green-500 w-4 h-4 rounded cursor-pointer">
                         <div>
-                            <span class="text-xs font-bold text-slate-200 block">I'm at the store right now (Use Live GPS)</span>
-                            <span class="text-[10px] text-slate-400 leading-snug block mt-0.5">Leave unchecked to protect your privacy — we'll automatically pin the store/town you typed instead of your current location.</span>
+                            <span class="text-xs font-bold text-slate-200 block">I'm inside the store right now (use my GPS)</span>
+                            <span class="text-[10px] text-slate-400 leading-snug block mt-0.5">Leave unchecked to protect your home privacy — we automatically pin the Store + Town you typed instead.</span>
                         </div>
                     </label>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-400 mb-1.5 tracking-wider uppercase">What's on the pegs?</label>
-                    <textarea id="car-details" required placeholder="e.g. 2027 A Case just dropped, loads of Mainlines..." rows="3" class="w-full bg-black border border-slate-700 rounded-lg py-2.5 px-3 text-white text-sm focus:border-radar-cyan focus:ring-1 focus:ring-radar-cyan outline-none transition custom-scrollbar"></textarea>
+                    <label class="block text-xs font-bold text-slate-400 mb-1.5 tracking-wider uppercase">Extra Notes (Optional)</label>
+                    <textarea id="car-details" placeholder="e.g. Fresh A Case just dropped, 3 left on the pegs..." rows="2" class="w-full bg-black border border-slate-700 rounded-lg py-2.5 px-3 text-white text-sm focus:border-radar-cyan focus:ring-1 focus:ring-radar-cyan outline-none transition custom-scrollbar"></textarea>
                 </div>
+
                 <div>
                     <label class="block text-xs font-bold text-slate-400 mb-1.5 tracking-wider uppercase">Visual Verification (Optional)</label>
                     <div class="relative w-full border-2 border-dashed border-slate-700 rounded-lg bg-black hover:border-radar-cyan transition-colors group cursor-pointer" onclick="document.getElementById('photo-upload').click()">
@@ -281,6 +328,7 @@
                     </div>
                     <canvas id="compression-canvas" class="hidden"></canvas>
                 </div>
+
                 <div class="flex gap-3 pt-2">
                     <button type="button" class="flex-1 bg-black border border-slate-700 text-slate-300 py-3 rounded-lg font-bold text-xs tracking-wider uppercase hover:bg-slate-800 transition" onclick="closeModal()">Abort</button>
                     <button type="submit" id="report-submit-btn" class="flex-1 bg-radar-cyan text-black py-3 rounded-lg font-bold text-xs tracking-wider uppercase shadow-[0_0_15px_rgba(34,197,94,0.3)] hover:bg-green-400 transition flex items-center justify-center gap-2">
@@ -291,47 +339,232 @@
         </div>
     </div>
 
-    <!-- GARAGE / ISO MODAL -->
+    <!-- ========================================== -->
+    <!-- MY GARAGE, TRADE PASS & PRIVACY MODAL      -->
+    <!-- ========================================== -->
     <div id="garage-modal" class="fixed inset-0 bg-black/90 z-[100] hidden items-center justify-center backdrop-blur-sm p-4">
-        <div class="bg-radar-panel w-full max-w-md rounded-2xl border border-slate-800 p-5 shadow-2xl relative">
+        <div class="bg-radar-panel w-full max-w-md rounded-2xl border border-slate-800 p-5 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
             <div class="flex justify-between items-center mb-4 border-b border-slate-800 pb-3">
-                <h2 class="text-lg font-bold text-white uppercase tracking-wider"><i class="fas fa-warehouse text-radar-cyan mr-2"></i> My Garage ISO</h2>
+                <h2 class="text-lg font-bold text-white uppercase tracking-wider"><i class="fas fa-warehouse text-radar-cyan mr-2"></i> My Garage</h2>
                 <button onclick="closeGarageModal()" class="text-slate-400 hover:text-white transition"><i class="fas fa-times text-xl"></i></button>
             </div>
-            <div id="garage-rank-banner" class="hidden mb-4 bg-black/50 border border-slate-800 rounded-lg p-3 flex items-center justify-between">
-                <div>
-                    <div class="text-[10px] text-slate-400 uppercase tracking-wider font-mono">Your Hunter Rank</div>
-                    <div id="garage-rank-title" class="text-sm font-bold text-white mt-0.5"></div>
+
+            <!-- Call Sign Row -->
+            <div id="garage-callsign-row" class="hidden mb-3 flex items-center justify-between bg-black/50 border border-slate-800 rounded-xl px-3.5 py-2.5">
+                <div class="min-w-0">
+                    <div class="text-[10px] text-slate-400 uppercase tracking-wider font-mono">Radar Call Sign</div>
+                    <div id="garage-callsign-text" class="text-sm font-bold text-white truncate"></div>
                 </div>
-                <div class="text-right">
-                    <div id="garage-rank-points" class="text-sm font-bold text-radar-cyan font-mono"></div>
-                    <div class="text-[10px] text-slate-500 uppercase">Intel Pts</div>
+                <button type="button" onclick="closeGarageModal(); openCallsignModal();" class="text-[10px] font-bold uppercase tracking-wider text-radar-cyan bg-radar-cyan/10 border border-radar-cyan/30 px-2.5 py-1.5 rounded-lg hover:bg-radar-cyan/20 transition shrink-0">
+                    <i class="fas fa-pen mr-1"></i> Edit
+                </button>
+            </div>
+
+            <!-- NEW: Trade Pass Status Card -->
+            <div id="garage-tradepass-card" class="hidden mb-4 rounded-xl p-3.5 border">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <div class="text-[10px] uppercase tracking-wider font-mono text-slate-400">Trade Pass Status</div>
+                        <div id="garage-tradepass-title" class="text-sm font-bold mt-0.5"></div>
+                        <div id="garage-tradepass-sub" class="text-[10px] text-slate-400 mt-0.5"></div>
+                    </div>
+                    <button id="garage-upgrade-btn" type="button" onclick="closeGarageModal(); openUpgradeModal();" class="hidden bg-amber-400 text-black text-[10px] font-extrabold uppercase tracking-wider px-3 py-2 rounded-lg hover:bg-amber-300 transition shrink-0">
+                        Upgrade (£1.99/mo)
+                    </button>
                 </div>
             </div>
-            <p class="text-xs text-slate-400 mb-4 leading-relaxed">List your Top 5 most wanted cars. Slot #1 is your <span class="text-radar-cyan font-bold">Top Grail</span> and will attach to your radar posts to let the community know what to look out for!</p>
-            <form id="garage-form" class="space-y-3">
-                <div class="relative">
-                    <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-radar-cyan font-bold text-sm">#1</span>
-                    <input type="text" id="iso-1" placeholder="Your Ultimate Grail..." class="w-full bg-black/60 border border-radar-cyan/50 rounded-lg py-2 pl-9 pr-3 text-white text-sm focus:outline-none focus:border-radar-cyan">
-                    <i class="fas fa-star absolute right-3 top-1/2 transform -translate-y-1/2 text-radar-cyan/50 text-xs"></i>
+
+            <!-- Hunter Rank & XP Progress -->
+            <div id="garage-rank-banner" class="hidden mb-4 bg-black/50 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="text-[10px] text-slate-400 uppercase tracking-wider font-mono">Hunter Rank</div>
+                        <div id="garage-rank-title" class="text-sm font-bold text-white mt-0.5"></div>
+                    </div>
+                    <div class="text-right">
+                        <div id="garage-rank-points" class="text-sm font-bold text-radar-cyan font-mono"></div>
+                        <div class="text-[10px] text-slate-500 uppercase">Intel XP</div>
+                    </div>
                 </div>
-                <div class="relative"><span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500 font-bold text-sm">#2</span><input type="text" id="iso-2" placeholder="Wanted..." class="w-full bg-black border border-slate-700 rounded-lg py-2 pl-9 pr-3 text-white text-sm focus:outline-none focus:border-slate-500"></div>
-                <div class="relative"><span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500 font-bold text-sm">#3</span><input type="text" id="iso-3" placeholder="Wanted..." class="w-full bg-black border border-slate-700 rounded-lg py-2 pl-9 pr-3 text-white text-sm focus:outline-none focus:border-slate-500"></div>
-                <div class="relative"><span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500 font-bold text-sm">#4</span><input type="text" id="iso-4" placeholder="Wanted..." class="w-full bg-black border border-slate-700 rounded-lg py-2 pl-9 pr-3 text-white text-sm focus:outline-none focus:border-slate-500"></div>
-                <div class="relative"><span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500 font-bold text-sm">#5</span><input type="text" id="iso-5" placeholder="Wanted..." class="w-full bg-black border border-slate-700 rounded-lg py-2 pl-9 pr-3 text-white text-sm focus:outline-none focus:border-slate-500"></div>
-                <button type="submit" class="w-full mt-4 bg-slate-800 text-white border border-slate-600 py-3 rounded-lg font-bold text-xs tracking-wider uppercase hover:bg-slate-700 transition">Save Garage</button>
-            </form>
+                <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                    <div id="garage-xp-bar" class="bg-radar-cyan h-1.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+                    <div class="bg-radar-panel rounded-lg py-1.5 border border-slate-800/80">
+                        <div id="stat-reports" class="text-xs font-bold text-white font-mono">0</div>
+                        <div class="text-[9px] text-slate-400 uppercase">Reports</div>
+                    </div>
+                    <div class="bg-radar-panel rounded-lg py-1.5 border border-slate-800/80">
+                        <div id="stat-photos" class="text-xs font-bold text-white font-mono">0</div>
+                        <div class="text-[9px] text-slate-400 uppercase">Photos</div>
+                    </div>
+                    <div class="bg-radar-panel rounded-lg py-1.5 border border-slate-800/80">
+                        <div id="stat-vouches" class="text-xs font-bold text-orange-400 font-mono">0</div>
+                        <div class="text-[9px] text-slate-400 uppercase">🔥 Thanks</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Open to Trade DMs Privacy Toggle -->
+            <div class="mb-4 bg-black/50 border border-radar-cyan/25 rounded-xl p-3.5">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                            <i class="fas fa-handshake text-radar-cyan"></i> Open to Trade DMs
+                        </div>
+                        <p class="text-[10px] text-slate-400 leading-snug mt-0.5">Allow other collectors to message your Radar Call Sign for swaps or trades.</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                        <input type="checkbox" id="open-to-trades-toggle" class="sr-only peer" checked>
+                        <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-radar-cyan"></div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Blocked Users Section -->
+            <div id="blocked-users-section" class="hidden mb-4 bg-black/50 border border-slate-800 rounded-xl p-3.5">
+                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2"><i class="fas fa-ban text-red-400 mr-1"></i> Blocked Traders</div>
+                <div id="blocked-users-list" class="space-y-1.5"></div>
+            </div>
+
+            <!-- Garage ISO Top 5 -->
+            <div class="border-t border-slate-800 pt-3">
+                <p class="text-xs text-slate-400 mb-3 leading-relaxed">List your Top 5 most wanted cars. Slot #1 is your <span class="text-radar-cyan font-bold">Top Grail</span> and attaches to your radar posts!</p>
+                <form id="garage-form" class="space-y-2.5">
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-radar-cyan font-bold text-sm">#1</span>
+                        <input type="text" id="iso-1" placeholder="Your Ultimate Grail..." class="w-full bg-black/60 border border-radar-cyan/50 rounded-lg py-2 pl-9 pr-8 text-white text-sm focus:outline-none focus:border-radar-cyan">
+                        <i class="fas fa-star absolute right-3 top-1/2 transform -translate-y-1/2 text-radar-cyan/50 text-xs"></i>
+                    </div>
+                    <div class="relative"><span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500 font-bold text-sm">#2</span><input type="text" id="iso-2" placeholder="Wanted..." class="w-full bg-black border border-slate-700 rounded-lg py-2 pl-9 pr-3 text-white text-sm focus:outline-none focus:border-slate-500"></div>
+                    <div class="relative"><span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500 font-bold text-sm">#3</span><input type="text" id="iso-3" placeholder="Wanted..." class="w-full bg-black border border-slate-700 rounded-lg py-2 pl-9 pr-3 text-white text-sm focus:outline-none focus:border-slate-500"></div>
+                    <div class="relative"><span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500 font-bold text-sm">#4</span><input type="text" id="iso-4" placeholder="Wanted..." class="w-full bg-black border border-slate-700 rounded-lg py-2 pl-9 pr-3 text-white text-sm focus:outline-none focus:border-slate-500"></div>
+                    <div class="relative"><span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500 font-bold text-sm">#5</span><input type="text" id="iso-5" placeholder="Wanted..." class="w-full bg-black border border-slate-700 rounded-lg py-2 pl-9 pr-3 text-white text-sm focus:outline-none focus:border-slate-500"></div>
+                    <button type="submit" class="w-full mt-3 bg-slate-800 text-white border border-slate-600 py-2.5 rounded-lg font-bold text-xs tracking-wider uppercase hover:bg-slate-700 transition">Save Garage ISO</button>
+                </form>
+            </div>
         </div>
     </div>
 
-    <!-- RADAR CALL SIGN MODAL -->
-    <div id="callsign-modal" class="fixed inset-0 bg-black/90 z-[110] hidden items-center justify-center backdrop-blur-sm p-4">
+    <!-- ========================================== -->
+    <!-- NEW: TRADE PASS UPGRADE MODAL (£1.99/mo)   -->
+    <!-- ========================================== -->
+    <div id="upgrade-modal" class="fixed inset-0 bg-black/90 z-[130] hidden items-center justify-center backdrop-blur-sm p-4">
+        <div class="bg-radar-panel w-full max-w-md rounded-2xl border border-amber-500/40 p-5 shadow-2xl relative space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h2 class="text-base font-extrabold text-amber-400 uppercase tracking-wider">🔒 TRADE PASS REQUIRED</h2>
+                <button type="button" onclick="closeUpgradeModal()" class="text-slate-400 hover:text-white bg-slate-800 rounded-full w-8 h-8 flex items-center justify-center transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="text-xs text-slate-300 leading-relaxed">
+                All 50 Founding Hunter passes have been claimed! Unlock unlimited 1-on-1 Trade DMs for <strong class="text-white">£1.99/month</strong> to message UK collectors directly about swaps and finds.
+            </div>
+
+            <ul class="space-y-2 bg-black/50 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-200">
+                <li class="flex items-center gap-2.5"><span class="text-radar-cyan">✅</span> Direct swap offers with UK collectors</li>
+                <li class="flex items-center gap-2.5"><span class="text-radar-cyan">✅</span> Subscriber / VIP Trade Pass badge</li>
+                <li class="flex items-center gap-2.5"><span class="text-radar-cyan">✅</span> Supports Diecast Radar UK hosting &amp; updates</li>
+            </ul>
+
+            <p class="text-[10px] text-slate-400 text-center">
+                Note: You can always open your Trade Inbox and <strong>reply for free</strong> whenever another collector messages you.
+            </p>
+
+            <button type="button" onclick="handleUpgradeCheckout()" class="w-full bg-gradient-to-r from-amber-400 to-yellow-500 text-black py-3 rounded-xl font-extrabold text-xs tracking-wider uppercase shadow-[0_0_18px_rgba(245,158,11,0.35)] hover:from-amber-300 hover:to-yellow-400 transition">
+                💳 Unlock Trade Pass (£1.99/mo)
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PRIVATE 1-ON-1 TRADE DM INBOX & CHAT       -->
+    <!-- ========================================== -->
+    <div id="trade-modal" class="fixed inset-0 bg-black/90 z-[115] hidden items-end sm:items-center justify-center backdrop-blur-sm">
+        <div class="bg-radar-panel w-full max-w-md h-[88vh] sm:h-[620px] rounded-t-2xl sm:rounded-2xl border border-slate-800 shadow-2xl flex flex-col overflow-hidden">
+
+            <!-- INBOX LIST VIEW -->
+            <div id="trade-inbox-view" class="flex flex-col h-full">
+                <div class="flex items-center justify-between px-4 py-3.5 border-b border-slate-800 bg-black/40 shrink-0">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-comment-dots text-radar-cyan"></i>
+                        <h2 class="text-sm font-bold text-white uppercase tracking-wider">Trade DM Inbox</h2>
+                    </div>
+                    <button type="button" onclick="closeInboxModal()" class="text-slate-400 hover:text-white bg-slate-800 rounded-full w-8 h-8 flex items-center justify-center transition">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div id="inbox-list" class="flex-1 overflow-y-auto p-3 space-y-2 custom-scrollbar">
+                    <div class="text-center py-12 text-slate-500 text-xs font-mono uppercase tracking-wider">
+                        No trade conversations yet.<br>Tap <span class="text-radar-cyan">🤝 Trade DM</span> on any post to start a swap!
+                    </div>
+                </div>
+            </div>
+
+            <!-- LIVE 1-ON-1 CHAT VIEW -->
+            <div id="trade-chat-view" class="hidden flex-col h-full">
+                <!-- Chat Top Bar -->
+                <div class="flex items-center justify-between px-3 py-3 border-b border-slate-800 bg-black/50 shrink-0 gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <button type="button" onclick="showInboxView()" class="text-slate-300 hover:text-radar-cyan w-8 h-8 rounded-full bg-slate-800/80 flex items-center justify-center shrink-0 transition" title="Back to Inbox">
+                            <i class="fas fa-arrow-left text-xs"></i>
+                        </button>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span id="chat-partner-name" class="text-sm font-bold text-white truncate"></span>
+                                <span id="chat-partner-badge" class="hidden"></span>
+                            </div>
+                            <div id="chat-context-car" class="text-[10px] text-radar-cyan truncate"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button id="chat-block-btn" type="button" onclick="blockCurrentChatPartner()" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-lg bg-red-950/60 text-red-400 border border-red-800/50 hover:bg-red-900/70 transition" title="Block User">
+                            🚫 Block
+                        </button>
+                        <button type="button" onclick="closeInboxModal()" class="text-slate-400 hover:text-white bg-slate-800 rounded-full w-8 h-8 flex items-center justify-center transition">
+                            <i class="fas fa-times text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pinned Amber Safety Banner -->
+                <div class="bg-amber-500/10 border-b border-amber-500/30 px-3.5 py-2 flex items-start gap-2 shrink-0">
+                    <i class="fas fa-shield-alt text-amber-400 text-xs mt-0.5 shrink-0"></i>
+                    <p class="text-[10px] text-amber-200/90 leading-snug">
+                        <strong class="text-amber-300">⚠️ Trade Safely:</strong> Meet in public or use PayPal Goods &amp; Services.
+                    </p>
+                </div>
+
+                <!-- Real-Time Message Stream -->
+                <div id="chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 custom-scrollbar bg-radar-dark/60"></div>
+
+                <!-- Blocked Notice -->
+                <div id="chat-blocked-notice" class="hidden px-4 py-3 bg-red-950/40 border-t border-red-900/50 text-center text-xs text-red-300 shrink-0">
+                    You have blocked this trader. Unblock them in My Garage to message again.
+                </div>
+
+                <!-- Message Input Bar -->
+                <form id="chat-form" class="p-3 border-t border-slate-800 bg-black/50 flex items-center gap-2 shrink-0">
+                    <input type="text" id="chat-input" autocomplete="off" maxlength="500" placeholder="Type a trade message..." class="flex-1 bg-black border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-radar-cyan transition">
+                    <button type="submit" id="chat-send-btn" class="bg-radar-cyan text-black px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-green-400 transition shrink-0 flex items-center gap-1.5">
+                        <i class="fas fa-paper-plane"></i> Send
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- RADAR CALL SIGN MODAL                      -->
+    <!-- ========================================== -->
+    <div id="callsign-modal" class="fixed inset-0 bg-black/90 z-[120] hidden items-center justify-center backdrop-blur-sm p-4">
         <div class="bg-radar-panel w-full max-w-md rounded-2xl border border-slate-800 p-5 shadow-2xl relative">
             <div class="flex justify-between items-center mb-4 border-b border-slate-800 pb-3">
                 <h2 class="text-lg font-bold text-white uppercase tracking-wider"><i class="fas fa-user-secret text-radar-cyan mr-2"></i> Radar Call Sign</h2>
                 <button id="close-callsign-btn" onclick="closeCallsignModal()" class="text-slate-400 hover:text-white transition"><i class="fas fa-times text-xl"></i></button>
             </div>
-            <p class="text-xs text-slate-400 mb-4 leading-relaxed">Choose a Radar Call Sign to display on the live radar instead of your real name. You can change this anytime by tapping your call sign at the top.</p>
+            <p class="text-xs text-slate-400 mb-4 leading-relaxed">Choose a Radar Call Sign (3–20 characters) to display on the live radar and trade chats instead of your real name. You can change this anytime by tapping your call sign at the top.</p>
             <form id="callsign-form" class="space-y-3">
                 <div>
                     <label class="block text-xs font-bold text-slate-400 mb-1.5 tracking-wider uppercase">Your Radar Call Sign</label>
@@ -348,8 +581,10 @@
         </div>
     </div>
 
-    <!-- CUSTOM CONFIRMATION MODAL -->
-    <div id="confirm-modal" class="fixed inset-0 bg-black/90 z-[130] hidden items-center justify-center backdrop-blur-sm p-4">
+    <!-- ========================================== -->
+    <!-- CUSTOM CONFIRMATION MODAL (NO alert/confirm)-->
+    <!-- ========================================== -->
+    <div id="confirm-modal" class="fixed inset-0 bg-black/90 z-[150] hidden items-center justify-center backdrop-blur-sm p-4">
         <div class="bg-radar-panel w-full max-w-sm rounded-2xl border border-slate-800 p-5 shadow-2xl space-y-4">
             <h3 id="confirm-modal-title" class="text-base font-bold text-white uppercase tracking-wider">Confirm Action</h3>
             <p id="confirm-modal-msg" class="text-xs text-slate-300 leading-relaxed"></p>
@@ -360,12 +595,14 @@
         </div>
     </div>
 
-    <!-- Firebase SDKs -->
+    <!-- ========================================== -->
+    <!-- FIREBASE & APPLICATION SCRIPT              -->
+    <!-- ========================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import {
-            getFirestore, collection, addDoc, onSnapshot, query, orderBy, limit,
-            serverTimestamp, doc, getDoc, setDoc, updateDoc, deleteDoc,
+            getFirestore, collection, addDoc, onSnapshot, query, where, orderBy, limit,
+            serverTimestamp, doc, getDoc, setDoc, updateDoc, deleteDoc, runTransaction,
             arrayUnion, arrayRemove, increment
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import {
@@ -376,8 +613,9 @@
 
         // ==========================================
         // PASTE YOUR FIREBASE CONFIG KEYS BELOW
+        // (Required for GitHub Pages deployment)
         // ==========================================
-        const firebaseConfig = {
+        let firebaseConfig = {
             apiKey: "AIzaSyD_4xmL3EHphSGww2W7lg2kl2-iEzpNcgg",
   authDomain: "diecast-radar-5c38d.firebaseapp.com",
   projectId: "diecast-radar-5c38d",
@@ -387,23 +625,61 @@
   measurementId: "G-T05Y2L42L5"
         };
 
-        let app, db, auth;
+        // Optional: Paste your Stripe Payment Link or Ko-fi Membership URL here when ready for Member #51+
+        const TRADE_PASS_PAYMENT_URL = "";
+
+        // Automatic fallback if running inside a preview sandbox
+        if ((!firebaseConfig.apiKey || firebaseConfig.apiKey === "YOUR_API_KEY") && typeof window.__firebase_config !== 'undefined') {
+            try {
+                firebaseConfig = typeof window.__firebase_config === 'string'
+                    ? JSON.parse(window.__firebase_config)
+                    : window.__firebase_config;
+            } catch (e) {
+                console.warn("Could not parse sandbox Firebase config:", e);
+            }
+        }
+
+        // Core App State
+        let app = null, db = null, auth = null;
         let currentUser = null;
         let currentCallsign = null;
-        let map, markers = [];
+        let currentOpenToTrades = true;
+        let currentTradePass = null;      // "founder" | "active" | null
+        let currentFounderNumber = null;  // 1..50 | null
+        let currentBlockedUsers = [];     // array of UIDs
+        let userTradePrefs = {};          // uid -> { openToTrades, username, tradePass, founderNumber }
+
+        // Founding 50 Counter State
+        let foundersClaimed = 0;
+        const FOUNDERS_LIMIT = 50;
+
+        // Feed, Map & Rank State
+        let map = null, markers = [];
         let uploadedBase64Image = null;
         let allReports = [];
         let hunterScores = {};
+        let hunterStats = {};
         let editingReportId = null;
         let deferredInstallPrompt = null;
         let toastTimer = null;
 
+        // Trade Inbox & Active Chat State
+        let userChats = [];
+        let unsubscribeInbox = null;
+        let unsubscribeMessages = null;
+        let activeChatId = null;
+        let activeChatPartnerUid = null;
+        let activeChatPartnerName = '';
+        let activeChatContextCar = '';
+
         const loginBtn = document.getElementById('login-btn');
         const logoutBtn = document.getElementById('logout-btn');
         const profileDiv = document.getElementById('user-profile');
+        const inboxBtn = document.getElementById('inbox-btn');
+        const inboxUnreadBadge = document.getElementById('inbox-unread-badge');
 
         // ==========================================
-        // IN-APP TOAST & CONFIRMATION HELPERS
+        // 1. IN-APP TOAST & CONFIRMATION HELPERS
         // ==========================================
         function showToast(message, isError = false) {
             const toast = document.getElementById('radar-toast');
@@ -422,7 +698,7 @@
 
             toast.classList.remove('hidden');
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 4000);
         }
 
         function showConfirmModal(title, message, okLabel = 'Confirm') {
@@ -451,7 +727,7 @@
         }
 
         // ==========================================
-        // 1. PWA SERVICE WORKER & INSTALL BANNER
+        // 2. PWA SERVICE WORKER & INSTALL BANNER
         // ==========================================
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
@@ -477,9 +753,7 @@
             if (!deferredInstallPrompt) return;
             deferredInstallPrompt.prompt();
             const { outcome } = await deferredInstallPrompt.userChoice;
-            if (outcome === 'accepted') {
-                pwaBanner.classList.add('hidden');
-            }
+            if (outcome === 'accepted') pwaBanner.classList.add('hidden');
             deferredInstallPrompt = null;
         });
 
@@ -494,7 +768,157 @@
         });
 
         // ==========================================
-        // 2. LOGIN & LOGOUT HANDLERS
+        // 3. DAILY INTEL ROTATING TRIVIA
+        // ==========================================
+        const dailyFacts = [
+            "The very first Hot Wheels car ever produced in 1968 was a dark blue Custom Camaro.",
+            "The rarest Hot Wheels car in existence is the 1969 Pink Rear-Loading Beach Bomb, valued at over £120,000.",
+            "Matchbox got its name in 1953 because Jack Odell designed a miniature steamroller small enough to fit inside a matchbox for his daughter's school.",
+            "Hot Wheels Treasure Hunts were first introduced in 1995 with only 10,000 of each model made worldwide.",
+            "Super Treasure Hunts feature Spectraflame paint and Real Riders rubber tyres, plus a tiny 'TH' logo hidden on the bodywork.",
+            "Over 8 billion Hot Wheels cars have been produced since 1968 — roughly 16 cars every single second!",
+            "UK supermarkets like Aldi, Asda, and B&M often receive 'International Short Cards', whereas Smyths and The Entertainer frequently stock US Long Cards.",
+            "The flame logo inside a circle on the card behind a car signifies a Regular Treasure Hunt, while a gold flame marks a Super Treasure Hunt!"
+        ];
+
+        function loadDailyFact() {
+            const now = new Date();
+            const start = new Date(now.getFullYear(), 0, 0);
+            const dayOfYear = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+            document.getElementById('daily-fact-text').textContent = dailyFacts[dayOfYear % dailyFacts.length];
+        }
+        loadDailyFact();
+
+        // ==========================================
+        // 4. FOUNDING 50 BANNER & AUTO-CLAIM LOGIC
+        // ==========================================
+        function updateFoundersBannerUI(claimed, limitCount = FOUNDERS_LIMIT) {
+            const textEl = document.getElementById('founders-banner-text');
+            const remaining = Math.max(0, limitCount - claimed);
+
+            if (remaining > 0) {
+                textEl.innerHTML = `👑 <span class="text-amber-400 font-bold tracking-wide">FOUNDING HUNTER OFFER: ${remaining} / ${limitCount} SPOTS LEFT</span> — Sign in &amp; set your Call Sign to unlock Trade DMs FREE FOR LIFE!`;
+            } else {
+                textEl.innerHTML = `👑 <span class="text-amber-400 font-bold tracking-wide">ALL ${limitCount} FOUNDING HUNTER PASSES CLAIMED</span> — Unlock Trade DMs anytime with Trade Pass (£1.99/mo)!`;
+            }
+        }
+
+        function listenToFoundersCounter() {
+            if (!db) return;
+            const foundersRef = doc(db, "config", "founders");
+            onSnapshot(foundersRef, (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    foundersClaimed = typeof data.claimed === 'number' ? data.claimed : 0;
+                    const lim = typeof data.limit === 'number' ? data.limit : FOUNDERS_LIMIT;
+                    updateFoundersBannerUI(foundersClaimed, lim);
+                } else {
+                    foundersClaimed = 0;
+                    updateFoundersBannerUI(0, FOUNDERS_LIMIT);
+                }
+            }, (err) => {
+                console.warn("Founders counter listener skipped:", err);
+            });
+        }
+
+        async function attemptClaimFoundingPass(uid) {
+            if (!db || !uid) return;
+            if (currentTradePass === 'founder' || currentTradePass === 'active') return;
+            if (foundersClaimed >= FOUNDERS_LIMIT) return;
+
+            const foundersRef = doc(db, "config", "founders");
+            const userRef = doc(db, "users", uid);
+
+            try {
+                const awardedNumber = await runTransaction(db, async (transaction) => {
+                    const userSnap = await transaction.get(userRef);
+                    if (userSnap.exists()) {
+                        const existingPass = userSnap.data().tradePass;
+                        if (existingPass === 'founder' || existingPass === 'active') {
+                            return null;
+                        }
+                    }
+
+                    const foundersSnap = await transaction.get(foundersRef);
+                    let claimed = 0;
+                    let limitCount = FOUNDERS_LIMIT;
+
+                    if (foundersSnap.exists()) {
+                        claimed = typeof foundersSnap.data().claimed === 'number' ? foundersSnap.data().claimed : 0;
+                        limitCount = typeof foundersSnap.data().limit === 'number' ? foundersSnap.data().limit : FOUNDERS_LIMIT;
+                    }
+
+                    if (claimed >= limitCount) {
+                        return null;
+                    }
+
+                    const newNumber = claimed + 1;
+                    transaction.set(foundersRef, {
+                        claimed: newNumber,
+                        limit: limitCount,
+                        updatedAt: serverTimestamp()
+                    }, { merge: true });
+
+                    transaction.set(userRef, {
+                        tradePass: 'founder',
+                        founderNumber: newNumber,
+                        updatedAt: serverTimestamp()
+                    }, { merge: true });
+
+                    return newNumber;
+                });
+
+                if (awardedNumber) {
+                    currentTradePass = 'founder';
+                    currentFounderNumber = awardedNumber;
+                    localStorage.setItem(`radar_tradepass_${uid}`, 'founder');
+                    localStorage.setItem(`radar_founder_num_${uid}`, String(awardedNumber));
+                    showToast(`👑 Welcome, Founding Hunter #${awardedNumber}! Trade DMs unlocked FREE FOR LIFE!`);
+                    renderFeed(document.getElementById('search-input').value);
+                }
+            } catch (err) {
+                console.warn("Founding pass transaction skipped:", err);
+            }
+        }
+
+        function getFounderBadgeHtml(uid, small = true) {
+            const prefs = uid ? userTradePrefs[uid] : null;
+            const fNum = prefs?.founderNumber || (currentUser && uid === currentUser.uid ? currentFounderNumber : null);
+            const tPass = prefs?.tradePass || (currentUser && uid === currentUser.uid ? currentTradePass : null);
+
+            if (tPass === 'founder' && fNum) {
+                return `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded ${small ? 'text-[9px]' : 'text-[10px]'} font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40">👑 Founder #${fNum}</span>`;
+            }
+            if (tPass === 'active') {
+                return `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded ${small ? 'text-[9px]' : 'text-[10px]'} font-bold uppercase tracking-wider bg-radar-cyan/15 text-radar-cyan border border-radar-cyan/40">⚡ Trade Pass</span>`;
+            }
+            return '';
+        }
+
+        // Trade Pass Upgrade Modal Controls
+        window.openUpgradeModal = function() {
+            const modal = document.getElementById('upgrade-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeUpgradeModal = function() {
+            const modal = document.getElementById('upgrade-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.handleUpgradeCheckout = function() {
+            if (TRADE_PASS_PAYMENT_URL && TRADE_PASS_PAYMENT_URL.trim().length > 0) {
+                window.open(TRADE_PASS_PAYMENT_URL.trim(), '_blank', 'noopener,noreferrer');
+            } else {
+                const handle = currentCallsign ? `@${currentCallsign}` : 'your Radar Call Sign';
+                showToast(`Checkout is opening soon! Contact the admin with ${handle} to activate your £1.99/mo Trade Pass.`);
+            }
+        };
+
+        // ==========================================
+        // 5. FIREBASE INITIALIZATION & AUTH
         // ==========================================
         loginBtn.addEventListener('click', async () => {
             if (!auth) {
@@ -513,7 +937,7 @@
                         showToast("Login error: " + redirErr.message, true);
                     }
                 } else if (err.code !== 'auth/popup-closed-by-user') {
-                    showToast("Login failed (" + err.code + "): " + err.message, true);
+                    showToast("Login failed: " + err.message, true);
                 }
             }
         });
@@ -531,7 +955,6 @@
             }
         });
 
-        // Initialize Firebase safely
         try {
             if (firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY") {
                 app = initializeApp(firebaseConfig);
@@ -540,14 +963,15 @@
                 setPersistence(auth, browserLocalPersistence).catch(console.warn);
                 getRedirectResult(auth).catch(err => console.warn("Redirect result error:", err));
                 setupAuthListener();
+                listenToFoundersCounter();
+                loadUsersDirectory();
                 loadFeed();
             } else {
-                console.warn("Firebase keys not yet configured.");
                 document.getElementById('feed-list').innerHTML = `
                     <div class="bg-radar-panel border border-slate-800 rounded-xl p-6 text-center">
                         <i class="fas fa-satellite-dish text-radar-cyan text-2xl mb-2"></i>
                         <p class="text-sm font-bold text-white mb-1">Radar Ready for Uplink</p>
-                        <p class="text-xs text-slate-400">Paste your Firebase config keys in index.html to connect the live UK feed.</p>
+                        <p class="text-xs text-slate-400">Paste your Firebase config keys in index.html to connect the live UK feed, Founding 50 passes, and Trade DM Inbox.</p>
                     </div>`;
             }
         } catch (err) {
@@ -555,31 +979,6 @@
             showToast("Firebase failed to initialize: " + err.message, true);
         }
 
-        // Daily Intel Fun Facts
-        const dailyFacts = [
-            "The very first Hot Wheels car ever produced in 1968 was a dark blue Custom Camaro.",
-            "The rarest Hot Wheels car in existence is the 1969 Pink Rear-Loading Beach Bomb, valued at over £120,000.",
-            "Matchbox got its name in 1953 because Jack Odell designed a miniature steamroller small enough to fit inside a matchbox for his daughter's school.",
-            "Hot Wheels Treasure Hunts were first introduced in 1995 with only 10,000 of each model made worldwide.",
-            "Super Treasure Hunts feature Spectraflame paint and Real Riders rubber tyres, plus a tiny 'TH' logo hidden on the bodywork.",
-            "Over 8 billion Hot Wheels cars have been produced since 1968 — roughly 16 cars every single second!",
-            "The iconic orange Hot Wheels track was designed so cars could hit scale speeds of over 200 mph.",
-            "The original 1968 Hot Wheels lineup is known to collectors as the 'Sweet 16'.",
-            "Before founding Hot Wheels, designer Harry Bradley actually worked as a real car designer for General Motors.",
-            "In 1997, Mattel (makers of Hot Wheels) bought Tyco Toys, which meant rival brands Hot Wheels and Matchbox became part of the same family.",
-            "UK supermarkets like Aldi, Asda, and B&M often receive 'International Short Cards', whereas Smyths and The Entertainer frequently stock US Long Cards.",
-            "The flame logo inside a circle on the card behind a car signifies a Regular Treasure Hunt, while a gold flame marks a Super Treasure Hunt!"
-        ];
-
-        function loadDailyFact() {
-            const now = new Date();
-            const start = new Date(now.getFullYear(), 0, 0);
-            const dayOfYear = Math.floor((now - start) / (1000 * 60 * 60 * 24));
-            document.getElementById('daily-fact-text').textContent = dailyFacts[dayOfYear % dailyFacts.length];
-        }
-        loadDailyFact();
-
-        // Authentication State & Radar Call Sign Logic
         function setupAuthListener() {
             onAuthStateChanged(auth, async (user) => {
                 if (user) {
@@ -587,70 +986,517 @@
                     loginBtn.classList.add('hidden');
                     profileDiv.classList.remove('hidden');
                     profileDiv.classList.add('flex');
-
-                    const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || 'Hunter')}&background=0b1120&color=22c55e`;
-                    document.getElementById('user-avatar').src = user.photoURL || fallbackAvatar;
+                    inboxBtn.classList.remove('hidden');
+                    inboxBtn.classList.add('flex');
 
                     let savedCallsign = localStorage.getItem(`radar_username_${user.uid}`);
+                    let savedOpenToTrades = localStorage.getItem(`radar_open_trades_${user.uid}`);
+                    currentOpenToTrades = savedOpenToTrades === null ? true : savedOpenToTrades === 'true';
+                    currentTradePass = localStorage.getItem(`radar_tradepass_${user.uid}`) || null;
+                    const cachedFounderNum = localStorage.getItem(`radar_founder_num_${user.uid}`);
+                    currentFounderNumber = cachedFounderNum ? parseInt(cachedFounderNum, 10) : null;
+                    currentBlockedUsers = [];
 
-                    if (!savedCallsign && db) {
+                    if (db) {
                         try {
                             const userSnap = await getDoc(doc(db, "users", user.uid));
-                            if (userSnap.exists() && userSnap.data().username) {
-                                savedCallsign = userSnap.data().username;
-                                localStorage.setItem(`radar_username_${user.uid}`, savedCallsign);
+                            if (userSnap.exists()) {
+                                const uData = userSnap.data();
+                                if (uData.username) {
+                                    savedCallsign = uData.username;
+                                    localStorage.setItem(`radar_username_${user.uid}`, savedCallsign);
+                                }
+                                if (typeof uData.openToTrades === 'boolean') {
+                                    currentOpenToTrades = uData.openToTrades;
+                                    localStorage.setItem(`radar_open_trades_${user.uid}`, String(currentOpenToTrades));
+                                }
+                                if (uData.tradePass) {
+                                    currentTradePass = uData.tradePass;
+                                    localStorage.setItem(`radar_tradepass_${user.uid}`, uData.tradePass);
+                                }
+                                if (typeof uData.founderNumber === 'number') {
+                                    currentFounderNumber = uData.founderNumber;
+                                    localStorage.setItem(`radar_founder_num_${user.uid}`, String(uData.founderNumber));
+                                }
+                                if (Array.isArray(uData.blockedUsers)) {
+                                    currentBlockedUsers = uData.blockedUsers;
+                                }
                             }
                         } catch (err) {
                             console.warn("Could not read user profile from Firestore:", err);
                         }
                     }
 
+                    document.getElementById('open-to-trades-toggle').checked = currentOpenToTrades;
+
                     if (savedCallsign) {
                         currentCallsign = savedCallsign;
                         document.getElementById('user-name').textContent = savedCallsign;
+                        // Auto-claim Founding 50 pass if they don't have one yet and spots remain
+                        if (!currentTradePass) {
+                            attemptClaimFoundingPass(user.uid);
+                        }
                     } else {
                         currentCallsign = null;
                         document.getElementById('user-name').textContent = 'Set Call Sign';
                         window.openCallsignModal(true);
                     }
+
+                    listenToUserInbox();
                 } else {
                     currentUser = null;
                     currentCallsign = null;
+                    currentTradePass = null;
+                    currentFounderNumber = null;
+                    currentBlockedUsers = [];
+                    userChats = [];
+                    if (unsubscribeInbox) { unsubscribeInbox(); unsubscribeInbox = null; }
+                    if (unsubscribeMessages) { unsubscribeMessages(); unsubscribeMessages = null; }
+
                     loginBtn.classList.remove('hidden');
                     profileDiv.classList.add('hidden');
                     profileDiv.classList.remove('flex');
+                    inboxBtn.classList.add('hidden');
+                    inboxBtn.classList.remove('flex');
+                    inboxUnreadBadge.classList.add('hidden');
                 }
                 renderFeed(document.getElementById('search-input').value);
             });
         }
 
+        // Listen to users collection for trade privacy, Call Signs, and Founder badges
+        function loadUsersDirectory() {
+            if (!db) return;
+            onSnapshot(collection(db, "users"), (snapshot) => {
+                const prefs = {};
+                snapshot.forEach(docSnap => {
+                    const d = docSnap.data();
+                    prefs[docSnap.id] = {
+                        username: d.username || 'Hunter',
+                        openToTrades: d.openToTrades !== false,
+                        tradePass: d.tradePass || null,
+                        founderNumber: typeof d.founderNumber === 'number' ? d.founderNumber : null
+                    };
+                });
+                userTradePrefs = prefs;
+                renderFeed(document.getElementById('search-input').value);
+            }, (err) => {
+                console.warn("Users directory listener skipped:", err);
+            });
+        }
+
         // ==========================================
-        // 3. HUNTER RANK SYSTEM
+        // 6. OPEN TO TRADES TOGGLE & BLOCKING
+        // ==========================================
+        document.getElementById('open-to-trades-toggle').addEventListener('change', async (e) => {
+            const isOpen = e.target.checked;
+            currentOpenToTrades = isOpen;
+
+            if (currentUser) {
+                localStorage.setItem(`radar_open_trades_${currentUser.uid}`, String(isOpen));
+                if (db) {
+                    try {
+                        await setDoc(doc(db, "users", currentUser.uid), {
+                            openToTrades: isOpen,
+                            updatedAt: serverTimestamp()
+                        }, { merge: true });
+                    } catch (err) {
+                        console.warn("Could not save openToTrades:", err);
+                    }
+                }
+            }
+            showToast(isOpen ? "Trade DMs enabled — collectors can message you." : "Trade DMs paused — Trade DM button hidden on your posts.");
+        });
+
+        function renderBlockedUsersInGarage() {
+            const section = document.getElementById('blocked-users-section');
+            const list = document.getElementById('blocked-users-list');
+            if (!currentUser || currentBlockedUsers.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+            section.classList.remove('hidden');
+            list.innerHTML = '';
+            currentBlockedUsers.forEach(uid => {
+                const name = userTradePrefs[uid]?.username || 'Blocked Trader';
+                const row = document.createElement('div');
+                row.className = "flex items-center justify-between bg-radar-panel border border-slate-800 rounded-lg px-3 py-1.5";
+                row.innerHTML = `
+                    <span class="text-xs text-slate-300 font-bold truncate">@${escapeHtml(name)}</span>
+                    <button type="button" onclick="unblockUser('${uid}')" class="text-[10px] font-bold uppercase tracking-wider text-radar-cyan hover:underline">Unblock</button>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        window.unblockUser = async function(uidToUnblock) {
+            if (!currentUser || !db) return;
+            currentBlockedUsers = currentBlockedUsers.filter(id => id !== uidToUnblock);
+            try {
+                await setDoc(doc(db, "users", currentUser.uid), {
+                    blockedUsers: arrayRemove(uidToUnblock)
+                }, { merge: true });
+                renderBlockedUsersInGarage();
+                renderFeed(document.getElementById('search-input').value);
+                renderInboxList();
+                showToast("Trader unblocked.");
+            } catch (err) {
+                showToast("Could not unblock user: " + err.message, true);
+            }
+        };
+
+        window.blockCurrentChatPartner = async function() {
+            if (!currentUser || !activeChatPartnerUid || !db) return;
+            const confirmed = await showConfirmModal(
+                "Block Trader",
+                `Block @${activeChatPartnerName}? You won't see their Trade DM button or be able to exchange messages until you unblock them in My Garage.`,
+                "Block"
+            );
+            if (!confirmed) return;
+
+            if (!currentBlockedUsers.includes(activeChatPartnerUid)) {
+                currentBlockedUsers.push(activeChatPartnerUid);
+            }
+            try {
+                await setDoc(doc(db, "users", currentUser.uid), {
+                    blockedUsers: arrayUnion(activeChatPartnerUid)
+                }, { merge: true });
+                updateChatBlockedState();
+                renderFeed(document.getElementById('search-input').value);
+                renderInboxList();
+                showToast(`Blocked @${activeChatPartnerName}.`);
+            } catch (err) {
+                showToast("Could not block trader: " + err.message, true);
+            }
+        };
+
+        // ==========================================
+        // 7. PRIVATE 1-ON-1 TRADE DM INBOX & CHAT
+        // ==========================================
+        function getDeterministicChatId(uid1, uid2) {
+            return [uid1, uid2].sort().join('_');
+        }
+
+        function listenToUserInbox() {
+            if (!db || !currentUser) return;
+            if (unsubscribeInbox) unsubscribeInbox();
+
+            const q = query(
+                collection(db, "chats"),
+                where("participants", "array-contains", currentUser.uid)
+            );
+
+            unsubscribeInbox = onSnapshot(q, (snapshot) => {
+                const chats = [];
+                snapshot.forEach(docSnap => {
+                    chats.push({ id: docSnap.id, ...docSnap.data() });
+                });
+
+                chats.sort((a, b) => {
+                    const tA = a.lastMessageAt?.toMillis ? a.lastMessageAt.toMillis() : 0;
+                    const tB = b.lastMessageAt?.toMillis ? b.lastMessageAt.toMillis() : 0;
+                    return tB - tA;
+                });
+
+                userChats = chats;
+                updateUnreadBadge();
+                renderInboxList();
+            }, (err) => {
+                console.warn("Inbox listener error:", err);
+            });
+        }
+
+        function updateUnreadBadge() {
+            if (!currentUser) return;
+            const unreadCount = userChats.filter(c =>
+                Array.isArray(c.unreadBy) && c.unreadBy.includes(currentUser.uid) &&
+                !isChatPartnerBlocked(c)
+            ).length;
+
+            if (unreadCount > 0) {
+                inboxUnreadBadge.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
+                inboxUnreadBadge.classList.remove('hidden');
+            } else {
+                inboxUnreadBadge.classList.add('hidden');
+            }
+        }
+
+        function isChatPartnerBlocked(chat) {
+            if (!currentUser || !Array.isArray(chat.participants)) return false;
+            const otherUid = chat.participants.find(id => id !== currentUser.uid);
+            return currentBlockedUsers.includes(otherUid);
+        }
+
+        function renderInboxList() {
+            const list = document.getElementById('inbox-list');
+            if (!currentUser || userChats.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-12 text-slate-500 text-xs font-mono uppercase tracking-wider leading-relaxed">
+                        No trade conversations yet.<br>Tap <span class="text-radar-cyan">🤝 Trade DM</span> on any post to start a swap!
+                    </div>`;
+                return;
+            }
+
+            const visibleChats = userChats.filter(c => !isChatPartnerBlocked(c));
+            if (visibleChats.length === 0) {
+                list.innerHTML = `<div class="text-center py-12 text-slate-500 text-xs font-mono uppercase tracking-wider">No active conversations.</div>`;
+                return;
+            }
+
+            list.innerHTML = '';
+            visibleChats.forEach(chat => {
+                const otherUid = (chat.participants || []).find(id => id !== currentUser.uid);
+                const otherName = (chat.participantNames && chat.participantNames[otherUid]) || userTradePrefs[otherUid]?.username || 'Hunter';
+                const isUnread = Array.isArray(chat.unreadBy) && chat.unreadBy.includes(currentUser.uid);
+                const timeStr = chat.lastMessageAt?.toDate ? timeAgo(chat.lastMessageAt.toDate()) : 'New';
+                const preview = chat.lastMessage || 'Tap to start chatting...';
+                const badgeHtml = getFounderBadgeHtml(otherUid, true);
+
+                const item = document.createElement('button');
+                item.type = 'button';
+                // Replying to existing inbox chats is always FREE
+                item.onclick = () => openDirectChat(otherUid, otherName, chat.contextCar || '', true);
+                item.className = `w-full text-left p-3 rounded-xl border transition flex items-start justify-between gap-2 ${isUnread ? 'bg-radar-cyan/10 border-radar-cyan/40' : 'bg-black/40 border-slate-800 hover:border-slate-700'}`;
+                item.innerHTML = `
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="text-xs font-bold text-white truncate">@${escapeHtml(otherName)}</span>
+                            ${badgeHtml}
+                            ${isUnread ? '<span class="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)] shrink-0"></span>' : ''}
+                        </div>
+                        ${chat.contextCar ? `<div class="text-[10px] text-radar-cyan/90 font-medium truncate mt-0.5"><i class="fas fa-car mr-1"></i>${escapeHtml(chat.contextCar)}</div>` : ''}
+                        <div class="text-xs text-slate-400 truncate mt-1">${escapeHtml(preview)}</div>
+                    </div>
+                    <div class="text-[10px] text-slate-500 font-mono shrink-0">${timeStr}</div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        window.openInboxModal = function() {
+            if (!currentUser) {
+                showToast("Please log in to open your Trade DM Inbox.", true);
+                return;
+            }
+            const modal = document.getElementById('trade-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            window.showInboxView();
+        };
+
+        window.closeInboxModal = function() {
+            const modal = document.getElementById('trade-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            if (unsubscribeMessages) {
+                unsubscribeMessages();
+                unsubscribeMessages = null;
+            }
+            activeChatId = null;
+        };
+
+        window.showInboxView = function() {
+            if (unsubscribeMessages) {
+                unsubscribeMessages();
+                unsubscribeMessages = null;
+            }
+            activeChatId = null;
+            document.getElementById('trade-chat-view').classList.add('hidden');
+            document.getElementById('trade-chat-view').classList.remove('flex');
+            document.getElementById('trade-inbox-view').classList.remove('hidden');
+            document.getElementById('trade-inbox-view').classList.add('flex');
+            renderInboxList();
+        };
+
+        function updateChatBlockedState() {
+            const isBlocked = currentBlockedUsers.includes(activeChatPartnerUid);
+            document.getElementById('chat-blocked-notice').classList.toggle('hidden', !isBlocked);
+            document.getElementById('chat-form').classList.toggle('hidden', isBlocked);
+            document.getElementById('chat-block-btn').classList.toggle('hidden', isBlocked);
+        }
+
+        window.openDirectChat = async function(partnerUid, partnerCallsign, contextCar = '', fromExistingInbox = false) {
+            if (!currentUser) {
+                showToast("Please log in to send a Trade DM.", true);
+                return;
+            }
+            if (!currentCallsign) {
+                window.openCallsignModal(true);
+                return;
+            }
+            if (!partnerUid || partnerUid === currentUser.uid) return;
+
+            const candidateChatId = getDeterministicChatId(currentUser.uid, partnerUid);
+            const alreadyHasChat = fromExistingInbox || userChats.some(c => c.id === candidateChatId);
+            const hasTradePass = currentTradePass === 'founder' || currentTradePass === 'active';
+
+            // "Start Paid, Reply Free" Gate:
+            // Existing conversations are always free; starting a brand-new Trade DM requires Founding 50 or Active Trade Pass
+            if (!alreadyHasChat && !hasTradePass) {
+                window.openUpgradeModal();
+                return;
+            }
+
+            const modal = document.getElementById('trade-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            document.getElementById('trade-inbox-view').classList.add('hidden');
+            document.getElementById('trade-inbox-view').classList.remove('flex');
+            document.getElementById('trade-chat-view').classList.remove('hidden');
+            document.getElementById('trade-chat-view').classList.add('flex');
+
+            activeChatPartnerUid = partnerUid;
+            activeChatPartnerName = partnerCallsign || 'Hunter';
+            activeChatContextCar = contextCar || '';
+            activeChatId = candidateChatId;
+
+            document.getElementById('chat-partner-name').textContent = `@${activeChatPartnerName}`;
+            const partnerBadgeEl = document.getElementById('chat-partner-badge');
+            const badgeHtml = getFounderBadgeHtml(partnerUid, true);
+            if (badgeHtml) {
+                partnerBadgeEl.innerHTML = badgeHtml;
+                partnerBadgeEl.classList.remove('hidden');
+            } else {
+                partnerBadgeEl.innerHTML = '';
+                partnerBadgeEl.classList.add('hidden');
+            }
+
+            document.getElementById('chat-context-car').textContent = activeChatContextCar ? `Re: ${activeChatContextCar}` : 'Private Trade Channel';
+            updateChatBlockedState();
+
+            if (db) {
+                try {
+                    const chatRef = doc(db, "chats", activeChatId);
+                    const snap = await getDoc(chatRef);
+                    if (snap.exists()) {
+                        await updateDoc(chatRef, {
+                            unreadBy: arrayRemove(currentUser.uid)
+                        });
+                    }
+                } catch (err) {
+                    console.warn("Could not clear unread status:", err);
+                }
+
+                if (unsubscribeMessages) unsubscribeMessages();
+                const msgQuery = query(
+                    collection(db, "chats", activeChatId, "messages"),
+                    orderBy("createdAt", "asc"),
+                    limit(100)
+                );
+
+                unsubscribeMessages = onSnapshot(msgQuery, (snapshot) => {
+                    const container = document.getElementById('chat-messages');
+                    container.innerHTML = '';
+
+                    if (snapshot.empty) {
+                        container.innerHTML = `
+                            <div class="text-center py-8 text-slate-500 text-xs font-mono">
+                                Start your trade conversation with @${escapeHtml(activeChatPartnerName)}.
+                            </div>`;
+                        return;
+                    }
+
+                    snapshot.forEach(docSnap => {
+                        const m = docSnap.data();
+                        const isMine = m.senderId === currentUser.uid;
+                        const timeStr = m.createdAt?.toDate
+                            ? m.createdAt.toDate().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+                            : '...';
+
+                        const row = document.createElement('div');
+                        row.className = `flex flex-col ${isMine ? 'items-end' : 'items-start'}`;
+                        row.innerHTML = `
+                            <div class="max-w-[82%] px-3.5 py-2 rounded-2xl text-xs leading-relaxed break-words ${isMine ? 'bg-radar-cyan text-black font-medium rounded-br-sm' : 'bg-slate-800 text-slate-100 rounded-bl-sm border border-slate-700'}">
+                                ${escapeHtml(m.text || '')}
+                            </div>
+                            <span class="text-[9px] text-slate-500 font-mono mt-0.5 px-1">${timeStr}</span>
+                        `;
+                        container.appendChild(row);
+                    });
+
+                    container.scrollTop = container.scrollHeight;
+                }, (err) => {
+                    console.warn("Messages listener error:", err);
+                });
+            }
+        };
+
+        document.getElementById('chat-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!db || !currentUser || !activeChatId || !activeChatPartnerUid) return;
+            if (currentBlockedUsers.includes(activeChatPartnerUid)) return;
+
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            input.value = '';
+            const chatRef = doc(db, "chats", activeChatId);
+
+            try {
+                await setDoc(chatRef, {
+                    participants: [currentUser.uid, activeChatPartnerUid],
+                    participantNames: {
+                        [currentUser.uid]: currentCallsign || 'Hunter',
+                        [activeChatPartnerUid]: activeChatPartnerName
+                    },
+                    lastMessage: text,
+                    lastMessageAt: serverTimestamp(),
+                    lastSenderId: currentUser.uid,
+                    unreadBy: [activeChatPartnerUid],
+                    contextCar: activeChatContextCar || ''
+                }, { merge: true });
+
+                await addDoc(collection(db, "chats", activeChatId, "messages"), {
+                    text,
+                    senderId: currentUser.uid,
+                    senderName: currentCallsign || 'Hunter',
+                    createdAt: serverTimestamp()
+                });
+            } catch (err) {
+                console.error("Send message failed:", err);
+                showToast("Could not send message: " + err.message, true);
+            }
+        });
+
+        // ==========================================
+        // 8. HUNTER RANK SYSTEM
         // ==========================================
         function computeHunterScores() {
             const scores = {};
+            const stats = {};
             allReports.forEach(r => {
                 const key = r.userId || r.user || 'Anonymous Hunter';
                 if (!scores[key]) scores[key] = 0;
+                if (!stats[key]) stats[key] = { reports: 0, photos: 0, vouches: 0 };
+
                 scores[key] += 10;
-                if (r.image) scores[key] += 5;
-                scores[key] += (r.vouches || 0) * 5;
+                stats[key].reports += 1;
+
+                if (r.image) {
+                    scores[key] += 5;
+                    stats[key].photos += 1;
+                }
+                const v = r.vouches || 0;
+                scores[key] += v * 5;
+                stats[key].vouches += v;
             });
             hunterScores = scores;
+            hunterStats = stats;
         }
 
         function getHunterRank(points) {
-            if (points >= 200) return { title: 'Master Hunter', icon: '🏆', classes: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40' };
-            if (points >= 100) return { title: 'Elite Recon', icon: '🛰️', classes: 'bg-purple-500/20 text-purple-300 border-purple-500/40' };
-            if (points >= 50) return { title: 'Peg Veteran', icon: '⚡', classes: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40' };
-            if (points >= 20) return { title: 'Peg Hunter', icon: '🎯', classes: 'bg-radar-cyan/15 text-radar-cyan border-radar-cyan/30' };
-            return { title: 'Rookie Spotter', icon: '🔰', classes: 'bg-slate-800 text-slate-400 border-slate-700' };
+            if (points >= 150) return { title: 'Master Hunter', icon: '🏆', next: 150, min: 150, classes: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40' };
+            if (points >= 75) return { title: 'Treasure Tracker', icon: '🛰️', next: 150, min: 75, classes: 'bg-purple-500/20 text-purple-300 border-purple-500/40' };
+            if (points >= 25) return { title: 'Peg Hunter', icon: '🎯', next: 75, min: 25, classes: 'bg-radar-cyan/15 text-radar-cyan border-radar-cyan/30' };
+            return { title: 'Rookie Spotter', icon: '🔰', next: 25, min: 0, classes: 'bg-slate-800 text-slate-400 border-slate-700' };
         }
 
         // ==========================================
-        // 4. PRIVACY-FIRST STORE GEOCODING
+        // 9. PRIVACY-FIRST STORE GEOCODING
         // ==========================================
-        async function geocodeStoreLocation(storeText) {
+        async function geocodeStoreLocation(storeName, townName) {
             const queryNominatim = async (q) => {
                 const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=gb&limit=1&q=${encodeURIComponent(q)}`;
                 const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
@@ -663,20 +1509,10 @@
             };
 
             try {
-                let coords = await queryNominatim(storeText);
+                let coords = await queryNominatim(`${storeName} ${townName} UK`);
                 if (coords) return coords;
-
-                if (storeText.includes(',')) {
-                    const townPart = storeText.split(',').pop().trim();
-                    if (townPart.length >= 2) {
-                        coords = await queryNominatim(townPart);
-                        if (coords) return coords;
-                    }
-                }
-
-                const words = storeText.trim().split(/\s+/);
-                if (words.length > 1) {
-                    coords = await queryNominatim(words[words.length - 1]);
+                if (townName && townName.trim().length >= 2) {
+                    coords = await queryNominatim(`${townName} UK`);
                     if (coords) return coords;
                 }
             } catch (err) {
@@ -685,17 +1521,17 @@
             return null;
         }
 
-        // Tab Switching
+        // ==========================================
+        // 10. TABS, MODALS & PHOTO COMPRESSION
+        // ==========================================
         window.switchTab = function(tab) {
             ['feed', 'map', 'videos'].forEach(t => {
                 document.getElementById(`view-${t}`).classList.add('hidden');
-                const btn = document.getElementById(`tab-${t}`);
-                btn.className = "flex-1 py-2 text-xs font-bold tracking-wider rounded-md text-slate-400 hover:text-white transition-all";
+                document.getElementById(`tab-${t}`).className = "flex-1 py-2 text-xs font-bold tracking-wider rounded-lg text-slate-400 hover:text-white transition-all";
             });
 
             document.getElementById(`view-${tab}`).classList.remove('hidden');
-            const activeBtn = document.getElementById(`tab-${tab}`);
-            activeBtn.className = "flex-1 py-2 text-xs font-bold tracking-wider rounded-md bg-radar-cyan text-black transition-all";
+            document.getElementById(`tab-${tab}`).className = "flex-1 py-2 text-xs font-bold tracking-wider rounded-lg bg-radar-cyan text-black transition-all";
 
             if (tab === 'map') {
                 initMap();
@@ -708,9 +1544,8 @@
             } else if (tab === 'videos') {
                 fetchDiecastNews();
             }
-        }
+        };
 
-        // Report Stock Modal Controls (Create & Edit)
         window.openModal = function(reportToEdit = null) {
             const modal = document.getElementById('report-modal');
             const content = document.getElementById('modal-content');
@@ -721,8 +1556,18 @@
                 editingReportId = reportToEdit.id;
                 titleEl.innerHTML = '<i class="fas fa-pen text-radar-cyan mr-2"></i> Edit Intel';
                 submitBtn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
-                document.getElementById('store-name').value = reportToEdit.store || '';
-                document.getElementById('car-details').value = reportToEdit.details || '';
+                document.getElementById('car-name').value = reportToEdit.car || reportToEdit.details || '';
+
+                if (reportToEdit.town) {
+                    document.getElementById('store-name').value = reportToEdit.storeName || reportToEdit.store || '';
+                    document.getElementById('town-name').value = reportToEdit.town || '';
+                } else {
+                    const parts = (reportToEdit.store || '').split(',');
+                    document.getElementById('store-name').value = (parts[0] || '').trim();
+                    document.getElementById('town-name').value = parts.slice(1).join(',').trim();
+                }
+
+                document.getElementById('car-details').value = reportToEdit.car ? (reportToEdit.details || '') : '';
                 document.getElementById('use-live-gps').checked = false;
 
                 if (reportToEdit.image) {
@@ -743,7 +1588,7 @@
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             setTimeout(() => content.classList.remove('translate-y-full'), 10);
-        }
+        };
 
         window.closeModal = function() {
             const modal = document.getElementById('report-modal');
@@ -756,32 +1601,76 @@
                 editingReportId = null;
                 window.removePhoto();
             }, 300);
-        }
+        };
 
-        // Garage ISO Modal Controls
         window.openGarageModal = function() {
             for (let i = 1; i <= 5; i++) {
                 document.getElementById(`iso-${i}`).value = localStorage.getItem(`iso-${i}`) || '';
             }
+            document.getElementById('open-to-trades-toggle').checked = currentOpenToTrades;
+            renderBlockedUsersInGarage();
+
+            const callsignRow = document.getElementById('garage-callsign-row');
+            const tpCard = document.getElementById('garage-tradepass-card');
+            const tpTitle = document.getElementById('garage-tradepass-title');
+            const tpSub = document.getElementById('garage-tradepass-sub');
+            const tpUpgradeBtn = document.getElementById('garage-upgrade-btn');
             const rankBanner = document.getElementById('garage-rank-banner');
+
             if (currentUser) {
+                callsignRow.classList.remove('hidden');
+                document.getElementById('garage-callsign-text').textContent = currentCallsign ? `@${currentCallsign}` : 'Not set yet';
+
+                // Trade Pass Status Card
+                tpCard.classList.remove('hidden');
+                if (currentTradePass === 'founder') {
+                    tpCard.className = "mb-4 rounded-xl p-3.5 border bg-amber-500/10 border-amber-500/40";
+                    tpTitle.className = "text-sm font-extrabold text-amber-300 mt-0.5";
+                    tpTitle.textContent = `👑 Founding Hunter #${currentFounderNumber || '?'} — Free For Life`;
+                    tpSub.textContent = "Unlimited 1-on-1 Trade DMs unlocked permanently.";
+                    tpUpgradeBtn.classList.add('hidden');
+                } else if (currentTradePass === 'active') {
+                    tpCard.className = "mb-4 rounded-xl p-3.5 border bg-radar-cyan/10 border-radar-cyan/40";
+                    tpTitle.className = "text-sm font-extrabold text-radar-cyan mt-0.5";
+                    tpTitle.textContent = "✅ Trade Pass Active";
+                    tpSub.textContent = "Unlimited 1-on-1 Trade DMs unlocked.";
+                    tpUpgradeBtn.classList.add('hidden');
+                } else {
+                    tpCard.className = "mb-4 rounded-xl p-3.5 border bg-black/50 border-slate-800";
+                    tpTitle.className = "text-sm font-bold text-slate-200 mt-0.5";
+                    tpTitle.textContent = "🔒 Standard Member";
+                    tpSub.textContent = "Reply to incoming DMs free, or upgrade to start new trades.";
+                    tpUpgradeBtn.classList.remove('hidden');
+                }
+
+                // Hunter Rank
                 const pts = hunterScores[currentUser.uid] || 0;
+                const st = hunterStats[currentUser.uid] || { reports: 0, photos: 0, vouches: 0 };
                 const rank = getHunterRank(pts);
+                const pct = rank.next === rank.min ? 100 : Math.min(100, Math.round(((pts - rank.min) / (rank.next - rank.min)) * 100));
+
                 document.getElementById('garage-rank-title').textContent = `${rank.icon} ${rank.title}`;
-                document.getElementById('garage-rank-points').textContent = `${pts} PTS`;
+                document.getElementById('garage-rank-points').textContent = `${pts} XP`;
+                document.getElementById('garage-xp-bar').style.width = `${pct}%`;
+                document.getElementById('stat-reports').textContent = st.reports;
+                document.getElementById('stat-photos').textContent = st.photos;
+                document.getElementById('stat-vouches').textContent = st.vouches;
                 rankBanner.classList.remove('hidden');
             } else {
+                callsignRow.classList.add('hidden');
+                tpCard.classList.add('hidden');
                 rankBanner.classList.add('hidden');
             }
+
             const modal = document.getElementById('garage-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-        }
+        };
 
         window.closeGarageModal = function() {
             document.getElementById('garage-modal').classList.add('hidden');
             document.getElementById('garage-modal').classList.remove('flex');
-        }
+        };
 
         document.getElementById('garage-form').addEventListener('submit', function(e) {
             e.preventDefault();
@@ -792,7 +1681,7 @@
             showToast("Garage ISO list saved!");
         });
 
-        // Radar Call Sign Modal Controls
+        // Radar Call Sign Modal
         window.openCallsignModal = function(isFirstTime = false) {
             const modal = document.getElementById('callsign-modal');
             const input = document.getElementById('callsign-input');
@@ -806,14 +1695,13 @@
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             setTimeout(() => input.focus(), 50);
-        }
+        };
 
         window.closeCallsignModal = function() {
             if (!currentCallsign && currentUser) return;
-            const modal = document.getElementById('callsign-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
+            document.getElementById('callsign-modal').classList.add('hidden');
+            document.getElementById('callsign-modal').classList.remove('flex');
+        };
 
         document.getElementById('callsign-form').addEventListener('submit', async function(e) {
             e.preventDefault();
@@ -826,7 +1714,6 @@
                 errorEl.classList.remove('hidden');
                 return;
             }
-
             if (!/^[a-zA-Z0-9 _-]+$/.test(cleanCallsign)) {
                 errorEl.textContent = "Use only letters, numbers, spaces, underscores, or hyphens.";
                 errorEl.classList.remove('hidden');
@@ -842,16 +1729,21 @@
                     try {
                         await setDoc(doc(db, "users", currentUser.uid), {
                             username: cleanCallsign,
+                            openToTrades: currentOpenToTrades,
                             updatedAt: serverTimestamp()
                         }, { merge: true });
                     } catch (err) {
-                        console.warn("Could not save Radar Call Sign to Firestore, using local backup:", err);
+                        console.warn("Could not save Radar Call Sign to Firestore:", err);
                     }
+                    // Attempt to auto-claim Founding 50 pass if not already claimed
+                    await attemptClaimFoundingPass(currentUser.uid);
                 }
             }
 
             window.closeCallsignModal();
-            showToast(`Radar Call Sign set to @${cleanCallsign}`);
+            if (currentTradePass !== 'founder') {
+                showToast(`Radar Call Sign set to @${cleanCallsign}`);
+            }
         });
 
         // Photo Upload & Compression
@@ -884,12 +1776,14 @@
             document.getElementById('photo-upload').value = '';
             document.getElementById('image-preview').src = '';
             document.getElementById('image-preview-container').style.display = 'none';
-        }
+        };
 
-        // Leaflet Map Engine
+        // ==========================================
+        // 11. LEAFLET MAP ENGINE
+        // ==========================================
         function initMap() {
             if (map) return;
-            map = L.map('map', { zoomControl: false }).setView([54.0, -2.5], 6);
+            map = L.map('map', { zoomControl: false }).setView([54.5, -2.5], 6);
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 attribution: '&copy; OpenStreetMap contributors'
             }).addTo(map);
@@ -909,20 +1803,21 @@
                         iconAnchor: [8, 8]
                     });
                     const marker = L.marker([data.location.lat, data.location.lng], { icon: pulseIcon }).addTo(map);
+                    const carTitle = data.car || data.details || 'Diecast Stock';
                     const popupHtml = `
                         <div style="color:#050510; min-width:160px;">
-                            <div style="font-weight:bold; font-size:13px; margin-bottom:2px;">${escapeHtml(data.store || 'Unknown Store')}</div>
-                            <div style="font-size:12px; margin-bottom:4px;">${escapeHtml(data.details || '')}</div>
-                            <div style="font-size:10px; color:#475569;">Spotted by ${escapeHtml(data.user || 'Anonymous Hunter')}</div>
+                            <div style="font-weight:bold; font-size:13px; margin-bottom:2px;">${escapeHtml(carTitle)}</div>
+                            <div style="font-size:11px; font-weight:600; color:#15803d; margin-bottom:4px;">${escapeHtml(data.store || 'Unknown Store')}</div>
+                            <div style="font-size:10px; color:#475569;">Spotted by @${escapeHtml(data.user || 'Anonymous')}</div>
                         </div>`;
                     marker.bindPopup(popupHtml);
                     markers.push(marker);
                 }
             });
-        }
+        };
 
         // ==========================================
-        // 5. CREATE, EDIT, DELETE & VOUCH ACTIONS
+        // 12. CREATE, EDIT, DELETE & VOUCH REPORTS
         // ==========================================
         document.getElementById('report-form').addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -937,7 +1832,10 @@
             }
 
             const btn = document.getElementById('report-submit-btn');
-            const storeText = document.getElementById('store-name').value.trim();
+            const carText = document.getElementById('car-name').value.trim();
+            const storeNameText = document.getElementById('store-name').value.trim();
+            const townText = document.getElementById('town-name').value.trim();
+            const combinedStore = townText ? `${storeNameText}, ${townText}` : storeNameText;
             const detailsText = document.getElementById('car-details').value.trim();
             const useLiveGps = document.getElementById('use-live-gps').checked;
 
@@ -954,12 +1852,15 @@
                     ));
                 }
                 if (!coords) {
-                    coords = await geocodeStoreLocation(storeText);
+                    coords = await geocodeStoreLocation(storeNameText, townText);
                 }
 
                 if (editingReportId) {
                     const updatePayload = {
-                        store: storeText,
+                        car: carText,
+                        store: combinedStore,
+                        storeName: storeNameText,
+                        town: townText,
                         details: detailsText,
                         image: uploadedBase64Image,
                         editedAt: serverTimestamp()
@@ -969,12 +1870,14 @@
                     showToast("Intel updated!");
                 } else {
                     await addDoc(collection(db, "reports"), {
-                        store: storeText,
+                        car: carText,
+                        store: combinedStore,
+                        storeName: storeNameText,
+                        town: townText,
                         details: detailsText,
                         timestamp: serverTimestamp(),
                         user: currentCallsign || 'Anonymous Hunter',
                         userId: currentUser ? currentUser.uid : null,
-                        avatar: currentUser ? currentUser.photoURL : null,
                         image: uploadedBase64Image,
                         grail: localStorage.getItem('iso-1') || null,
                         location: coords,
@@ -999,7 +1902,7 @@
             const report = allReports.find(r => r.id === reportId);
             if (!report) return;
             window.openModal(report);
-        }
+        };
 
         window.deleteReport = async function(reportId) {
             if (!db || !currentUser) return;
@@ -1009,10 +1912,9 @@
                 await deleteDoc(doc(db, "reports", reportId));
                 showToast("Report deleted.");
             } catch (err) {
-                console.error("Delete failed:", err);
                 showToast("Could not delete post: " + err.message, true);
             }
-        }
+        };
 
         window.toggleVouch = async function(reportId) {
             if (!db) return;
@@ -1037,12 +1939,13 @@
                     vouches: increment(alreadyVouched ? -1 : 1)
                 });
             } catch (err) {
-                console.error("Vouch failed:", err);
                 showToast("Could not update Thanks: " + err.message, true);
             }
-        }
+        };
 
-        // Live Feed Listener & Rendering
+        // ==========================================
+        // 13. LIVE FEED LISTENER & RENDERER
+        // ==========================================
         function loadFeed() {
             const q = query(collection(db, "reports"), orderBy("timestamp", "desc"), limit(50));
             onSnapshot(q, (snapshot) => {
@@ -1053,6 +1956,8 @@
                 computeHunterScores();
                 renderFeed(document.getElementById('search-input').value);
                 if (map) window.refreshMapMarkers();
+            }, (err) => {
+                console.warn("Feed listener error:", err);
             });
         }
 
@@ -1063,7 +1968,9 @@
 
             const filtered = allReports.filter(data => {
                 if (!filter) return true;
-                return (data.store || '').toLowerCase().includes(filter) ||
+                return (data.car || '').toLowerCase().includes(filter) ||
+                       (data.store || '').toLowerCase().includes(filter) ||
+                       (data.town || '').toLowerCase().includes(filter) ||
                        (data.details || '').toLowerCase().includes(filter) ||
                        (data.user || '').toLowerCase().includes(filter);
             });
@@ -1074,47 +1981,57 @@
             }
 
             filtered.forEach(data => {
-                const timeString = data.timestamp ? timeAgo(data.timestamp.toDate()) : 'Just now';
+                const timeString = data.timestamp?.toDate ? timeAgo(data.timestamp.toDate()) : 'Just now';
                 const editedBadge = data.editedAt ? ' <span class="text-slate-500 italic">(edited)</span>' : '';
-                const avatarUrl = data.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(data.user || 'Hunter')}&background=0b1120&color=22c55e`;
-                const storeText = data.store || 'Unknown Store';
-                const detailsText = data.details || '';
-                const brandWord = storeText.split(/[\s,]+/)[0] || storeText;
+                const carTitle = data.car || data.details || 'Diecast Find';
+                const notesText = data.car ? (data.details || '') : '';
+                const storeDisplay = data.store || 'Unknown Store';
+                const chainName = data.storeName || storeDisplay.split(/[\s,]+/)[0] || storeDisplay;
+                const authorName = data.user || 'Anonymous Hunter';
 
-                const exactStoreUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(storeText)}`;
-                const nearestStoreUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(brandWord + ' near me')}`;
-                const ebayUrl = `https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent(detailsText)}&LH_Sold=1&LH_Complete=1`;
+                const exactStoreUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(storeDisplay + ' UK')}`;
+                const nearestStoreUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(chainName + ' near me')}`;
+                const ebayUrl = `https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent(carTitle)}&LH_Sold=1&LH_Complete=1`;
 
-                const scoreKey = data.userId || data.user || 'Anonymous Hunter';
+                const scoreKey = data.userId || authorName;
                 const rank = getHunterRank(hunterScores[scoreKey] || 0);
+                const founderBadgeHtml = getFounderBadgeHtml(data.userId, true);
 
                 const isOwner = Boolean(currentUser && data.userId && data.userId === currentUser.uid);
                 const vouchCount = Math.max(0, data.vouches || 0);
                 const hasVouched = Boolean(currentUser && Array.isArray(data.vouchedBy) && data.vouchedBy.includes(currentUser.uid));
 
+                const authorOpenToTrades = data.userId ? (userTradePrefs[data.userId]?.openToTrades !== false) : false;
+                const isBlocked = data.userId && currentBlockedUsers.includes(data.userId);
+                const showTradeDmBtn = Boolean(data.userId && !isOwner && authorOpenToTrades && !isBlocked);
+
                 const card = document.createElement('div');
                 card.className = "bg-radar-panel border border-slate-800 rounded-xl p-4 shadow-lg space-y-3";
                 card.innerHTML = `
+                    <!-- Card Header: Call Sign + Rank + Founder Badge + Store -->
                     <div class="flex items-start justify-between gap-2">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <img src="${avatarUrl}" alt="Avatar" class="w-8 h-8 rounded-full border border-radar-cyan/40 object-cover shrink-0">
-                            <div class="min-w-0">
-                                <div class="text-xs font-bold text-white flex items-center flex-wrap gap-1.5">
-                                    <span class="truncate max-w-[130px]">${escapeHtml(data.user || 'Anonymous Hunter')}</span>
-                                    <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider border ${rank.classes}">
-                                        ${rank.icon} ${rank.title}
-                                    </span>
-                                </div>
-                                <div class="text-[10px] text-slate-400 font-mono">${timeString}${editedBadge}</div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-white flex items-center flex-wrap gap-1.5">
+                                <span class="truncate max-w-[130px]">@${escapeHtml(authorName)}</span>
+                                <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider border ${rank.classes}">
+                                    ${rank.icon} ${rank.title}
+                                </span>
+                                ${founderBadgeHtml}
                             </div>
+                            <div class="text-[10px] text-slate-400 font-mono mt-0.5">${timeString}${editedBadge}</div>
                         </div>
-                        <a href="${exactStoreUrl}" target="_blank" class="text-right group shrink-0 max-w-[44%]">
+                        <a href="${exactStoreUrl}" target="_blank" rel="noopener noreferrer" class="text-right group shrink-0 max-w-[44%]">
                             <span class="inline-flex items-center gap-1 bg-radar-cyan/10 text-radar-cyan border border-radar-cyan/30 px-2.5 py-1 rounded-full text-[11px] font-bold group-hover:bg-radar-cyan group-hover:text-black transition max-w-full">
                                 <i class="fas fa-store text-[10px] shrink-0"></i>
-                                <span class="truncate">${escapeHtml(storeText)}</span>
-                                <i class="fas fa-external-link-alt text-[9px] ml-0.5 shrink-0"></i>
+                                <span class="truncate">${escapeHtml(storeDisplay)}</span>
                             </span>
                         </a>
+                    </div>
+
+                    <!-- Car Title & Notes -->
+                    <div>
+                        <h3 class="text-sm font-bold text-white leading-snug">${escapeHtml(carTitle)}</h3>
+                        ${notesText ? `<p class="text-xs text-slate-300 mt-1 leading-relaxed whitespace-pre-line">${escapeHtml(notesText)}</p>` : ''}
                     </div>
 
                     ${data.grail ? `
@@ -1123,39 +2040,48 @@
                             <span class="text-[10px] text-slate-300"><span class="text-yellow-400 font-bold uppercase">ISO Grail:</span> ${escapeHtml(data.grail)}</span>
                         </div>` : ''}
 
-                    <p class="text-sm text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(detailsText)}</p>
-
                     ${data.image ? `
                         <div class="rounded-lg overflow-hidden border border-slate-800 bg-black">
                             <img src="${data.image}" alt="Stock Photo" class="w-full max-h-64 object-cover">
                         </div>` : ''}
 
-                    <!-- Vouch / Thanks + Owner Edit/Delete Bar -->
-                    <div class="flex items-center justify-between pt-1">
-                        <button type="button" onclick="toggleVouch('${data.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider transition border ${hasVouched ? 'bg-orange-500/20 text-orange-400 border-orange-500/50 shadow-[0_0_10px_rgba(249,115,22,0.2)]' : 'bg-black/50 text-slate-300 border-slate-700 hover:border-orange-500/40 hover:text-orange-400'}">
-                            <span>🔥</span>
-                            <span>Thanks</span>
-                            <span class="font-mono ${hasVouched ? 'text-orange-300' : 'text-slate-400'}">${vouchCount}</span>
-                        </button>
+                    <!-- Vouch / Thanks + Trade DM + Owner Edit/Delete -->
+                    <div class="flex items-center justify-between gap-2 pt-1 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="toggleVouch('${data.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider transition border ${hasVouched ? 'bg-orange-500/20 text-orange-400 border-orange-500/50 shadow-[0_0_10px_rgba(249,115,22,0.2)]' : 'bg-black/50 text-slate-300 border-slate-700 hover:border-orange-500/40 hover:text-orange-400'}">
+                                <span>🔥</span>
+                                <span>Thanks</span>
+                                <span class="font-mono ${hasVouched ? 'text-orange-300' : 'text-slate-400'}">${vouchCount}</span>
+                            </button>
+
+                            ${showTradeDmBtn ? `
+                                <button type="button" onclick="openDirectChat('${data.userId}', '${escapeJs(authorName)}', '${escapeJs(carTitle)}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider transition border bg-radar-cyan/10 text-radar-cyan border-radar-cyan/40 hover:bg-radar-cyan hover:text-black">
+                                    <span>🤝</span>
+                                    <span>Trade DM</span>
+                                </button>` : ''}
+                        </div>
 
                         ${isOwner ? `
                             <div class="flex items-center gap-1.5">
                                 <button type="button" onclick="editReport('${data.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-slate-800/80 text-slate-300 hover:text-radar-cyan hover:border-radar-cyan/40 border border-slate-700 transition" title="Edit Post">
-                                    <i class="fas fa-pen"></i> Edit
+                                    ✏️ Edit
                                 </button>
                                 <button type="button" onclick="deleteReport('${data.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-red-950/50 text-red-400 hover:bg-red-900/60 border border-red-800/50 transition" title="Delete Post">
-                                    <i class="fas fa-trash"></i>
+                                    🗑️
                                 </button>
                             </div>` : ''}
                     </div>
 
-                    <!-- Action Buttons: eBay & Nearest Store -->
-                    <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800/80">
-                        <a href="${ebayUrl}" target="_blank" class="flex items-center justify-center gap-1.5 bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/30 py-2 px-3 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">
-                            <i class="fas fa-tags"></i> Check eBay Prices
+                    <!-- Action Buttons: Directions, Nearest Store & eBay UK -->
+                    <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-slate-800/80">
+                        <a href="${exactStoreUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 py-2 px-2 rounded-lg text-[10px] font-bold uppercase tracking-wider transition">
+                            <span>📍</span> Directions
                         </a>
-                        <a href="${nearestStoreUrl}" target="_blank" class="flex items-center justify-center gap-1.5 bg-radar-cyan/10 hover:bg-radar-cyan/20 text-radar-cyan border border-radar-cyan/30 py-2 px-3 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">
-                            <i class="fas fa-location-arrow"></i> Nearest ${escapeHtml(brandWord)}
+                        <a href="${nearestStoreUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 bg-radar-cyan/10 hover:bg-radar-cyan/20 text-radar-cyan border border-radar-cyan/30 py-2 px-2 rounded-lg text-[10px] font-bold uppercase tracking-wider transition">
+                            <span>🏪</span> Nearest
+                        </a>
+                        <a href="${ebayUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/30 py-2 px-2 rounded-lg text-[10px] font-bold uppercase tracking-wider transition">
+                            <span>🏷️</span> eBay UK
                         </a>
                     </div>
                 `;
@@ -1167,7 +2093,9 @@
             renderFeed(e.target.value);
         });
 
-        // Triple-Threat YouTube Video Feed (Lamley, The Wheel Collector, Custom Collects)
+        // ==========================================
+        // 14. UK DIECAST YOUTUBE VIDEOS TAB
+        // ==========================================
         async function fetchDiecastNews() {
             const container = document.getElementById('view-videos');
             const list = document.getElementById('news-feed-list');
@@ -1181,7 +2109,6 @@
             ];
 
             let allVideos = [];
-
             const results = await Promise.allSettled(feeds.map(async (feed) => {
                 const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(feed.url)}`;
                 const res = await fetch(proxyUrl);
@@ -1206,15 +2133,13 @@
             }));
 
             results.forEach(r => {
-                if (r.status === 'fulfilled' && Array.isArray(r.value)) {
-                    allVideos = allVideos.concat(r.value);
-                }
+                if (r.status === 'fulfilled' && Array.isArray(r.value)) allVideos = allVideos.concat(r.value);
             });
 
             if (allVideos.length === 0) {
                 allVideos = [
                     {
-                        title: "HOT WHEELS SPEEDRUN: 10 STORES BEFORE LUNCH TIME !!",
+                        title: "HOT WHEELS SPEEDRUN: 10 UK STORES BEFORE LUNCH TIME !!",
                         link: "https://www.youtube.com/watch?v=soR54mMb8DM",
                         pubDate: new Date().toISOString(),
                         author: "Custom Collects",
@@ -1258,7 +2183,7 @@
                             <span class="text-slate-400 text-[10px] font-mono">${pubDate}</span>
                         </div>
                         <h3 class="text-white font-bold text-sm leading-snug mb-3">${escapeHtml(item.title)}</h3>
-                        <a href="${item.link}" target="_blank" class="w-full flex items-center justify-center text-slate-200 hover:text-white bg-red-900/60 hover:bg-red-800/80 border border-red-700/50 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all">
+                        <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center text-slate-200 hover:text-white bg-red-900/60 hover:bg-red-800/80 border border-red-700/50 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all">
                             Watch Video
                         </a>
                     </div>
@@ -1269,7 +2194,9 @@
             container.dataset.loaded = 'true';
         }
 
-        // Helpers
+        // ==========================================
+        // 15. UTILITY HELPERS
+        // ==========================================
         function timeAgo(date) {
             const seconds = Math.floor((new Date() - date) / 1000);
             if (seconds < 60) return 'Just now';
@@ -1287,6 +2214,14 @@
                 .replace(/>/g, "&gt;")
                 .replace(/"/g, "&quot;")
                 .replace(/'/g, "&#039;");
+        }
+
+        function escapeJs(str) {
+            return String(str)
+                .replace(/\\/g, "\\\\")
+                .replace(/'/g, "\\'")
+                .replace(/"/g, '&quot;')
+                .replace(/\n/g, ' ');
         }
     </script>
 </body>
