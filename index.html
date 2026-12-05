@@ -5,9 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Diecast Radar UK</title>
 
-    <!-- PWA Manifest & Mobile App Meta Tags -->
-    <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#050510">
+    <!-- PWA Manifest & Mobile App Icon Links -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta name="theme-color" content="#000000">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Diecast Radar">
@@ -55,24 +57,6 @@
         .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
 
-        /* Glowing Radar Logo */
-        .radar-logo-container {
-            position: relative; width: 32px; height: 32px; border-radius: 50%;
-            background: radial-gradient(circle, rgba(34,197,94,0.2) 0%, rgba(5,5,16,1) 100%);
-            border: 1px solid #22c55e; display: flex; align-items: center; justify-content: center;
-            overflow: hidden; box-shadow: 0 0 10px rgba(34,197,94,0.3);
-        }
-        .radar-sweep {
-            position: absolute; top: 50%; left: 50%; width: 50%; height: 50%;
-            background: linear-gradient(45deg, rgba(34,197,94,0) 0%, rgba(34,197,94,0.8) 100%);
-            transform-origin: 0% 0%; animation: sweep 3s infinite linear;
-        }
-        .radar-grid {
-            position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 1px dashed rgba(34,197,94,0.3);
-        }
-        .radar-car { position: relative; z-index: 10; color: #fff; font-size: 14px; text-shadow: 0 0 5px #22c55e; }
-        @keyframes sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
         /* Dark Mode Leaflet Map Tiles */
         .leaflet-tile { filter: brightness(0.6) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3) brightness(0.7); }
 
@@ -105,13 +89,9 @@
     <!-- Top Navigation Bar -->
     <header class="bg-radar-panel border-b border-slate-800 sticky top-0 z-50 shadow-md">
         <div class="max-w-md mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
-            <!-- Brand Logo -->
+            <!-- Brand Logo (logo.png) -->
             <div class="flex items-center gap-2 shrink-0">
-                <div class="radar-logo-container">
-                    <div class="radar-grid"></div>
-                    <div class="radar-sweep"></div>
-                    <i class="fas fa-car-side radar-car"></i>
-                </div>
+                <img src="logo.png" alt="Diecast Radar UK" class="w-8 h-8 rounded-full border border-radar-cyan/60 object-cover bg-black shadow-[0_0_10px_rgba(34,197,94,0.35)]" onerror="this.onerror=null; this.src='https://placehold.co/64x64/000000/22c55e?text=DR';">
                 <div class="font-bold text-xs sm:text-sm tracking-widest uppercase">
                     <span class="text-white">Diecast </span><span class="text-radar-cyan">Radar</span> <span class="text-[10px] text-slate-500">UK</span>
                 </div>
@@ -150,7 +130,7 @@
         </div>
     </header>
 
-    <!-- NEW: Live Founding Hunter 50 Free-For-Life Banner -->
+    <!-- Live Founding Hunter 50 Free-For-Life Banner -->
     <div id="founders-banner" class="bg-gradient-to-r from-amber-500/15 via-yellow-500/10 to-amber-500/15 border-b border-amber-500/30">
         <div class="max-w-md mx-auto px-4 py-2 text-center">
             <p id="founders-banner-text" class="text-[11px] text-amber-200 font-semibold leading-snug">
@@ -159,7 +139,7 @@
         </div>
     </div>
 
-    <!-- PWA Install Banner (Shown when supported browser triggers install prompt) -->
+    <!-- PWA Install Banner -->
     <div id="pwa-install-banner" class="hidden bg-radar-cyan/10 border-b border-radar-cyan/30">
         <div class="max-w-md mx-auto px-4 py-2 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 text-xs text-slate-200">
@@ -198,7 +178,7 @@
             </div>
         </a>
 
-        <!-- 3. 3-Tab Navigation -->
+        <!-- 3. 3-Tab Navigation (Feed / Map / Videos) -->
         <div class="flex rounded-xl overflow-hidden border border-slate-700 bg-black/50 p-1 gap-1">
             <button onclick="switchTab('feed')" id="tab-feed" class="flex-1 py-2 text-xs font-bold tracking-wider rounded-lg bg-radar-cyan text-black transition-all">
                 <i class="fas fa-list-ul mr-1"></i> FEED
@@ -240,7 +220,7 @@
             <div id="map" class="w-full h-full bg-[#050510]"></div>
             <div class="absolute bottom-4 left-4 z-[400] bg-black/80 border border-radar-cyan/30 px-3 py-1.5 rounded-full flex items-center gap-2 shadow-lg backdrop-blur-sm">
                 <div class="w-2 h-2 rounded-full bg-radar-cyan animate-pulse"></div>
-                <span class="text-[10px] font-bold text-radar-cyan tracking-wider uppercase">Live UK Radar Pins</span>
+                <span class="text-[10px] font-bold text-radar-cyan tracking-wider uppercase">Live UK Radar Pins (Privacy Fuzzed)</span>
             </div>
         </div>
 
@@ -297,13 +277,21 @@
                     </div>
                 </div>
 
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 mb-1.5 tracking-wider uppercase">ISO Grail (Optional)</label>
+                    <div class="relative">
+                        <i class="fas fa-star absolute left-3 top-1/2 transform -translate-y-1/2 text-yellow-500 text-xs"></i>
+                        <input type="text" id="report-grail" placeholder="Auto-filled from My Garage #1 Grail" class="w-full bg-black border border-slate-700 rounded-lg py-2.5 pl-9 pr-3 text-white text-sm focus:border-radar-cyan focus:ring-1 focus:ring-radar-cyan outline-none transition">
+                    </div>
+                </div>
+
                 <!-- Map Pin Privacy Toggle -->
                 <div class="bg-black/50 border border-slate-800 rounded-lg p-3">
                     <label class="flex items-start gap-2.5 cursor-pointer select-none">
                         <input type="checkbox" id="use-live-gps" class="mt-0.5 accent-green-500 w-4 h-4 rounded cursor-pointer">
                         <div>
-                            <span class="text-xs font-bold text-slate-200 block">I'm inside the store right now (use my GPS)</span>
-                            <span class="text-[10px] text-slate-400 leading-snug block mt-0.5">Leave unchecked to protect your home privacy — we automatically pin the Store + Town you typed instead.</span>
+                            <span class="text-xs font-bold text-slate-200 block">I'm inside the store right now (use fuzzed GPS)</span>
+                            <span class="text-[10px] text-slate-400 leading-snug block mt-0.5">GPS coordinates are slightly fuzzed (~200m) for privacy. Leave unchecked to pin the Store + Town instead.</span>
                         </div>
                     </label>
                 </div>
@@ -360,7 +348,7 @@
                 </button>
             </div>
 
-            <!-- NEW: Trade Pass Status Card -->
+            <!-- Trade Pass Status Card -->
             <div id="garage-tradepass-card" class="hidden mb-4 rounded-xl p-3.5 border">
                 <div class="flex items-center justify-between gap-2">
                     <div>
@@ -447,12 +435,12 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- NEW: TRADE PASS UPGRADE MODAL (£1.99/mo)   -->
+    <!-- TRADE PASS UPGRADE MODAL (£1.99/mo)        -->
     <!-- ========================================== -->
     <div id="upgrade-modal" class="fixed inset-0 bg-black/90 z-[130] hidden items-center justify-center backdrop-blur-sm p-4">
         <div class="bg-radar-panel w-full max-w-md rounded-2xl border border-amber-500/40 p-5 shadow-2xl relative space-y-4">
             <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-                <h2 class="text-base font-extrabold text-amber-400 uppercase tracking-wider">🔒 TRADE PASS REQUIRED</h2>
+                <h2 class="text-base font-extrabold text-amber-400 uppercase tracking-wider">🔒 TRADE PASS REQUIRED (£1.99/mo)</h2>
                 <button type="button" onclick="closeUpgradeModal()" class="text-slate-400 hover:text-white bg-slate-800 rounded-full w-8 h-8 flex items-center justify-center transition">
                     <i class="fas fa-times"></i>
                 </button>
@@ -731,7 +719,7 @@
         // ==========================================
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').catch(err => {
+                navigator.serviceWorker.register('sw.js').catch(err => {
                     console.warn('Service Worker registration skipped:', err);
                 });
             });
@@ -1032,7 +1020,6 @@
                     if (savedCallsign) {
                         currentCallsign = savedCallsign;
                         document.getElementById('user-name').textContent = savedCallsign;
-                        // Auto-claim Founding 50 pass if they don't have one yet and spots remain
                         if (!currentTradePass) {
                             attemptClaimFoundingPass(user.uid);
                         }
@@ -1331,7 +1318,6 @@
             const hasTradePass = currentTradePass === 'founder' || currentTradePass === 'active';
 
             // "Start Paid, Reply Free" Gate:
-            // Existing conversations are always free; starting a brand-new Trade DM requires Founding 50 or Active Trade Pass
             if (!alreadyHasChat && !hasTradePass) {
                 window.openUpgradeModal();
                 return;
@@ -1494,8 +1480,15 @@
         }
 
         // ==========================================
-        // 9. PRIVACY-FIRST STORE GEOCODING
+        // 9. PRIVACY-FIRST STORE GEOCODING & FUZZING
         // ==========================================
+        function fuzzCoords(lat, lng) {
+            // Slight random offset (~150-250m) for Map Pin Privacy
+            const offsetLat = (Math.random() - 0.5) * 0.0035;
+            const offsetLng = (Math.random() - 0.5) * 0.0035;
+            return { lat: lat + offsetLat, lng: lng + offsetLng };
+        }
+
         async function geocodeStoreLocation(storeName, townName) {
             const queryNominatim = async (q) => {
                 const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=gb&limit=1&q=${encodeURIComponent(q)}`;
@@ -1503,7 +1496,7 @@
                 if (!res.ok) return null;
                 const data = await res.json();
                 if (Array.isArray(data) && data.length > 0) {
-                    return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
+                    return fuzzCoords(parseFloat(data[0].lat), parseFloat(data[0].lon));
                 }
                 return null;
             };
@@ -1557,6 +1550,7 @@
                 titleEl.innerHTML = '<i class="fas fa-pen text-radar-cyan mr-2"></i> Edit Intel';
                 submitBtn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
                 document.getElementById('car-name').value = reportToEdit.car || reportToEdit.details || '';
+                document.getElementById('report-grail').value = reportToEdit.grail || '';
 
                 if (reportToEdit.town) {
                     document.getElementById('store-name').value = reportToEdit.storeName || reportToEdit.store || '';
@@ -1582,6 +1576,7 @@
                 titleEl.innerHTML = '<i class="fas fa-satellite-dish text-radar-cyan mr-2"></i> Transmit Intel';
                 submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Transmit';
                 document.getElementById('report-form').reset();
+                document.getElementById('report-grail').value = localStorage.getItem('iso-1') || '';
                 window.removePhoto();
             }
 
@@ -1735,7 +1730,6 @@
                     } catch (err) {
                         console.warn("Could not save Radar Call Sign to Firestore:", err);
                     }
-                    // Attempt to auto-claim Founding 50 pass if not already claimed
                     await attemptClaimFoundingPass(currentUser.uid);
                 }
             }
@@ -1836,6 +1830,7 @@
             const storeNameText = document.getElementById('store-name').value.trim();
             const townText = document.getElementById('town-name').value.trim();
             const combinedStore = townText ? `${storeNameText}, ${townText}` : storeNameText;
+            const grailText = document.getElementById('report-grail').value.trim() || null;
             const detailsText = document.getElementById('car-details').value.trim();
             const useLiveGps = document.getElementById('use-live-gps').checked;
 
@@ -1846,7 +1841,7 @@
                 let coords = null;
                 if (useLiveGps && "geolocation" in navigator) {
                     coords = await new Promise((res) => navigator.geolocation.getCurrentPosition(
-                        p => res({ lat: p.coords.latitude, lng: p.coords.longitude }),
+                        p => res(fuzzCoords(p.coords.latitude, p.coords.longitude)),
                         () => res(null),
                         { timeout: 5000 }
                     ));
@@ -1861,6 +1856,7 @@
                         store: combinedStore,
                         storeName: storeNameText,
                         town: townText,
+                        grail: grailText,
                         details: detailsText,
                         image: uploadedBase64Image,
                         editedAt: serverTimestamp()
@@ -1879,7 +1875,7 @@
                         user: currentCallsign || 'Anonymous Hunter',
                         userId: currentUser ? currentUser.uid : null,
                         image: uploadedBase64Image,
-                        grail: localStorage.getItem('iso-1') || null,
+                        grail: grailText,
                         location: coords,
                         vouches: 0,
                         vouchedBy: []
