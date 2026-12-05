@@ -9,7 +9,7 @@
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="apple-touch-icon" href="logo.png">
-    <meta name="theme-color" content="#070b0f">
+    <meta name="theme-color" content="#050908">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Diecast Radar">
@@ -35,12 +35,12 @@
                 extend: {
                     colors: {
                         radar: {
-                            bg: '#070b0f',
-                            card: '#0d131a',
-                            elevated: '#141e29',
-                            border: '#1e293b',
+                            bg: '#050908',
+                            card: '#0d1512',
+                            elevated: '#13201b',
+                            border: '#1b2e26',
                             green: '#22c55e',
-                            neon: '#00ff88',
+                            neon: '#00ff66',
                             gold: '#f59e0b',
                             whatnot: '#ffd800'
                         }
@@ -56,7 +56,7 @@
 
     <style>
         body {
-            background-color: #070b0f;
+            background-color: #050908;
             color: #e2e8f0;
             font-family: 'Inter', system-ui, sans-serif;
             -webkit-tap-highlight-color: transparent;
@@ -66,25 +66,25 @@
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.3); }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #1b2e26; border-radius: 4px; }
 
         /* OpenStreetMap Dark-Mode Filter (Applied ONLY to tiles so neon green pins stay bright) */
         .leaflet-tile-pane {
             filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(95%);
         }
         .leaflet-container {
-            background: #070b0f !important;
+            background: #050908 !important;
             font-family: 'Inter', system-ui, sans-serif;
         }
         .leaflet-popup-content-wrapper {
-            background: #0d131a !important;
+            background: #0d1512 !important;
             color: #e2e8f0 !important;
             border: 1px solid rgba(34, 197, 94, 0.55) !important;
             border-radius: 0.75rem !important;
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.9) !important;
         }
         .leaflet-popup-tip {
-            background: #0d131a !important;
+            background: #0d1512 !important;
             border: 1px solid rgba(34, 197, 94, 0.55) !important;
         }
         .leaflet-popup-close-button {
@@ -95,14 +95,14 @@
         .radar-pin {
             width: 16px;
             height: 16px;
-            background-color: #00ff88;
+            background-color: #00ff66;
             border: 2px solid #ffffff;
             border-radius: 50%;
-            box-shadow: 0 0 10px #00ff88, 0 0 0 0 rgba(0, 255, 136, 0.85);
+            box-shadow: 0 0 10px #00ff66, 0 0 0 0 rgba(0, 255, 102, 0.85);
             animation: pin-pulse 1.8s infinite cubic-bezier(0.66, 0, 0, 1);
         }
         @keyframes pin-pulse {
-            to { box-shadow: 0 0 10px #00ff88, 0 0 0 16px rgba(0, 255, 136, 0); }
+            to { box-shadow: 0 0 10px #00ff66, 0 0 0 16px rgba(0, 255, 102, 0); }
         }
 
         /* Splash Logo Idle Halo */
@@ -112,7 +112,7 @@
                 transform: scale(1);
             }
             50% {
-                box-shadow: 0 0 38px rgba(0, 255, 136, 0.65), 0 0 85px rgba(34, 197, 94, 0.28);
+                box-shadow: 0 0 38px rgba(0, 255, 102, 0.65), 0 0 85px rgba(34, 197, 94, 0.28);
                 transform: scale(1.03);
             }
         }
@@ -135,7 +135,7 @@
     <!-- ========================================== -->
     <!-- 1. FULL-SCREEN "TAP TO SCAN" BOOT SPLASH   -->
     <!-- ========================================== -->
-    <div id="boot-splash" onclick="activateRadarBoot()" class="fixed inset-0 z-[9999] bg-black flex flex-col items-center justify-center p-6 cursor-pointer select-none transition-opacity duration-500">
+    <div id="boot-splash" onclick="activateRadarBoot()" class="fixed inset-0 z-[9999] bg-[#050908] flex flex-col items-center justify-center p-6 cursor-pointer select-none transition-opacity duration-500">
         <div class="relative flex items-center justify-center mb-8">
             <div id="splash-sonar-layer" class="absolute inset-0 flex items-center justify-center pointer-events-none"></div>
             <div class="absolute w-56 h-56 rounded-full border border-radar-green/20 animate-ping pointer-events-none" style="animation-duration: 3s;"></div>
@@ -144,19 +144,19 @@
                 <img src="logo.png" alt="Diecast Radar UK" class="w-full h-full object-cover rounded-full" onerror="this.style.display='none'; document.getElementById('splash-logo-svg').classList.remove('hidden');">
                 <!-- Inline Glowing Green Radar SVG Fallback -->
                 <svg id="splash-logo-svg" class="hidden w-full h-full p-2" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="100" cy="100" r="92" stroke="#22c55e" stroke-width="4" fill="#000000"/>
+                    <circle cx="100" cy="100" r="92" stroke="#22c55e" stroke-width="4" fill="#050908"/>
                     <circle cx="100" cy="100" r="68" stroke="#22c55e" stroke-opacity="0.45" stroke-width="1.5"/>
                     <circle cx="100" cy="100" r="44" stroke="#22c55e" stroke-opacity="0.45" stroke-width="1.5"/>
                     <circle cx="100" cy="100" r="20" stroke="#22c55e" stroke-opacity="0.45" stroke-width="1.5"/>
                     <line x1="100" y1="8" x2="100" y2="192" stroke="#22c55e" stroke-opacity="0.35" stroke-width="1.5"/>
                     <line x1="8" y1="100" x2="192" y2="100" stroke="#22c55e" stroke-opacity="0.35" stroke-width="1.5"/>
                     <path d="M100 100 L100 10 A90 90 0 0 1 178 55 Z" fill="url(#splashRadarGrad)" opacity="0.6"/>
-                    <circle cx="142" cy="64" r="5" fill="#00ff88"/>
+                    <circle cx="142" cy="64" r="5" fill="#00ff66"/>
                     <circle cx="66" cy="134" r="4" fill="#22c55e"/>
-                    <circle cx="100" cy="100" r="4.5" fill="#00ff88"/>
+                    <circle cx="100" cy="100" r="4.5" fill="#00ff66"/>
                     <defs>
                         <linearGradient id="splashRadarGrad" x1="100" y1="10" x2="178" y2="55" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#00ff88"/>
+                            <stop stop-color="#00ff66"/>
                             <stop offset="1" stop-color="#22c55e" stop-opacity="0"/>
                         </linearGradient>
                     </defs>
@@ -192,7 +192,7 @@
     <!-- ========================================== -->
     <!-- 2. TOP STICKY HEADER BAR                   -->
     <!-- ========================================== -->
-    <header class="bg-[#070b0f]/95 backdrop-blur-md border-b border-radar-border sticky top-0 z-50 shadow-lg">
+    <header class="bg-[#050908]/95 backdrop-blur-md border-b border-radar-border sticky top-0 z-50 shadow-lg">
         <div class="max-w-md mx-auto px-3 h-14 flex items-center justify-between gap-1.5">
             <!-- Clickable Brand Home Button -->
             <button type="button" onclick="goHome()" title="Return to Home Screen" class="flex items-center gap-2 shrink-0 cursor-pointer hover:opacity-90 active:scale-95 transition-transform text-left focus:outline-none">
@@ -201,8 +201,8 @@
                     <svg id="header-logo-svg" class="hidden w-6 h-6" viewBox="0 0 100 100" fill="none">
                         <circle cx="50" cy="50" r="44" stroke="#22c55e" stroke-width="6"/>
                         <circle cx="50" cy="50" r="22" stroke="#22c55e" stroke-opacity="0.5" stroke-width="3"/>
-                        <circle cx="50" cy="50" r="5" fill="#00ff88"/>
-                        <line x1="50" y1="50" x2="78" y2="24" stroke="#00ff88" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="50" cy="50" r="5" fill="#00ff66"/>
+                        <line x1="50" y1="50" x2="78" y2="24" stroke="#00ff66" stroke-width="4" stroke-linecap="round"/>
                     </svg>
                 </div>
                 <div class="font-extrabold text-xs sm:text-sm tracking-wider uppercase leading-none">
@@ -243,18 +243,18 @@
     <main class="max-w-md mx-auto w-full px-3.5 pt-3.5 pb-28 space-y-4">
 
         <!-- ====================================== -->
-        <!-- TWO SEPARATED TOP BANNERS (14px GAP)   -->
+        <!-- TWO SEPARATE TOP BANNERS (14px GAP)    -->
         <!-- ====================================== -->
         <div class="space-y-[14px]">
-            <!-- BANNER 1: Founding Hunter Pass (Standalone Dark-Gold Card) -->
-            <button type="button" onclick="claimFoundingHunterPass()" class="w-full block bg-gradient-to-r from-amber-500/20 via-yellow-500/10 to-amber-500/20 border border-amber-500/45 hover:border-amber-400 rounded-2xl px-4 py-3 shadow-lg transition text-center">
+            <!-- Card 1: Founding Hunter Pass Banner -->
+            <button type="button" onclick="claimFoundingHunterPass()" class="w-full block bg-gradient-to-r from-amber-500/20 via-yellow-500/10 to-amber-500/20 border border-amber-500/50 hover:border-amber-400 rounded-2xl px-4 py-3 shadow-[0_0_18px_rgba(245,158,11,0.12)] transition text-center">
                 <p id="founders-banner-text" class="text-[11px] text-amber-200 font-semibold leading-snug">
                     👑 <span class="text-amber-400 font-extrabold tracking-wide">FOUNDING HUNTER PASS: 47 / 50 SPOTS LEFT</span> — FREE FOR LIFE
                 </p>
             </button>
 
-            <!-- BANNER 2: Standalone Whatnot £10 Voucher Card -->
-            <a href="https://whatnot.com/invite/any_deloreans" target="_blank" rel="noopener noreferrer" class="block w-full bg-[#11151c] border border-radar-whatnot/65 hover:border-radar-whatnot rounded-2xl p-3.5 shadow-lg transition group">
+            <!-- Card 2: Separate Whatnot £10 Voucher Card -->
+            <a href="https://whatnot.com/invite/any_deloreans" target="_blank" rel="noopener noreferrer" class="block w-full bg-[#111514] border border-radar-whatnot/70 hover:border-radar-whatnot rounded-2xl p-3.5 shadow-lg transition group">
                 <div class="flex items-center justify-between gap-3">
                     <div class="space-y-1 min-w-0">
                         <div class="inline-flex items-center gap-1.5">
@@ -275,8 +275,8 @@
         </div>
 
         <!-- ====================================== -->
-        <!-- THREE HOME NAVIGATION TABS (SWAPPED)   -->
-        <!-- 1: Feed | 2: Radar | 3: Videos         -->
+        <!-- HOME NAVIGATION TABS (EXACT ORDER)     -->
+        <!-- 1: 📡 Feed | 2: 🗺️ Radar | 3: 🎬 Videos -->
         <!-- ====================================== -->
         <nav aria-label="Home sections" class="grid grid-cols-3 gap-1.5 bg-radar-card border border-radar-border p-1.5 rounded-xl shadow-md">
             <button id="tab-btn-feed" type="button" onclick="switchTab('feed')" class="tab-btn py-2 px-2 rounded-lg text-xs font-extrabold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 bg-radar-green text-black shadow-[0_0_14px_rgba(34,197,94,0.35)]">
@@ -306,7 +306,7 @@
             <!-- Radar Active Status Bar + Quick Report Stock Button -->
             <div class="flex items-center justify-between bg-radar-card border border-radar-border rounded-xl p-3 shadow-md">
                 <div class="flex items-center gap-2.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-radar-neon animate-pulse shadow-[0_0_8px_#00ff88]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-radar-neon animate-pulse shadow-[0_0_8px_#00ff66]"></span>
                     <div>
                         <div class="text-xs font-extrabold text-radar-green tracking-wider uppercase leading-none">RADAR ACTIVE</div>
                         <div class="text-[9px] text-slate-400 font-mono tracking-widest uppercase mt-0.5">
@@ -330,13 +330,13 @@
         </section>
 
         <!-- ====================================== -->
-        <!-- TAB 2: 🗺️ RADAR (DEDICATED MAP TAB)    -->
+        <!-- TAB 2: 🗺️ RADAR (MAP EXCLUSIVELY HERE) -->
         <!-- ====================================== -->
         <section id="tab-panel-radar" class="hidden space-y-3">
             <!-- Radar Controls Header -->
             <div class="flex items-center justify-between bg-radar-card border border-radar-border rounded-xl p-3 shadow-md">
                 <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-radar-neon animate-pulse shadow-[0_0_8px_#00ff88]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-radar-neon animate-pulse shadow-[0_0_8px_#00ff66]"></span>
                     <div>
                         <div class="text-xs font-extrabold text-white tracking-wider uppercase">UK Live Radar</div>
                         <div id="radar-pin-count" class="text-[10px] text-radar-green font-mono uppercase">0 Active Pins</div>
@@ -367,11 +367,11 @@
         </section>
 
         <!-- ====================================== -->
-        <!-- TAB 3: 🎬 VIDEOS (3 CREATORS + COMM.)  -->
+        <!-- TAB 3: 🎬 VIDEOS (3 CREATORS ONLY)     -->
         <!-- ====================================== -->
         <section id="tab-panel-videos" class="hidden space-y-4">
-            <!-- Featured Whatnot Live Card -->
-            <a href="https://whatnot.com/invite/any_deloreans" target="_blank" rel="noopener noreferrer" class="block bg-[#11151c] border border-radar-whatnot/70 rounded-2xl p-4 shadow-xl hover:border-radar-whatnot transition">
+            <!-- Featured Whatnot Live Banner Card -->
+            <a href="https://whatnot.com/invite/any_deloreans" target="_blank" rel="noopener noreferrer" class="block bg-[#111514] border border-radar-whatnot/70 rounded-2xl p-4 shadow-xl hover:border-radar-whatnot transition">
                 <div class="flex items-center justify-between gap-3">
                     <div class="space-y-1 min-w-0">
                         <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-radar-whatnot text-black text-[9px] font-black uppercase tracking-widest">
@@ -386,39 +386,25 @@
                 </div>
             </a>
 
-            <!-- Videos Header + Share Video Button -->
-            <div class="flex items-center justify-between bg-radar-card border border-radar-border rounded-xl p-3 shadow-md">
-                <div>
-                    <div class="text-xs font-extrabold text-white tracking-wider uppercase flex items-center gap-1.5">
-                        <i class="fas fa-film text-radar-green"></i> Diecast Video Hub
-                    </div>
-                    <div class="text-[10px] text-slate-400 font-mono mt-0.5">Featured Creators &amp; UK Community</div>
-                </div>
-                <button type="button" onclick="openVideoModal()" class="bg-radar-green text-black px-3 py-2 rounded-lg font-extrabold text-[11px] tracking-wider uppercase hover:bg-green-400 transition shadow-[0_0_12px_rgba(34,197,94,0.35)] flex items-center gap-1.5 shrink-0">
-                    <i class="fas fa-plus"></i> SHARE VIDEO
-                </button>
-            </div>
-
-            <!-- Creator Filter Pills -->
+            <!-- Creator Filter Pills (Strictly the 3 Creators) -->
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                 <button type="button" onclick="setVideoCreatorFilter('All')" data-vcreator="All" class="video-creator-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-green text-black border border-radar-green transition">All</button>
                 <button type="button" onclick="setVideoCreatorFilter('Lamley Group')" data-vcreator="Lamley Group" class="video-creator-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Lamley Group</button>
                 <button type="button" onclick="setVideoCreatorFilter('The Wheel Collector')" data-vcreator="The Wheel Collector" class="video-creator-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">The Wheel Collector</button>
                 <button type="button" onclick="setVideoCreatorFilter('Custom Collects')" data-vcreator="Custom Collects" class="video-creator-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Custom Collects</button>
-                <button type="button" onclick="setVideoCreatorFilter('Community')" data-vcreator="Community" class="video-creator-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Community</button>
             </div>
 
-            <!-- Featured Creators Hub (Lamley Group, The Wheel Collector, Custom Collects) -->
+            <!-- Section Header: LATEST CREATOR UPLOADS -->
+            <div class="flex items-center justify-between px-1">
+                <h2 class="text-[11px] font-bold uppercase tracking-widest text-slate-400 font-mono">LATEST CREATOR UPLOADS</h2>
+                <span id="videos-count-label" class="text-[10px] font-mono text-radar-green">3 Channels</span>
+            </div>
+
+            <!-- Live RSS YouTube Embeds (Populated automatically via api.rss2json.com) -->
+            <div id="videos-rss-list" class="space-y-4"></div>
+
+            <!-- Featured Creator Channel Hub Cards (Always available & clean fallback) -->
             <div id="featured-creators-hub" class="space-y-3"></div>
-
-            <!-- Live RSS Uploads & Community Shared Videos -->
-            <div class="space-y-3">
-                <div class="flex items-center justify-between px-1">
-                    <h2 class="text-[11px] font-bold uppercase tracking-widest text-slate-400 font-mono">Latest Uploads &amp; Community</h2>
-                    <span id="videos-count-label" class="text-[10px] font-mono text-radar-green">0 Videos</span>
-                </div>
-                <div id="videos-list" class="space-y-4"></div>
-            </div>
         </section>
     </main>
 
@@ -438,24 +424,23 @@
                 <h2 class="text-base font-extrabold text-white uppercase tracking-wider">
                     <i class="fas fa-satellite-dish text-radar-green mr-2"></i> Report Stock
                 </h2>
-                <button type="button" onclick="closeReportModal()" class="text-slate-400 hover:text-white bg-slate-800 rounded-full w-8 h-8 flex items-center justify-center transition">
+                <button type="button" onclick="closeReportModal()" class="text-slate-400 hover:text-white bg-black/60 border border-radar-border rounded-full w-8 h-8 flex items-center justify-center transition">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
 
             <form id="report-form" class="space-y-3.5">
                 <div>
-                    <label class="block text-[11px] font-bold text-slate-400 mb-1 uppercase tracking-wider">Car / Model</label>
+                    <label class="block text-[11px] font-bold text-slate-400 mb-1 uppercase tracking-wider">Car / Series</label>
                     <input type="text" id="input-car" required placeholder="e.g. Hot Wheels Nissan Skyline GT-R (R32)" class="w-full bg-black border border-radar-border rounded-xl py-2.5 px-3 text-white text-sm focus:border-radar-green outline-none">
                 </div>
 
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-400 mb-1 uppercase tracking-wider">Rarity / Series</label>
+                        <label class="block text-[11px] font-bold text-slate-400 mb-1 uppercase tracking-wider">Rarity</label>
                         <select id="input-rarity" class="w-full bg-black border border-radar-border rounded-xl py-2.5 px-3 text-white text-sm focus:border-radar-green outline-none">
                             <option value="STH">STH (Super TH)</option>
                             <option value="TH">TH (Treasure Hunt)</option>
-                            <option value="Chase">Chase</option>
                             <option value="Premium">Premium</option>
                             <option value="Mainline" selected>Mainline</option>
                         </select>
@@ -485,8 +470,21 @@
                 </div>
 
                 <div>
-                    <label class="block text-[11px] font-bold text-slate-400 mb-1 uppercase tracking-wider">Optional Notes / Peg Intel</label>
+                    <label class="block text-[11px] font-bold text-slate-400 mb-1 uppercase tracking-wider">Notes / Peg Intel</label>
                     <textarea id="input-details" rows="2" placeholder="e.g. Fresh Case J dump bin, 2x left on front pegs" class="w-full bg-black border border-radar-border rounded-xl py-2.5 px-3 text-white text-sm focus:border-radar-green outline-none resize-none"></textarea>
+                </div>
+
+                <!-- Optional Privacy-Fuzzed GPS -->
+                <div class="bg-black/50 border border-radar-border rounded-xl p-3 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                            <i class="fas fa-location-crosshairs text-radar-green"></i> Privacy-Fuzzed GPS
+                        </div>
+                        <div id="gps-status-text" class="text-[10px] text-slate-400 truncate mt-0.5">Optional — uses city center if off</div>
+                    </div>
+                    <button type="button" onclick="captureFuzzedGPS()" class="shrink-0 bg-radar-green/15 hover:bg-radar-green/25 border border-radar-green/40 text-radar-green text-[10px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-lg transition">
+                        Use GPS
+                    </button>
                 </div>
 
                 <div class="flex gap-2.5 pt-2">
@@ -500,52 +498,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- 5. SHARE VIDEO MODAL                       -->
-    <!-- ========================================== -->
-    <div id="video-modal" class="fixed inset-0 bg-black/90 z-[105] hidden items-end sm:items-center justify-center backdrop-blur-sm">
-        <div class="bg-radar-card w-full max-w-md rounded-t-2xl sm:rounded-2xl border border-radar-border p-5 max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl">
-            <div class="flex justify-between items-center mb-4 border-b border-radar-border pb-3">
-                <h2 class="text-base font-extrabold text-white uppercase tracking-wider">
-                    <i class="fas fa-film text-radar-green mr-2"></i> Share YouTube Video
-                </h2>
-                <button type="button" onclick="closeVideoModal()" class="text-slate-400 hover:text-white bg-slate-800 rounded-full w-8 h-8 flex items-center justify-center transition">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-
-            <form id="video-form" class="space-y-3.5">
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-400 mb-1 uppercase tracking-wider">YouTube URL</label>
-                    <input type="url" id="input-video-url" required placeholder="https://youtube.com/watch?v=... or /shorts/..." class="w-full bg-black border border-radar-border rounded-xl py-2.5 px-3 text-white text-sm focus:border-radar-green outline-none">
-                </div>
-
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-400 mb-1 uppercase tracking-wider">Video Title</label>
-                    <input type="text" id="input-video-title" required placeholder="e.g. Lamley Group Case Unboxing / UK Tesco Peg Hunt" class="w-full bg-black border border-radar-border rounded-xl py-2.5 px-3 text-white text-sm focus:border-radar-green outline-none">
-                </div>
-
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-400 mb-1 uppercase tracking-wider">Creator / Category</label>
-                    <select id="input-video-creator" class="w-full bg-black border border-radar-border rounded-xl py-2.5 px-3 text-white text-sm focus:border-radar-green outline-none">
-                        <option value="Lamley Group">Lamley Group</option>
-                        <option value="The Wheel Collector">The Wheel Collector</option>
-                        <option value="Custom Collects">Custom Collects</option>
-                        <option value="Community" selected>Community</option>
-                    </select>
-                </div>
-
-                <div class="flex gap-2.5 pt-2">
-                    <button type="button" onclick="closeVideoModal()" class="flex-1 bg-black border border-radar-border text-slate-300 py-3 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-slate-800 transition">Cancel</button>
-                    <button type="submit" class="flex-1 bg-radar-green text-black py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider hover:bg-green-400 transition shadow-[0_0_16px_rgba(34,197,94,0.35)]">
-                        Post Video
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- 6. TRADE DM INBOX MODAL                    -->
+    <!-- 5. TRADE DM INBOX MODAL                    -->
     <!-- ========================================== -->
     <div id="inbox-modal" class="fixed inset-0 bg-black/90 z-[115] hidden items-end sm:items-center justify-center backdrop-blur-sm">
         <div class="bg-radar-card w-full max-w-md h-[86vh] sm:h-[600px] rounded-t-2xl sm:rounded-2xl border border-radar-border shadow-2xl flex flex-col overflow-hidden">
@@ -556,7 +509,7 @@
                     <h2 class="text-sm font-extrabold text-white uppercase tracking-wider">
                         💬 Trade DM Inbox
                     </h2>
-                    <button type="button" onclick="closeInboxModal()" class="text-slate-400 hover:text-white bg-slate-800 rounded-full w-8 h-8 flex items-center justify-center transition">
+                    <button type="button" onclick="closeInboxModal()" class="text-slate-400 hover:text-white bg-black/60 border border-radar-border rounded-full w-8 h-8 flex items-center justify-center transition">
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
@@ -577,7 +530,7 @@
             <div id="inbox-chat-view" class="hidden flex-col h-full">
                 <div class="flex items-center justify-between px-3 py-3 border-b border-radar-border bg-black/60 shrink-0 gap-2">
                     <div class="flex items-center gap-2 min-w-0">
-                        <button type="button" onclick="showInboxListView()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-radar-green flex items-center justify-center shrink-0 transition">
+                        <button type="button" onclick="showInboxListView()" class="w-8 h-8 rounded-full bg-black/60 border border-radar-border text-slate-300 hover:text-radar-green flex items-center justify-center shrink-0 transition">
                             <i class="fas fa-arrow-left text-xs"></i>
                         </button>
                         <div class="min-w-0">
@@ -589,7 +542,7 @@
                         <button type="button" onclick="blockActivePartner()" class="text-[10px] font-bold uppercase px-2.5 py-1.5 rounded-lg bg-red-950/60 text-red-400 border border-red-800/50 hover:bg-red-900/70 transition">
                             🚫 Block
                         </button>
-                        <button type="button" onclick="closeInboxModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition">
+                        <button type="button" onclick="closeInboxModal()" class="w-8 h-8 rounded-full bg-black/60 border border-radar-border text-slate-400 hover:text-white flex items-center justify-center transition">
                             <i class="fas fa-times text-xs"></i>
                         </button>
                     </div>
@@ -612,7 +565,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- 7. MY GARAGE MODAL                         -->
+    <!-- 6. MY GARAGE MODAL                         -->
     <!-- ========================================== -->
     <div id="garage-modal" class="fixed inset-0 bg-black/90 z-[110] hidden items-center justify-center backdrop-blur-sm p-4">
         <div class="bg-radar-card w-full max-w-md rounded-2xl border border-radar-border p-5 shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar space-y-4">
@@ -620,7 +573,7 @@
                 <h2 class="text-base font-extrabold text-white uppercase tracking-wider">
                     🏠 My Garage
                 </h2>
-                <button type="button" onclick="closeGarageModal()" class="text-slate-400 hover:text-white bg-slate-800 rounded-full w-8 h-8 flex items-center justify-center transition">
+                <button type="button" onclick="closeGarageModal()" class="text-slate-400 hover:text-white bg-black/60 border border-radar-border rounded-full w-8 h-8 flex items-center justify-center transition">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
@@ -728,7 +681,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- 8. FIREBASE V10, LEAFLET, RSS & AUDIO JS   -->
+    <!-- 7. FIREBASE V10, LEAFLET, RSS & AUDIO JS   -->
     <!-- ========================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -757,31 +710,34 @@
 
         // ============================================================
         // FEATURED CREATORS CONFIG (RSS-TO-JSON AUTO-LOADER)
-        // Add each YouTube channelId (starts with "UC...") to auto-embed
-        // their latest uploads via api.rss2json.com. Gracefully falls
-        // back to reliable YouTube latest-upload links if blank/offline.
+        // Strictly the 3 requested diecast creators.
+        // Fetches latest YouTube uploads via api.rss2json.com when
+        // channelId is present, falling back cleanly to official links.
         // ============================================================
         const CREATOR_CHANNELS = [
             {
                 name: 'Lamley Group',
+                handle: '@LamleyGroup',
                 badge: 'NEWS & UNBOXINGS',
                 description: 'Diecast news, Hot Wheels previews & case unboxings.',
-                channelId: '', // Optional: paste YouTube channelId (e.g. UC...) to auto-embed latest RSS uploads
-                searchUrl: 'https://www.youtube.com/results?search_query=Lamley+Group+Hot+Wheels&sp=CAI%253D'
+                channelId: 'UC1NC7b4GcmHJe-8Lfb9J9gQ',
+                channelUrl: 'https://www.youtube.com/@LamleyGroup/videos'
             },
             {
                 name: 'The Wheel Collector',
+                handle: '@TheWheelCollector',
                 badge: 'PEG HUNTS & REVIEWS',
                 description: 'Peg hunts, collector reviews & diecast showcases.',
-                channelId: '', // Optional: paste YouTube channelId (e.g. UC...) to auto-embed latest RSS uploads
-                searchUrl: 'https://www.youtube.com/results?search_query=The+Wheel+Collector+Hot+Wheels&sp=CAI%253D'
+                channelId: '', // Optional: paste YouTube channelId (starts with UC...) to auto-embed RSS uploads
+                channelUrl: 'https://www.youtube.com/@TheWheelCollector/videos'
             },
             {
                 name: 'Custom Collects',
+                handle: '@CustomCollects',
                 badge: 'UK CUSTOMS & HUNTS',
-                description: 'UK/diecast customs, hunts & collection spotlights.',
-                channelId: '', // Optional: paste YouTube channelId (e.g. UC...) to auto-embed latest RSS uploads
-                searchUrl: 'https://www.youtube.com/results?search_query=Custom+Collects+diecast&sp=CAI%253D'
+                description: 'UK diecast customs, hunts & collection spotlights.',
+                channelId: '', // Optional: paste YouTube channelId (starts with UC...) to auto-embed RSS uploads
+                channelUrl: 'https://www.youtube.com/@CustomCollects/videos'
             }
         ];
 
@@ -830,7 +786,7 @@
                 osc1.connect(gain1);
                 gain1.connect(audioCtx.destination);
 
-                // Subtle crisp triangle harmonic overtone (1976Hz)
+                // Subtle harmonic overtone (1976Hz)
                 const osc2 = audioCtx.createOscillator();
                 const gain2 = audioCtx.createGain();
                 osc2.type = 'triangle';
@@ -909,6 +865,7 @@
         let activeTab = 'feed';
         let activeVideoCreator = 'All';
         let activeRadarStore = 'All';
+        let pendingFuzzedGPS = null;
 
         let currentUser = null;
         let currentProfile = {
@@ -925,7 +882,6 @@
         const FOUNDERS_LIMIT = 50;
 
         let allReports = [];
-        let communityVideos = [];
         let rssCreatorVideos = [];
         let rssLoadedOnce = false;
         let dmThreads = [];
@@ -954,8 +910,8 @@
             },
             {
                 id: 'rep-2',
-                car: 'Mini GT Porsche 911 GT3 RS (Weissach)',
-                rarity: 'Chase',
+                car: 'Hot Wheels Car Culture Porsche 911 GT3 RS',
+                rarity: 'Premium',
                 store: 'B&M',
                 city: 'Manchester',
                 notes: 'Spotted in the new collector display endcap near aisle 6.',
@@ -971,7 +927,7 @@
             {
                 id: 'rep-3',
                 car: 'Matchbox Moving Parts Audi RS6 Avant',
-                rarity: 'Premium',
+                rarity: 'Mainline',
                 store: 'Tesco',
                 city: 'Leeds',
                 notes: 'Full shipper untouched on the toy aisle endcap, 3x left.',
@@ -1002,24 +958,11 @@
             }
         ];
 
-        const DEMO_VIDEOS = [
-            {
-                id: 'vid-comm-1',
-                title: '7AM UK Tesco & Smyths Peg Hunt — Fresh Case Drop!',
-                youtubeId: 'aqz-KE-bpKQ',
-                creator: 'Community',
-                user: 'Any_Deloreans',
-                likes: 19,
-                liked: false,
-                timestamp: new Date(Date.now() - 1000 * 60 * 95)
-            }
-        ];
-
         const DEMO_THREADS = [
             {
                 id: 'thread-1',
                 partner: 'NorthWestDiecast',
-                context: 'Mini GT Porsche 911 GT3 RS',
+                context: 'Hot Wheels Porsche 911 GT3 RS',
                 unread: 1,
                 messages: [
                     { sender: 'NorthWestDiecast', text: 'Hey! Open to trading the Porsche for a Back to the Future DeLorean?', time: '12m ago' }
@@ -1072,7 +1015,6 @@
             const r = rarity || 'Mainline';
             if (r === 'STH' || r === 'Super TH') return `<span class="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/60 text-amber-300 text-[10px] font-black uppercase tracking-wider">🔥 STH</span>`;
             if (r === 'TH' || r === 'Treasure Hunt') return `<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">💎 TH</span>`;
-            if (r === 'Chase') return `<span class="px-2 py-0.5 rounded-md bg-purple-500/20 border border-purple-400/50 text-purple-300 text-[10px] font-extrabold uppercase tracking-wider">⚡ Chase</span>`;
             if (r === 'Premium') return `<span class="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/50 text-sky-300 text-[10px] font-extrabold uppercase tracking-wider">★ Premium</span>`;
             return `<span class="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300 text-[10px] font-bold uppercase tracking-wider">Mainline</span>`;
         }
@@ -1088,7 +1030,7 @@
         }
 
         function updateFloatingBtnVisibility() {
-            const modals = ['report-modal', 'video-modal', 'inbox-modal', 'garage-modal'];
+            const modals = ['report-modal', 'inbox-modal', 'garage-modal'];
             const anyOpen = modals.some(id => !document.getElementById(id).classList.contains('hidden'));
             const floatingBtn = document.getElementById('floating-report-btn');
             if (floatingBtn) {
@@ -1139,7 +1081,6 @@
 
         window.goHome = function() {
             closeReportModal();
-            closeVideoModal();
             closeInboxModal();
             closeGarageModal();
 
@@ -1206,7 +1147,7 @@
                 { k: 'manchester', lat: 53.4808, lng: -2.2426 },
                 { k: 'birmingham', lat: 52.4862, lng: -1.8904 },
                 { k: 'liverpool', lat: 53.4084, lng: -2.9916 },
-                { k: 'bootle', lat: 53.4457, lng: -2.9891 },
+                { k: 'birkenhead', lat: 53.3934, lng: -3.0148 },
                 { k: 'leeds', lat: 53.8008, lng: -1.5491 },
                 { k: 'glasgow', lat: 55.8642, lng: -4.2518 },
                 { k: 'edinburgh', lat: 55.9533, lng: -3.1883 },
@@ -1365,6 +1306,12 @@
 
                         ${notesText ? `<p class="text-xs text-slate-300 leading-relaxed">${escapeHTML(notesText)}</p>` : ''}
 
+                        <div class="flex items-center gap-2 text-[10px] font-mono text-radar-green/80">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/50 border border-radar-green/25">
+                                <i class="fas fa-shield-alt text-[9px]"></i> Privacy Fuzzed
+                            </span>
+                        </div>
+
                         <div class="pt-2 border-t border-radar-border/80 flex items-center justify-between gap-2 flex-wrap">
                             <div class="flex items-center gap-1.5 flex-wrap min-w-0">
                                 <span class="text-[11px] font-bold text-slate-300 truncate">@${escapeHTML(r.user || 'Hunter')}</span>
@@ -1372,7 +1319,7 @@
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
                                 <button type="button" onclick="confirmStockReport('${escapeHTML(r.id)}')" class="px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1 ${r.confirmed ? 'bg-radar-green text-black border border-radar-green' : 'bg-black/60 border border-radar-border text-slate-300 hover:border-radar-green/50'}">
-                                    <span>✓</span><span>Confirm (${r.confirmations || 0})</span>
+                                    <span>✓</span><span>Confirm Stock (${r.confirmations || 0})</span>
                                 </button>
                                 ${isOwner ? `<button type="button" onclick="deleteReport('${escapeHTML(r.id)}')" class="px-2.5 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/70 border border-red-800/50 text-red-400 text-[10px] font-bold transition" title="Delete post"><i class="fas fa-trash-alt"></i></button>` : ''}
                                 <button type="button" onclick="startTradeDM('${escapeHTML(r.user || 'Hunter')}', '${escapeHTML(carTitle)}')" class="px-2.5 py-1.5 rounded-lg bg-black/60 hover:bg-radar-green hover:text-black border border-radar-green/40 text-radar-green text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1">
@@ -1386,7 +1333,7 @@
         }
 
         // ============================================================
-        // 7. VIDEOS TAB: 3 FEATURED CREATORS + RSS AUTO-LOADER + COMMUNITY
+        // 7. VIDEOS TAB: STRICTLY 3 CREATORS + RSS AUTO-LOADER
         // ============================================================
         function extractYouTubeId(url) {
             if (!url) return null;
@@ -1402,45 +1349,10 @@
                     ? "video-creator-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-green text-black border border-radar-green transition"
                     : "video-creator-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition";
             });
-            renderFeaturedCreatorsHub();
-            renderVideos();
+            renderCreatorVideosUI();
         };
 
-        function renderFeaturedCreatorsHub() {
-            const hub = document.getElementById('featured-creators-hub');
-            if (!hub) return;
-
-            if (activeVideoCreator === 'Community') {
-                hub.innerHTML = '';
-                return;
-            }
-
-            const visibleCreators = CREATOR_CHANNELS.filter(c =>
-                activeVideoCreator === 'All' || c.name === activeVideoCreator
-            );
-
-            hub.innerHTML = visibleCreators.map(c => `
-                <div class="bg-radar-card border border-radar-border rounded-2xl p-4 shadow-lg space-y-2.5">
-                    <div class="flex items-start justify-between gap-2">
-                        <div class="space-y-1 min-w-0">
-                            <span class="inline-block px-2 py-0.5 rounded bg-radar-green/15 border border-radar-green/40 text-radar-green text-[9px] font-extrabold uppercase tracking-wider">
-                                🎬 ${escapeHTML(c.badge)}
-                            </span>
-                            <h3 class="text-sm font-extrabold text-white leading-snug">${escapeHTML(c.name)}</h3>
-                        </div>
-                        <span class="w-8 h-8 rounded-full bg-red-600/20 border border-red-500/40 text-red-400 flex items-center justify-center shrink-0">
-                            <i class="fab fa-youtube text-sm"></i>
-                        </span>
-                    </div>
-                    <p class="text-xs text-slate-400 leading-relaxed">${escapeHTML(c.description)}</p>
-                    <a href="${escapeHTML(c.searchUrl)}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3.5 rounded-xl bg-black/70 hover:bg-radar-green hover:text-black border border-radar-green/50 text-radar-green font-extrabold text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-2">
-                        <span>Watch Latest on YouTube ↗</span>
-                    </a>
-                </div>
-            `).join('');
-        }
-
-        // Automatic YouTube RSS-to-JSON loader (safe, never produces broken iframes)
+        // Automatic YouTube RSS-to-JSON loader for CREATOR_CHANNELS
         async function loadCreatorRssFeeds() {
             const configured = CREATOR_CHANNELS.filter(c => c.channelId && c.channelId.trim().startsWith('UC'));
             if (configured.length === 0) return;
@@ -1462,10 +1374,9 @@
                             title: item.title || `${creator.name} Upload`,
                             youtubeId: ytId,
                             creator: creator.name,
-                            user: creator.name,
+                            handle: creator.handle,
                             likes: 0,
                             liked: false,
-                            isRss: true,
                             timestamp: item.pubDate ? new Date(item.pubDate) : new Date()
                         });
                     });
@@ -1476,34 +1387,29 @@
 
             if (fetched.length > 0) {
                 rssCreatorVideos = fetched;
-                renderVideos();
+                renderCreatorVideosUI();
             }
         }
 
-        function renderVideos() {
-            const combined = [...rssCreatorVideos, ...communityVideos];
-            const filtered = combined.filter(v => {
-                if (activeVideoCreator === 'All') return true;
-                return (v.creator || v.category || 'Community') === activeVideoCreator;
-            });
+        function renderCreatorVideosUI() {
+            const filteredRss = rssCreatorVideos.filter(v =>
+                activeVideoCreator === 'All' || v.creator === activeVideoCreator
+            );
+            const visibleCreators = CREATOR_CHANNELS.filter(c =>
+                activeVideoCreator === 'All' || c.name === activeVideoCreator
+            );
 
             const countEl = document.getElementById('videos-count-label');
-            if (countEl) countEl.textContent = `${filtered.length} Video${filtered.length === 1 ? '' : 's'}`;
-
-            const list = document.getElementById('videos-list');
-            if (filtered.length === 0) {
-                list.innerHTML = `
-                    <div class="bg-radar-card border border-radar-border rounded-2xl p-6 text-center space-y-2">
-                        <p class="text-xs font-mono uppercase tracking-wider text-slate-400">No shared videos for ${escapeHTML(activeVideoCreator)} yet.</p>
-                        <p class="text-[11px] text-slate-500">Tap "+ SHARE VIDEO" above to post a YouTube link or watch directly via the creator card.</p>
-                    </div>
-                `;
-                return;
+            if (countEl) {
+                countEl.textContent = filteredRss.length > 0
+                    ? `${filteredRss.length} Video${filteredRss.length === 1 ? '' : 's'}`
+                    : `${visibleCreators.length} Channel${visibleCreators.length === 1 ? '' : 's'}`;
             }
 
-            list.innerHTML = filtered.map(v => {
-                const tag = v.creator || v.category || 'Community';
-                return `
+            // Render Live RSS YouTube Embeds (if available)
+            const rssList = document.getElementById('videos-rss-list');
+            if (filteredRss.length > 0) {
+                rssList.innerHTML = filteredRss.map(v => `
                     <article class="bg-radar-card border border-radar-border rounded-2xl overflow-hidden shadow-lg">
                         <div class="relative w-full pt-[56.25%] bg-black">
                             <iframe
@@ -1517,42 +1423,63 @@
                         </div>
                         <div class="p-3.5 space-y-2">
                             <div class="flex items-center justify-between gap-2">
-                                <span class="px-2 py-0.5 rounded bg-radar-green/15 border border-radar-green/40 text-radar-green text-[10px] font-extrabold uppercase tracking-wider">${escapeHTML(tag)}</span>
+                                <span class="px-2 py-0.5 rounded bg-radar-green/15 border border-radar-green/40 text-radar-green text-[10px] font-extrabold uppercase tracking-wider">${escapeHTML(v.creator)}</span>
                                 <span class="text-[10px] font-mono text-slate-500">${formatTimeAgo(v.timestamp)}</span>
                             </div>
                             <h3 class="text-sm font-extrabold text-white leading-snug">${escapeHTML(v.title)}</h3>
                             <div class="pt-2 border-t border-radar-border/80 flex items-center justify-between">
-                                <span class="text-[11px] font-bold text-slate-400">${v.isRss ? escapeHTML(v.user) : '@' + escapeHTML(v.user || 'Hunter')}</span>
+                                <span class="text-[11px] font-bold text-slate-400">${escapeHTML(v.handle)}</span>
                                 <button type="button" onclick="toggleVideoLike('${escapeHTML(v.id)}')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-1.5 ${v.liked ? 'bg-amber-500/20 border border-amber-400 text-amber-300' : 'bg-black/60 border border-radar-border text-slate-300 hover:border-radar-green/50'}">
                                     <span>🔥</span><span>${v.likes || 0}</span>
                                 </button>
                             </div>
                         </div>
                     </article>
-                `;
-            }).join('');
+                `).join('');
+            } else {
+                rssList.innerHTML = '';
+            }
+
+            // Render Featured Creator Channel Hub Cards
+            const hub = document.getElementById('featured-creators-hub');
+            hub.innerHTML = visibleCreators.map(c => `
+                <div class="bg-radar-card border border-radar-border rounded-2xl p-4 shadow-lg space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="space-y-1 min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="inline-block px-2 py-0.5 rounded bg-radar-green/15 border border-radar-green/40 text-radar-green text-[9px] font-extrabold uppercase tracking-wider">
+                                    🎬 ${escapeHTML(c.badge)}
+                                </span>
+                                <span class="text-[10px] font-mono text-slate-400">${escapeHTML(c.handle)}</span>
+                            </div>
+                            <h3 class="text-sm font-extrabold text-white leading-snug">${escapeHTML(c.name)}</h3>
+                        </div>
+                        <span class="w-8 h-8 rounded-full bg-red-600/20 border border-red-500/40 text-red-400 flex items-center justify-center shrink-0">
+                            <i class="fab fa-youtube text-sm"></i>
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">${escapeHTML(c.description)}</p>
+                    <a href="${escapeHTML(c.channelUrl)}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3.5 rounded-xl bg-black/70 hover:bg-radar-green hover:text-black border border-radar-green/50 text-radar-green font-extrabold text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-2">
+                        <span>Watch Latest on YouTube ↗</span>
+                    </a>
+                </div>
+            `).join('');
         }
 
-        window.toggleVideoLike = async function(videoId) {
-            const vid = communityVideos.find(v => v.id === videoId) || rssCreatorVideos.find(v => v.id === videoId);
+        window.toggleVideoLike = function(videoId) {
+            const vid = rssCreatorVideos.find(v => v.id === videoId);
             if (!vid) return;
             vid.liked = !vid.liked;
             vid.likes = Math.max(0, (vid.likes || 0) + (vid.liked ? 1 : -1));
-            renderVideos();
-
-            if (!isDemoMode && db && !vid.isRss) {
-                try {
-                    await updateDoc(doc(db, 'videos', videoId), { likes: increment(vid.liked ? 1 : -1) });
-                } catch (err) {
-                    console.warn("Like sync skipped:", err);
-                }
-            }
+            renderCreatorVideosUI();
         };
 
         // ============================================================
-        // 8. REPORT STOCK & SHARE VIDEO MODALS
+        // 8. REPORT STOCK MODAL & OPTIONAL PRIVACY-FUZZED GPS
         // ============================================================
         window.openReportModal = function() {
+            pendingFuzzedGPS = null;
+            document.getElementById('gps-status-text').textContent = 'Optional — uses city center if off';
             const modal = document.getElementById('report-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -1571,6 +1498,27 @@
             document.getElementById('custom-store-wrap').classList.toggle('hidden', val !== 'Other');
         };
 
+        window.captureFuzzedGPS = function() {
+            const statusEl = document.getElementById('gps-status-text');
+            if (!navigator.geolocation) {
+                statusEl.textContent = 'GPS not supported on this device';
+                return;
+            }
+            statusEl.textContent = 'Locking privacy-fuzzed coordinates...';
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    pendingFuzzedGPS = fuzzCoords(pos.coords.latitude, pos.coords.longitude);
+                    statusEl.textContent = '✅ Privacy-fuzzed UK pin locked';
+                    showToast("📍 Privacy-fuzzed GPS locked!");
+                },
+                () => {
+                    statusEl.textContent = 'GPS permission denied — will use city';
+                    showToast("Using city coordinates instead.", true);
+                },
+                { enableHighAccuracy: false, timeout: 6000 }
+            );
+        };
+
         document.getElementById('report-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const car = document.getElementById('input-car').value.trim();
@@ -1580,7 +1528,7 @@
             const store = storeSelect === 'Other' ? (storeCustom || 'UK Shop') : storeSelect;
             const city = document.getElementById('input-city').value.trim();
             const notes = document.getElementById('input-details').value.trim();
-            const location = getApproxUKCoords(city);
+            const location = pendingFuzzedGPS || getApproxUKCoords(city);
 
             const newReport = {
                 car,
@@ -1620,64 +1568,9 @@
 
             document.getElementById('report-form').reset();
             document.getElementById('custom-store-wrap').classList.add('hidden');
+            pendingFuzzedGPS = null;
             closeReportModal();
             showToast("📡 Stock intel transmitted to UK Radar!");
-        });
-
-        window.openVideoModal = function() {
-            const modal = document.getElementById('video-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            updateFloatingBtnVisibility();
-        };
-
-        window.closeVideoModal = function() {
-            const modal = document.getElementById('video-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            updateFloatingBtnVisibility();
-        };
-
-        document.getElementById('video-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const url = document.getElementById('input-video-url').value.trim();
-            const title = document.getElementById('input-video-title').value.trim();
-            const creator = document.getElementById('input-video-creator').value;
-            const youtubeId = extractYouTubeId(url);
-
-            if (!youtubeId) {
-                showToast("Please enter a valid YouTube or Shorts URL.", true);
-                return;
-            }
-
-            const newVid = {
-                title,
-                youtubeId,
-                creator,
-                user: currentProfile.handle || 'UK_Hunter',
-                likes: 0,
-                liked: false,
-                timestamp: new Date()
-            };
-
-            if (!isDemoMode && db) {
-                try {
-                    await addDoc(collection(db, 'videos'), {
-                        ...newVid,
-                        timestamp: serverTimestamp()
-                    });
-                } catch (err) {
-                    showToast("Error posting video.", true);
-                    return;
-                }
-            } else {
-                communityVideos.unshift({ id: 'vid-' + Date.now(), ...newVid });
-                renderVideos();
-            }
-
-            document.getElementById('video-form').reset();
-            closeVideoModal();
-            showToast("🎬 Video shared to the hub!");
         });
 
         // ============================================================
@@ -2039,17 +1932,15 @@
         // 11. BOOTSTRAP: FIREBASE LIVE OR DEMO MODE
         // ============================================================
         function initApp() {
-            renderFeaturedCreatorsHub();
+            renderCreatorVideosUI();
 
             if (isDemoMode) {
                 allReports = [...DEMO_REPORTS];
-                communityVideos = [...DEMO_VIDEOS];
                 dmThreads = [...DEMO_THREADS];
                 updateFoundersBanner();
                 updateUnreadBadge();
                 updateGarageUI();
                 renderFeed();
-                renderVideos();
                 updateFloatingBtnVisibility();
                 return;
             }
@@ -2089,14 +1980,6 @@
                     if (map) renderMapMarkers();
                 });
 
-                // Live Community Videos
-                onSnapshot(query(collection(db, 'videos'), orderBy('timestamp', 'desc'), limit(30)), (snap) => {
-                    communityVideos = snap.docs.length
-                        ? snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                        : [...DEMO_VIDEOS];
-                    renderVideos();
-                });
-
                 dmThreads = [...DEMO_THREADS];
                 updateFoundersBanner();
                 updateUnreadBadge();
@@ -2105,10 +1988,8 @@
             } catch (err) {
                 console.error("Firebase init failed, falling back to Demo Mode:", err);
                 allReports = [...DEMO_REPORTS];
-                communityVideos = [...DEMO_VIDEOS];
                 dmThreads = [...DEMO_THREADS];
                 renderFeed();
-                renderVideos();
             }
         }
 
