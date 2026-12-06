@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-06T00:40:43.547Z",
+  "lastUpdated": "2026-12-06T06:51:45.617Z",
   "shops": [
     {
       "id": "modelmatic",
@@ -15,7 +15,7 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 841,
+      "inStock": 840,
       "new7d": 56,
       "arrivals30dTotal": 161,
       "dailyArrivals": [
@@ -124,8 +124,8 @@
         0,
         0,
         0,
-        0,
         9,
+        0,
         0,
         0,
         0,
