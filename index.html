@@ -195,7 +195,7 @@
     <header class="bg-[#050908]/95 backdrop-blur-md border-b border-radar-border sticky top-0 z-50 shadow-lg">
         <div class="max-w-md mx-auto px-3 h-14 flex items-center justify-between gap-1.5">
             <!-- Clickable Brand Home Button -->
-            <button type="button" onclick="goHome()" title="Return to Home Screen" class="flex items-center gap-2 shrink-0 cursor-pointer hover:opacity-90 active:scale-95 transition-transform text-left focus:outline-none">
+            <button type="button" onclick="goHome()" title="Return to Home Feed" class="flex items-center gap-2 shrink-0 cursor-pointer hover:opacity-90 active:scale-95 transition-transform text-left focus:outline-none">
                 <div class="w-8 h-8 rounded-full border border-radar-green/75 bg-black flex items-center justify-center overflow-hidden shadow-[0_0_10px_rgba(34,197,94,0.35)] shrink-0">
                     <img src="logo.png" alt="Diecast Radar UK" class="w-full h-full object-cover" onerror="this.style.display='none'; document.getElementById('header-logo-svg').classList.remove('hidden');">
                     <svg id="header-logo-svg" class="hidden w-6 h-6" viewBox="0 0 100 100" fill="none">
@@ -205,16 +205,16 @@
                         <line x1="50" y1="50" x2="78" y2="24" stroke="#4dff88" stroke-width="4" stroke-linecap="round"/>
                     </svg>
                 </div>
-                <div class="font-extrabold text-xs sm:text-sm tracking-wider uppercase leading-none">
+                <div class="font-extrabold text-[11px] sm:text-xs tracking-wider uppercase leading-none">
                     <span class="text-white">Diecast</span> <span class="text-radar-green">Radar</span> <span class="text-[9px] text-slate-500">UK</span>
                 </div>
             </button>
 
             <!-- Compact Right Controls -->
-            <div class="flex items-center gap-1.5 shrink-0">
-                <!-- Synced Sound Mute Toggle -->
-                <button id="header-sound-btn" type="button" onclick="toggleSoundMute()" class="w-8 h-8 rounded-full bg-radar-card border border-radar-border text-slate-200 hover:border-radar-green/60 flex items-center justify-center text-xs transition" title="Toggle Sonar Ping">
-                    🔊
+            <div class="flex items-center gap-1 shrink-0">
+                <!-- Quick + LOG FIND -->
+                <button type="button" onclick="openReportModal()" class="bg-radar-green text-black px-2 py-1.5 rounded-lg font-extrabold text-[10px] tracking-wider uppercase hover:bg-green-400 transition shadow-[0_0_10px_rgba(34,197,94,0.3)] flex items-center gap-1" title="Log a Stock Find">
+                    <i class="fas fa-plus text-[9px]"></i><span class="hidden sm:inline">LOG FIND</span><span class="sm:hidden">LOG</span>
                 </button>
 
                 <!-- Trade DM Inbox -->
@@ -229,7 +229,7 @@
                 </button>
 
                 <!-- Compact Sign In / Handle Pill -->
-                <button id="auth-pill-btn" type="button" onclick="handleAuthPillClick()" class="bg-radar-green/15 text-radar-green border border-radar-green/40 px-2.5 py-1.5 rounded-full text-[10px] font-extrabold tracking-wider hover:bg-radar-green/25 transition flex items-center gap-1 max-w-[90px]">
+                <button id="auth-pill-btn" type="button" onclick="handleAuthPillClick()" class="bg-radar-green/15 text-radar-green border border-radar-green/40 px-2 py-1.5 rounded-full text-[10px] font-extrabold tracking-wider hover:bg-radar-green/25 transition flex items-center gap-1 max-w-[78px]">
                     <span id="auth-pill-dot" class="hidden w-1.5 h-1.5 rounded-full bg-radar-green shrink-0"></span>
                     <span id="auth-pill-text" class="truncate">SIGN IN</span>
                 </button>
@@ -240,20 +240,28 @@
     <!-- ========================================== -->
     <!-- 3. MAIN CONTENT AREA                       -->
     <!-- ========================================== -->
-    <main class="max-w-md mx-auto w-full px-3.5 pt-3.5 pb-28 space-y-4">
+    <main class="max-w-md mx-auto w-full px-3.5 pt-3.5 pb-24 space-y-4">
 
         <!-- ====================================== -->
-        <!-- TWO SEPARATE TOP BANNERS (14px GAP)    -->
+        <!-- TOP PROMO CARDS (ABOVE TABS)           -->
         <!-- ====================================== -->
-        <div class="space-y-[14px]">
-            <!-- Card 1: Founding Hunter Pass Banner -->
-            <button type="button" onclick="claimFoundingHunterPass()" class="w-full block bg-gradient-to-r from-amber-500/20 via-yellow-500/10 to-amber-500/20 border border-amber-500/50 hover:border-amber-400 rounded-2xl px-4 py-3 shadow-[0_0_18px_rgba(245,158,11,0.12)] transition text-center">
-                <p id="founders-banner-text" class="text-[11px] text-amber-200 font-semibold leading-snug">
-                    👑 <span class="text-amber-400 font-extrabold tracking-wide">FOUNDING HUNTER PASS: 47 / 50 SPOTS LEFT</span> — FREE FOR LIFE
-                </p>
+        <div class="space-y-3">
+            <!-- Card 1: Founding Hunter / Trade Pass (£1.49/mo future fee) -->
+            <button type="button" onclick="openTradePassModal()" class="w-full block bg-gradient-to-r from-amber-500/20 via-yellow-500/10 to-amber-500/20 border border-amber-500/50 hover:border-amber-400 rounded-2xl px-4 py-3 shadow-[0_0_18px_rgba(245,158,11,0.12)] transition text-left">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <p id="founders-banner-text" class="text-[11px] text-amber-200 font-semibold leading-snug">
+                            👑 <span class="text-amber-400 font-extrabold tracking-wide">FOUNDING HUNTER PASS: 47 / 50 SPOTS LEFT</span> — FREE FOR LIFE
+                        </p>
+                        <p class="text-[10px] text-slate-300 mt-0.5">
+                            Future Trade Pass: <strong class="text-amber-300">£1.49/month</strong> · Tap for perks
+                        </p>
+                    </div>
+                    <i class="fas fa-chevron-right text-amber-400/80 text-xs shrink-0"></i>
+                </div>
             </button>
 
-            <!-- Card 2: Standalone Whatnot £10 Voucher Card (ONLY Whatnot banner on page) -->
+            <!-- Card 2: SINGLE Standalone Whatnot £10 Voucher Card (No duplicates anywhere else) -->
             <a href="https://whatnot.com/invite/any_deloreans" target="_blank" rel="noopener noreferrer" class="block w-full bg-[#111514] border border-radar-whatnot/70 hover:border-radar-whatnot rounded-2xl p-3.5 shadow-lg transition group">
                 <div class="flex items-center justify-between gap-3">
                     <div class="space-y-1 min-w-0">
@@ -275,7 +283,7 @@
         </div>
 
         <!-- ====================================== -->
-        <!-- FOUR HOME NAVIGATION TABS              -->
+        <!-- 4-TAB NAVIGATION BAR                   -->
         <!-- 📡 FEED | 🗺️ RADAR | 🏪 SHOPS | 🎬 VIDEOS -->
         <!-- ====================================== -->
         <nav aria-label="Home sections" class="grid grid-cols-4 gap-1 bg-radar-card border border-radar-border p-1.5 rounded-xl shadow-md">
@@ -294,10 +302,10 @@
         </nav>
 
         <!-- ====================================== -->
-        <!-- TAB 1: 📡 FEED (STRICTLY NO MAP HERE)  -->
+        <!-- TAB 1: 📡 FEED (MAP-FREE COMMUNITY FEED)-->
         <!-- ====================================== -->
         <section id="tab-panel-feed" class="space-y-4">
-            <!-- REINSTATED: Hot Wheels & Diecast Fun Fact of the Day Card -->
+            <!-- 🔥 DIECAST FUN FACT OF THE DAY (22 Real Facts, Daily Rotation) -->
             <div class="bg-radar-card border border-radar-border rounded-2xl p-3.5 shadow-lg space-y-2">
                 <div class="flex items-center justify-between gap-2">
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-radar-green/15 border border-radar-green/40 text-radar-neon text-[10px] font-black uppercase tracking-wider">
@@ -319,7 +327,16 @@
                 </button>
             </div>
 
-            <!-- Radar Active Status Bar + Quick + LOG FIND Button -->
+            <!-- Feed Store Filter Pills -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                <button type="button" onclick="setFeedStoreFilter('All')" data-fstore="All" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-green text-black border border-radar-green transition">All Stores</button>
+                <button type="button" onclick="setFeedStoreFilter('Tesco')" data-fstore="Tesco" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Tesco</button>
+                <button type="button" onclick="setFeedStoreFilter('Asda')" data-fstore="Asda" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Asda</button>
+                <button type="button" onclick="setFeedStoreFilter('Smyths')" data-fstore="Smyths" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Smyths</button>
+                <button type="button" onclick="setFeedStoreFilter('B&M')" data-fstore="B&M" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">B&amp;M</button>
+            </div>
+
+            <!-- Radar Active Status Bar -->
             <div class="flex items-center justify-between bg-radar-card border border-radar-border rounded-xl p-3 shadow-md">
                 <div class="flex items-center gap-2.5">
                     <span class="w-2.5 h-2.5 rounded-full bg-radar-neon animate-pulse shadow-[0_0_8px_#4dff88]"></span>
@@ -346,7 +363,7 @@
         </section>
 
         <!-- ====================================== -->
-        <!-- TAB 2: 🗺️ RADAR (MAP EXCLUSIVELY HERE) -->
+        <!-- TAB 2: 🗺️ RADAR (LAZY-LOADED LEAFLET)  -->
         <!-- ====================================== -->
         <section id="tab-panel-radar" class="hidden space-y-3">
             <!-- Radar Controls Header -->
@@ -372,7 +389,7 @@
                 <button type="button" onclick="setRadarStoreFilter('B&M')" data-rstore="B&M" class="radar-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">B&amp;M</button>
             </div>
 
-            <!-- Full-Height Interactive Leaflet Map (Lazily Initialized on Tab Select) -->
+            <!-- Full-Height Interactive Leaflet Map -->
             <div class="relative rounded-2xl overflow-hidden border border-radar-border shadow-xl bg-radar-card">
                 <div id="radar-map" class="w-full h-[64vh] min-h-[420px] z-10"></div>
                 <div class="absolute bottom-3 left-3 z-[400] bg-black/85 border border-radar-green/40 px-3 py-1.5 rounded-full flex items-center gap-2 shadow-lg backdrop-blur-sm pointer-events-none">
@@ -409,18 +426,16 @@
             </div>
 
             <!-- Shops Filter Pills: All | Following | In Stock -->
-            <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                    <button type="button" onclick="setShopsFilter('All')" data-sfilter="All" class="shops-filter-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-green text-black border border-radar-green transition">
-                        All <span id="shops-count-all" class="opacity-80 ml-0.5">0</span>
-                    </button>
-                    <button type="button" onclick="setShopsFilter('Following')" data-sfilter="Following" class="shops-filter-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">
-                        Following <span id="shops-count-following" class="opacity-70 ml-0.5">0</span>
-                    </button>
-                    <button type="button" onclick="setShopsFilter('In Stock')" data-sfilter="In Stock" class="shops-filter-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">
-                        In Stock <span id="shops-count-instock" class="opacity-70 ml-0.5">0</span>
-                    </button>
-                </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <button type="button" onclick="setShopsFilter('All')" data-sfilter="All" class="shops-filter-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-green text-black border border-radar-green transition">
+                    All <span id="shops-count-all" class="opacity-80 ml-0.5">0</span>
+                </button>
+                <button type="button" onclick="setShopsFilter('Following')" data-sfilter="Following" class="shops-filter-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">
+                    Following <span id="shops-count-following" class="opacity-70 ml-0.5">0</span>
+                </button>
+                <button type="button" onclick="setShopsFilter('In Stock')" data-sfilter="In Stock" class="shops-filter-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">
+                    In Stock <span id="shops-count-instock" class="opacity-70 ml-0.5">0</span>
+                </button>
             </div>
 
             <!-- Shop Cards Container -->
@@ -429,10 +444,9 @@
 
         <!-- ====================================== -->
         <!-- TAB 4: 🎬 VIDEOS (3 CREATORS ONLY)     -->
-        <!-- Duplicate Whatnot card removed         -->
         <!-- ====================================== -->
         <section id="tab-panel-videos" class="hidden space-y-4">
-            <!-- Creator Filter Pills (Strictly the 3 Creators) -->
+            <!-- Creator Filter Pills -->
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                 <button type="button" onclick="setVideoCreatorFilter('All')" data-vcreator="All" class="video-creator-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-green text-black border border-radar-green transition">All</button>
                 <button type="button" onclick="setVideoCreatorFilter('Lamley Group')" data-vcreator="Lamley Group" class="video-creator-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Lamley Group</button>
@@ -440,29 +454,84 @@
                 <button type="button" onclick="setVideoCreatorFilter('Custom Collects')" data-vcreator="Custom Collects" class="video-creator-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Custom Collects</button>
             </div>
 
-            <!-- Section Header: LATEST CREATOR UPLOADS -->
+            <!-- Section Header -->
             <div class="flex items-center justify-between px-1">
                 <h2 class="text-[11px] font-bold uppercase tracking-widest text-slate-400 font-mono">LATEST CREATOR UPLOADS</h2>
                 <span id="videos-count-label" class="text-[10px] font-mono text-radar-green">3 Channels</span>
             </div>
 
-            <!-- Live RSS YouTube Embeds (Populated automatically via api.rss2json.com) -->
+            <!-- Live RSS YouTube Embeds -->
             <div id="videos-rss-list" class="space-y-4"></div>
 
             <!-- Featured Creator Channel Hub Cards -->
             <div id="featured-creators-hub" class="space-y-3"></div>
         </section>
+
+        <!-- ====================================== -->
+        <!-- BOTTOM DONATION FOOTER (ALL TABS)      -->
+        <!-- ====================================== -->
+        <footer class="pt-3">
+            <div class="bg-gradient-to-br from-radar-card via-radar-elevated to-radar-card border border-radar-green/45 rounded-2xl p-4 shadow-[0_0_24px_rgba(34,197,94,0.1)] space-y-3">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-radar-green/15 border border-radar-green/40 text-radar-neon text-[9px] font-black uppercase tracking-widest">
+                            ☕ COMMUNITY SUPPORTED
+                        </div>
+                        <h3 class="text-sm font-extrabold text-white leading-snug">
+                            Support Diecast Radar UK
+                        </h3>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">
+                            Every donation helps cover hosting and keeps the automated UK shop scanners running 24/7 for collectors.
+                        </p>
+                    </div>
+                </div>
+                <a href="https://ko-fi.com/diecastradaruk" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-radar-green hover:bg-green-400 text-black font-extrabold text-xs uppercase tracking-wider shadow-[0_0_16px_rgba(34,197,94,0.35)] transition flex items-center justify-center gap-2">
+                    <i class="fas fa-mug-hot"></i>
+                    <span>Donate on Ko-fi ↗</span>
+                </a>
+                <p class="text-[10px] text-slate-500 text-center font-mono">
+                    Diecast Radar UK · Built for UK Collectors 🇬🇧
+                </p>
+            </div>
+        </footer>
     </main>
 
-    <!-- Floating Bottom + LOG FIND Button (Feed Tab Only) -->
-    <div id="floating-report-btn" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-full max-w-md px-4 flex justify-center pointer-events-none">
-        <button type="button" onclick="openReportModal()" class="pointer-events-auto bg-radar-green text-black px-6 py-3 rounded-full font-extrabold text-xs tracking-wider uppercase shadow-[0_0_24px_rgba(34,197,94,0.5)] hover:scale-105 hover:bg-green-400 transition-all flex items-center gap-2 border-2 border-black">
-            <i class="fas fa-plus"></i> LOG FIND
-        </button>
+    <!-- ========================================== -->
+    <!-- 4. TRADE PASS (£1.49/MO) INFO MODAL        -->
+    <!-- ========================================== -->
+    <div id="tradepass-modal" class="fixed inset-0 bg-black/90 z-[115] hidden items-center justify-center backdrop-blur-sm p-4">
+        <div class="bg-radar-card w-full max-w-md rounded-2xl border border-amber-500/50 p-5 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-radar-border pb-3">
+                <h2 class="text-base font-extrabold text-amber-400 uppercase tracking-wider">
+                    👑 Founding Hunter &amp; Trade Pass
+                </h2>
+                <button type="button" onclick="closeTradePassModal()" class="text-slate-400 hover:text-white bg-black/60 border border-radar-border rounded-full w-8 h-8 flex items-center justify-center transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <div class="bg-amber-500/10 border border-amber-500/35 rounded-xl p-3.5 text-center space-y-1">
+                    <div class="text-xs font-extrabold text-amber-300 uppercase tracking-wider">First 50 UK Collectors</div>
+                    <div class="text-xl font-black text-white">FREE FOR LIFE</div>
+                    <p class="text-[11px] text-slate-300">Once all 50 Founding Hunter spots are claimed, Trade Pass will be just <strong class="text-amber-300">£1.49/month</strong>.</p>
+                </div>
+
+                <ul class="space-y-2 text-xs text-slate-200">
+                    <li class="flex items-start gap-2"><i class="fas fa-check-circle text-radar-green mt-0.5"></i><span><strong>Verified Founder Badge</strong> next to your handle on every UK stock report.</span></li>
+                    <li class="flex items-start gap-2"><i class="fas fa-check-circle text-radar-green mt-0.5"></i><span><strong>Unlimited Trade DMs</strong> with verified UK collectors.</span></li>
+                    <li class="flex items-start gap-2"><i class="fas fa-check-circle text-radar-green mt-0.5"></i><span><strong>Priority Shop Alerts</strong> as automated UK retailer scanners expand.</span></li>
+                </ul>
+
+                <button type="button" onclick="claimFoundingHunterPass(); closeTradePassModal();" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-xs uppercase tracking-wider transition shadow-[0_0_16px_rgba(245,158,11,0.3)]">
+                    👑 Claim Founding Hunter Spot
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- ========================================== -->
-    <!-- 4. LOG FIND / REPORT STOCK MODAL           -->
+    <!-- 5. LOG FIND / REPORT STOCK MODAL           -->
     <!-- ========================================== -->
     <div id="report-modal" class="fixed inset-0 bg-black/90 z-[100] hidden items-end sm:items-center justify-center backdrop-blur-sm">
         <div class="bg-radar-card w-full max-w-md rounded-t-2xl sm:rounded-2xl border border-radar-border p-5 max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl">
@@ -544,7 +613,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- 5. TRADE DM INBOX MODAL                    -->
+    <!-- 6. TRADE DM INBOX MODAL                    -->
     <!-- ========================================== -->
     <div id="inbox-modal" class="fixed inset-0 bg-black/90 z-[115] hidden items-end sm:items-center justify-center backdrop-blur-sm">
         <div class="bg-radar-card w-full max-w-md h-[86vh] sm:h-[600px] rounded-t-2xl sm:rounded-2xl border border-radar-border shadow-2xl flex flex-col overflow-hidden">
@@ -611,7 +680,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- 6. MY GARAGE MODAL                         -->
+    <!-- 7. MY GARAGE MODAL                         -->
     <!-- ========================================== -->
     <div id="garage-modal" class="fixed inset-0 bg-black/90 z-[110] hidden items-center justify-center backdrop-blur-sm p-4">
         <div class="bg-radar-card w-full max-w-md rounded-2xl border border-radar-border p-5 shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar space-y-4">
@@ -667,7 +736,13 @@
                 <div id="garage-followed-shops" class="flex flex-wrap gap-1.5"></div>
             </div>
 
-            <!-- Founding Hunter Pass Status & Claim -->
+            <!-- Saved Finds Summary -->
+            <div class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2">
+                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono">⭐ Saved Finds</div>
+                <div id="garage-saved-finds" class="space-y-1.5"></div>
+            </div>
+
+            <!-- Founding Hunter Pass Status & Claim (£1.49/mo future fee) -->
             <div class="bg-black/60 border border-amber-500/35 rounded-xl p-3.5 space-y-2">
                 <div class="flex items-center justify-between gap-2">
                     <div>
@@ -678,21 +753,7 @@
                         👑 Claim Spot
                     </button>
                 </div>
-                <p class="text-[10px] text-slate-400 leading-snug">First 50 UK collectors get Trade Pass <strong class="text-amber-300">Free For Life</strong>. After 50 spots are claimed, Trade Pass is £1.99/mo.</p>
-            </div>
-
-            <!-- Privacy Toggles -->
-            <div class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2.5">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <div class="text-xs font-bold text-white">Allow Trade DMs</div>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Let verified UK collectors message you.</p>
-                    </div>
-                    <label class="relative inline-flex items-center cursor-pointer">
-                        <input type="checkbox" id="garage-dms-toggle" class="sr-only peer" checked>
-                        <div class="w-11 h-6 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-radar-green"></div>
-                    </label>
-                </div>
+                <p class="text-[10px] text-slate-400 leading-snug">First 50 UK collectors get Trade Pass <strong class="text-amber-300">Free For Life</strong>. After 50 spots are claimed, Trade Pass is <strong class="text-amber-300">£1.49/mo</strong>.</p>
             </div>
 
             <!-- Audio Settings + Test Sonar Ping -->
@@ -722,7 +783,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- 7. SIGN-IN / CREATE ACCOUNT MODAL          -->
+    <!-- 8. SIGN-IN / CREATE ACCOUNT MODAL          -->
     <!-- ========================================== -->
     <div id="signin-modal" class="fixed inset-0 bg-black/90 z-[120] hidden items-center justify-center backdrop-blur-sm p-4">
         <div class="bg-radar-card w-full max-w-sm rounded-2xl border border-radar-border p-5 shadow-2xl space-y-4">
@@ -756,13 +817,10 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- 8. FIREBASE V10, SHOPS.JSON, LEAFLET & JS  -->
+    <!-- 9. FIREBASE V10, SHOPS.JSON, LEAFLET & JS  -->
     <!-- ========================================== -->
     <script type="module">
-        // ============================================================
-        // FIREBASE CONFIG — PASTE YOUR KEYS HERE TO GO LIVE
-        // (Automatically runs in Demo Mode while placeholder keys remain)
-        // ============================================================
+        // 👇 PASTE YOUR FIREBASE KEYS HERE
         const firebaseConfig = {
             apiKey: "AIzaSyD_4xmL3EHphSGww2W7lg2kl2-iEzpNcgg",
   authDomain: "diecast-radar-5c38d.firebaseapp.com",
@@ -784,8 +842,7 @@
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         // ============================================================
-        // HOT WHEELS & DIECAST FUN FACTS OF THE DAY (22 REAL FACTS)
-        // Automatically selects today's fact based on day of the year
+        // 22 REAL HOT WHEELS & DIECAST FUN FACTS (DAILY ROTATION)
         // ============================================================
         const DIECAST_FUN_FACTS = [
             "Hot Wheels launched in May 1968 with the 'Sweet 16'—a lineup of 16 cars led by the Custom Camaro, designed by former GM stylist Harry Bradley.",
@@ -815,8 +872,7 @@
         function getDayOfYear() {
             const now = new Date();
             const start = new Date(now.getFullYear(), 0, 0);
-            const diff = now - start;
-            return Math.floor(diff / 86400000);
+            return Math.floor((now - start) / 86400000);
         }
 
         let currentFunFactIndex = getDayOfYear() % DIECAST_FUN_FACTS.length;
@@ -832,8 +888,7 @@
         };
 
         // ============================================================
-        // FEATURED CREATORS CONFIG (RSS-TO-JSON AUTO-LOADER)
-        // Strictly the 3 requested diecast creators.
+        // CREATORS-ONLY HUB CONFIG (3 CREATORS, NO WHATNOT HERE)
         // ============================================================
         const CREATOR_CHANNELS = [
             {
@@ -849,7 +904,7 @@
                 handle: '@TheWheelCollector',
                 badge: 'PEG HUNTS & REVIEWS',
                 description: 'Peg hunts, collector reviews & diecast showcases.',
-                channelId: '', // Optional: paste YouTube channelId (starts with UC...) to auto-embed RSS uploads
+                channelId: '',
                 channelUrl: 'https://www.youtube.com/@TheWheelCollector/videos'
             },
             {
@@ -857,14 +912,13 @@
                 handle: '@CustomCollects',
                 badge: 'UK CUSTOMS & HUNTS',
                 description: 'UK diecast customs, hunts & collection spotlights.',
-                channelId: '', // Optional: paste YouTube channelId (starts with UC...) to auto-embed RSS uploads
+                channelId: '',
                 channelUrl: 'https://www.youtube.com/@CustomCollects/videos'
             }
         ];
 
         // ============================================================
         // GRACEFUL FALLBACK PREVIEW DATASET FOR SHOPS TAB
-        // Used automatically if ./shops.json cannot be fetched in preview
         // ============================================================
         const FALLBACK_SHOPS_DATA = {
             lastUpdated: new Date().toISOString(),
@@ -877,7 +931,6 @@
                     color: '#22c55e',
                     shipping: 'Free UK delivery over £50',
                     tags: ['1:64', 'Hot Wheels', 'Mini GT'],
-                    status: 'live',
                     tracked: 412,
                     inStock: 268,
                     new7d: 18,
@@ -896,7 +949,6 @@
                     color: '#3b82f6',
                     shipping: 'Fast UK tracked delivery',
                     tags: ['Mini GT', 'Corgi', 'Diecast'],
-                    status: 'live',
                     tracked: 325,
                     inStock: 194,
                     new7d: 11,
@@ -915,7 +967,6 @@
                     color: '#a855f7',
                     shipping: 'Free UK delivery over £65',
                     tags: ['1:64', 'Mini GT', 'Hot Wheels'],
-                    status: 'live',
                     tracked: 188,
                     inStock: 121,
                     new7d: 9,
@@ -933,7 +984,6 @@
                     color: '#f59e0b',
                     shipping: 'UK Diecast Specialist',
                     tags: ['Mini GT', 'Kaido House', '1:64'],
-                    status: 'live',
                     tracked: 210,
                     inStock: 142,
                     new7d: 6,
@@ -951,7 +1001,6 @@
                     color: '#ef4444',
                     shipping: 'UK Diecast & Resin',
                     tags: ['1:64', '1:43', '1:18'],
-                    status: 'live',
                     tracked: 164,
                     inStock: 88,
                     new7d: 4,
@@ -964,7 +1013,7 @@
             ]
         };
 
-        const isDemoMode = !firebaseConfig.apiKey || firebaseConfig.apiKey.includes("PASTE_YOUR_API_KEY");
+        const isDemoMode = !firebaseConfig.apiKey || firebaseConfig.apiKey.includes("YOUR_API_KEY");
         let db = null;
         let auth = null;
 
@@ -976,12 +1025,9 @@
         let splashDismissed = false;
 
         function syncSoundUI() {
-            const headerBtn = document.getElementById('header-sound-btn');
             const garageToggle = document.getElementById('garage-sound-toggle');
             const garageEmoji = document.getElementById('garage-sound-emoji');
             const splashHint = document.getElementById('splash-audio-hint');
-
-            if (headerBtn) headerBtn.textContent = soundMuted ? '🔇' : '🔊';
             if (garageToggle) garageToggle.checked = !soundMuted;
             if (garageEmoji) garageEmoji.textContent = soundMuted ? '🔇' : '🔊';
             if (splashHint) splashHint.textContent = soundMuted ? '🔇 Silent Launch Enabled' : '🔊 Classic Sonar Ping Ready';
@@ -1054,18 +1100,6 @@
             }, 280);
         };
 
-        window.toggleSoundMute = function() {
-            soundMuted = !soundMuted;
-            localStorage.setItem('dr_sound_muted', String(soundMuted));
-            syncSoundUI();
-            if (!soundMuted) {
-                playClassicSonarPing(true);
-                showToast("🔊 Classic Sonar Ping enabled.");
-            } else {
-                showToast("🔇 Sound muted.");
-            }
-        };
-
         window.testSonarPing = function() {
             playClassicSonarPing(true);
             showToast("📡 Classic Sonar Ping played!");
@@ -1084,6 +1118,7 @@
         // 2. APP STATE & DEMO DATA
         // ============================================================
         let activeTab = 'feed';
+        let activeFeedStore = 'All';
         let activeVideoCreator = 'All';
         let activeRadarStore = 'All';
         let activeShopsFilter = 'All';
@@ -1108,12 +1143,17 @@
         let shopsLastUpdated = null;
         let shopsLoadedOnce = false;
         let expandedShops = new Set();
+
         let followedShops = [];
+        let savedFindIds = [];
         try {
             followedShops = JSON.parse(localStorage.getItem('dr_followed_shops') || '[]');
             if (!Array.isArray(followedShops)) followedShops = [];
+            savedFindIds = JSON.parse(localStorage.getItem('dr_saved_finds') || '[]');
+            if (!Array.isArray(savedFindIds)) savedFindIds = [];
         } catch {
             followedShops = [];
+            savedFindIds = [];
         }
 
         let rssCreatorVideos = [];
@@ -1121,7 +1161,7 @@
         let dmThreads = [];
         let activeThreadId = null;
 
-        let map = null; // Lazily initialized ONLY when Radar tab is selected
+        let map = null;
         let mapMarkers = [];
         let toastTimer = null;
 
@@ -1259,21 +1299,12 @@
             if (remaining > 0) {
                 el.innerHTML = `👑 <span class="text-amber-400 font-extrabold tracking-wide">FOUNDING HUNTER PASS: ${remaining} / ${FOUNDERS_LIMIT} SPOTS LEFT</span> — FREE FOR LIFE`;
             } else {
-                el.innerHTML = `👑 <span class="text-amber-400 font-extrabold tracking-wide">FOUNDING 50 FULL</span> — TRADE PASS £1.99/MO`;
-            }
-        }
-
-        function updateFloatingBtnVisibility() {
-            const modals = ['report-modal', 'inbox-modal', 'garage-modal', 'signin-modal'];
-            const anyOpen = modals.some(id => !document.getElementById(id).classList.contains('hidden'));
-            const floatingBtn = document.getElementById('floating-report-btn');
-            if (floatingBtn) {
-                floatingBtn.classList.toggle('hidden', anyOpen || activeTab !== 'feed');
+                el.innerHTML = `👑 <span class="text-amber-400 font-extrabold tracking-wide">FOUNDING 50 FULL</span> — TRADE PASS £1.49/MO`;
             }
         }
 
         // ============================================================
-        // 4. FOUR-TAB NAVIGATION & CLICKABLE HOME BUTTON
+        // 4. 4-TAB NAVIGATION & CLICKABLE HOME BUTTON
         // ============================================================
         window.switchTab = function(tabName) {
             activeTab = tabName;
@@ -1291,8 +1322,6 @@
                     panel.classList.add('hidden');
                 }
             });
-
-            updateFloatingBtnVisibility();
 
             if (tabName === 'radar') {
                 setTimeout(() => {
@@ -1317,6 +1346,7 @@
 
         window.goHome = function() {
             closeReportModal();
+            closeTradePassModal();
             closeInboxModal();
             closeGarageModal();
             closeSignInModal();
@@ -1324,6 +1354,7 @@
             const searchInput = document.getElementById('search-input');
             if (searchInput) searchInput.value = '';
             document.getElementById('clear-search-btn').classList.add('hidden');
+            setFeedStoreFilter('All');
 
             if (map) {
                 map.closePopup();
@@ -1410,7 +1441,7 @@
                 badgeEl.textContent = `PREVIEW SCANNER · Live on GitHub Pages`;
                 badgeEl.className = "text-[10px] font-mono font-bold text-amber-300 uppercase tracking-wider truncate";
                 dotEl.className = "w-2 h-2 rounded-full bg-amber-400 shrink-0";
-                if (showFeedback) showToast("Showing preview shop data.", false);
+                if (showFeedback) showToast("Showing preview shop data.");
             }
 
             renderShops();
@@ -1436,12 +1467,9 @@
         function renderShops() {
             const q = shopsSearchInput.value.trim().toLowerCase();
 
-            const countAllEl = document.getElementById('shops-count-all');
-            const countFollowEl = document.getElementById('shops-count-following');
-            const countInStockEl = document.getElementById('shops-count-instock');
-            if (countAllEl) countAllEl.textContent = allShops.length;
-            if (countFollowEl) countFollowEl.textContent = allShops.filter(s => followedShops.includes(s.id)).length;
-            if (countInStockEl) countInStockEl.textContent = allShops.filter(s => (s.inStock || 0) > 0).length;
+            document.getElementById('shops-count-all').textContent = allShops.length;
+            document.getElementById('shops-count-following').textContent = allShops.filter(s => followedShops.includes(s.id)).length;
+            document.getElementById('shops-count-instock').textContent = allShops.filter(s => (s.inStock || 0) > 0).length;
 
             const filtered = allShops.filter(s => {
                 if (activeShopsFilter === 'Following' && !followedShops.includes(s.id)) return false;
@@ -1575,6 +1603,27 @@
             `).join('');
         }
 
+        function updateGarageSavedFinds() {
+            const box = document.getElementById('garage-saved-finds');
+            if (!box) return;
+            const saved = allReports.filter(r => savedFindIds.includes(r.id));
+            if (saved.length === 0) {
+                box.innerHTML = `<span class="text-[11px] text-slate-500">No saved finds yet — tap ⭐ on any Feed sighting.</span>`;
+                return;
+            }
+            box.innerHTML = saved.map(r => `
+                <div class="flex items-center justify-between gap-2 bg-radar-card border border-radar-border rounded-lg px-2.5 py-1.5">
+                    <div class="min-w-0">
+                        <div class="text-[11px] font-bold text-white truncate">${escapeHTML(r.car)}</div>
+                        <div class="text-[9px] text-radar-green font-mono">${escapeHTML(r.store)} · ${escapeHTML(r.city)}</div>
+                    </div>
+                    <button type="button" onclick="toggleSaveFind('${escapeHTML(r.id)}')" class="text-amber-400 hover:text-slate-400 text-xs shrink-0" title="Remove saved find">
+                        <i class="fas fa-star"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
         // ============================================================
         // 6. LAZY-LOADED LEAFLET UK RADAR MAP (OPENSTREETMAP DARK)
         // ============================================================
@@ -1680,7 +1729,7 @@
         }
 
         // ============================================================
-        // 7. FEED RENDERING, SEARCH, CONFIRM STOCK & OWNER DELETE
+        // 7. FEED RENDERING, STORE FILTER, SEARCH, SAVE & CONFIRM
         // ============================================================
         const searchInput = document.getElementById('search-input');
         searchInput.addEventListener('input', () => {
@@ -1692,6 +1741,31 @@
             searchInput.value = '';
             document.getElementById('clear-search-btn').classList.add('hidden');
             renderFeed();
+        };
+
+        window.setFeedStoreFilter = function(storeName) {
+            activeFeedStore = storeName;
+            document.querySelectorAll('.feed-store-pill').forEach(btn => {
+                const isMatch = btn.dataset.fstore === activeFeedStore;
+                btn.className = isMatch
+                    ? "feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-green text-black border border-radar-green transition"
+                    : "feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition";
+            });
+            renderFeed();
+        };
+
+        window.toggleSaveFind = function(reportId) {
+            const idx = savedFindIds.indexOf(reportId);
+            if (idx >= 0) {
+                savedFindIds.splice(idx, 1);
+                showToast("Removed from Saved Finds.");
+            } else {
+                savedFindIds.push(reportId);
+                showToast("⭐ Saved to My Garage!");
+            }
+            localStorage.setItem('dr_saved_finds', JSON.stringify(savedFindIds));
+            renderFeed();
+            updateGarageSavedFinds();
         };
 
         window.confirmStockReport = async function(reportId) {
@@ -1732,6 +1806,9 @@
         function renderFeed() {
             const q = searchInput.value.trim().toLowerCase();
             const filtered = allReports.filter(r => {
+                if (activeFeedStore !== 'All' && !(r.store || '').toLowerCase().includes(activeFeedStore.toLowerCase())) {
+                    return false;
+                }
                 if (!q) return true;
                 return (
                     (r.car || r.grail || '').toLowerCase().includes(q) ||
@@ -1762,6 +1839,7 @@
                 const carTitle = r.car || r.grail || 'Unknown Diecast';
                 const notesText = r.notes || r.details || '';
                 const isOwner = (r.uid && r.uid === myUid) || (r.user && r.user === currentProfile.handle);
+                const isSaved = savedFindIds.includes(r.id);
                 const founderBadge = r.isFounder
                     ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[9px] font-extrabold uppercase tracking-wider">👑 Founder${r.founderNumber ? ' #' + r.founderNumber : ''}</span>`
                     : '';
@@ -1777,16 +1855,15 @@
                                 </div>
                                 <h3 class="text-sm font-extrabold text-white leading-snug">${escapeHTML(carTitle)}</h3>
                             </div>
-                            <span class="text-[10px] font-mono text-slate-500 shrink-0">${formatTimeAgo(r.timestamp)}</span>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="toggleSaveFind('${escapeHTML(r.id)}')" class="text-xs ${isSaved ? 'text-amber-400' : 'text-slate-500 hover:text-amber-300'} transition" title="Save to My Garage">
+                                    <i class="fa${isSaved ? 's' : 'r'} fa-star"></i>
+                                </button>
+                                <span class="text-[10px] font-mono text-slate-500">${formatTimeAgo(r.timestamp)}</span>
+                            </div>
                         </div>
 
                         ${notesText ? `<p class="text-xs text-slate-300 leading-relaxed">${escapeHTML(notesText)}</p>` : ''}
-
-                        <div class="flex items-center gap-2 text-[10px] font-mono text-radar-green/80">
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/50 border border-radar-green/25">
-                                <i class="fas fa-shield-alt text-[9px]"></i> Privacy Fuzzed
-                            </span>
-                        </div>
 
                         <div class="pt-2 border-t border-radar-border/80 flex items-center justify-between gap-2 flex-wrap">
                             <div class="flex items-center gap-1.5 flex-wrap min-w-0">
@@ -1795,11 +1872,11 @@
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
                                 <button type="button" onclick="confirmStockReport('${escapeHTML(r.id)}')" class="px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1 ${r.confirmed ? 'bg-radar-green text-black border border-radar-green' : 'bg-black/60 border border-radar-border text-slate-300 hover:border-radar-green/50'}">
-                                    <span>✓</span><span>Confirm Stock (${r.confirmations || 0})</span>
+                                    <span>✓</span><span>Confirm (${r.confirmations || 0})</span>
                                 </button>
                                 ${isOwner ? `<button type="button" onclick="deleteReport('${escapeHTML(r.id)}')" class="px-2.5 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/70 border border-red-800/50 text-red-400 text-[10px] font-bold transition" title="Delete post"><i class="fas fa-trash-alt"></i></button>` : ''}
                                 <button type="button" onclick="startTradeDM('${escapeHTML(r.user || 'Hunter')}', '${escapeHTML(carTitle)}')" class="px-2.5 py-1.5 rounded-lg bg-black/60 hover:bg-radar-green hover:text-black border border-radar-green/40 text-radar-green text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1">
-                                    💬 Trade DM
+                                    💬 DM
                                 </button>
                             </div>
                         </div>
@@ -1809,7 +1886,7 @@
         }
 
         // ============================================================
-        // 8. VIDEOS TAB: STRICTLY 3 CREATORS + RSS AUTO-LOADER
+        // 8. VIDEOS TAB: CREATORS-ONLY HUB (3 CREATORS)
         // ============================================================
         function extractYouTubeId(url) {
             if (!url) return null;
@@ -1948,22 +2025,31 @@
         };
 
         // ============================================================
-        // 9. LOG FIND MODAL & OPTIONAL PRIVACY-FUZZED GPS
+        // 9. MODALS: TRADE PASS, LOG FIND, INBOX, GARAGE, SIGN IN
         // ============================================================
+        window.openTradePassModal = function() {
+            const m = document.getElementById('tradepass-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        };
+        window.closeTradePassModal = function() {
+            const m = document.getElementById('tradepass-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        };
+
         window.openReportModal = function() {
             pendingFuzzedGPS = null;
             document.getElementById('gps-status-text').textContent = 'Optional — uses city center if off';
             const modal = document.getElementById('report-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            updateFloatingBtnVisibility();
         };
 
         window.closeReportModal = function() {
             const modal = document.getElementById('report-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-            updateFloatingBtnVisibility();
         };
 
         window.toggleCustomStoreInput = function() {
@@ -2046,9 +2132,6 @@
             showToast("📡 Stock intel transmitted to UK Radar!");
         });
 
-        // ============================================================
-        // 10. TRADE DM INBOX MODAL
-        // ============================================================
         function updateUnreadBadge() {
             const totalUnread = dmThreads.reduce((acc, t) => acc + (t.unread || 0), 0);
             const badge = document.getElementById('inbox-unread-badge');
@@ -2060,20 +2143,12 @@
             }
         }
 
-        function syncDMToggles() {
-            const inboxT = document.getElementById('accept-dms-toggle');
-            const garageT = document.getElementById('garage-dms-toggle');
-            if (inboxT) inboxT.checked = currentProfile.acceptDMs;
-            if (garageT) garageT.checked = currentProfile.acceptDMs;
-        }
-
         window.openInboxModal = function() {
-            syncDMToggles();
+            document.getElementById('accept-dms-toggle').checked = currentProfile.acceptDMs;
             const modal = document.getElementById('inbox-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             showInboxListView();
-            updateFloatingBtnVisibility();
         };
 
         window.closeInboxModal = function() {
@@ -2081,7 +2156,6 @@
             modal.classList.add('hidden');
             modal.classList.remove('flex');
             activeThreadId = null;
-            updateFloatingBtnVisibility();
         };
 
         window.showInboxListView = function() {
@@ -2121,7 +2195,7 @@
 
         window.startTradeDM = function(partnerHandle, carContext) {
             if (!currentProfile.acceptDMs) {
-                showToast("Enable 'Allow Trade DMs' in your Inbox or Garage first.", true);
+                showToast("Enable 'Allow Trade DMs' in your Inbox first.", true);
                 return;
             }
             if (currentProfile.blockedUsers.includes(partnerHandle)) {
@@ -2219,19 +2293,9 @@
 
         document.getElementById('accept-dms-toggle').addEventListener('change', (e) => {
             currentProfile.acceptDMs = e.target.checked;
-            syncDMToggles();
             showToast(currentProfile.acceptDMs ? "Trade DMs enabled." : "Trade DMs paused.");
         });
 
-        document.getElementById('garage-dms-toggle').addEventListener('change', (e) => {
-            currentProfile.acceptDMs = e.target.checked;
-            syncDMToggles();
-            showToast(currentProfile.acceptDMs ? "Trade DMs enabled." : "Trade DMs paused.");
-        });
-
-        // ============================================================
-        // 11. MY GARAGE, SIGN-IN MODAL & FOUNDING 50 TRANSACTION
-        // ============================================================
         function updateGarageUI() {
             const spots = currentProfile.spotsCount || 0;
             const xp = spots * 50;
@@ -2268,8 +2332,8 @@
                 claimBtn.classList.remove('hidden');
             }
 
-            syncDMToggles();
             updateGarageFollowedShops();
+            updateGarageSavedFinds();
 
             const pillText = document.getElementById('auth-pill-text');
             const pillDot = document.getElementById('auth-pill-dot');
@@ -2307,28 +2371,24 @@
             const modal = document.getElementById('garage-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            updateFloatingBtnVisibility();
         };
 
         window.closeGarageModal = function() {
             const modal = document.getElementById('garage-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-            updateFloatingBtnVisibility();
         };
 
         window.openSignInModal = function() {
             const modal = document.getElementById('signin-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            updateFloatingBtnVisibility();
         };
 
         window.closeSignInModal = function() {
             const modal = document.getElementById('signin-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-            updateFloatingBtnVisibility();
         };
 
         document.getElementById('handle-form').addEventListener('submit', async (e) => {
@@ -2440,7 +2500,7 @@
         };
 
         // ============================================================
-        // 12. BOOTSTRAP: FIREBASE LIVE OR DEMO MODE
+        // 10. BOOTSTRAP: FIREBASE LIVE OR DEMO MODE
         // ============================================================
         function initApp() {
             renderFunFact();
@@ -2454,7 +2514,6 @@
                 updateUnreadBadge();
                 updateGarageUI();
                 renderFeed();
-                updateFloatingBtnVisibility();
                 return;
             }
 
@@ -2495,7 +2554,6 @@
                 updateFoundersBanner();
                 updateUnreadBadge();
                 updateGarageUI();
-                updateFloatingBtnVisibility();
             } catch (err) {
                 console.error("Firebase init failed, falling back to Demo Mode:", err);
                 allReports = [...DEMO_REPORTS];
