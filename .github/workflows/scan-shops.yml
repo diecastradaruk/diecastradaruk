@@ -1,0 +1,32 @@
+name: Scan UK Diecast Shops
+
+on:
+  schedule:
+    - cron: '0 */6 * * *' # Runs automatically every 6 hours
+  workflow_dispatch:       # Lets you tap "Run workflow" manually anytime
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run UK shop scanner
+        run: node scan-shops.mjs
+
+      - name: Save shops.json back to repo
+        run: |
+          git config user.name "Diecast Radar Bot"
+          git config user.email "bot@diecastradar.uk"
+          git add shops.json
+          git diff --staged --quiet || git commit -m "Auto-update UK shops stock"
+          git push
