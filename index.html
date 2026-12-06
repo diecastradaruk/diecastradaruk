@@ -40,7 +40,7 @@
                             elevated: '#13201b',
                             border: '#1b2e26',
                             green: '#22c55e',
-                            neon: '#00ff66',
+                            neon: '#4dff88',
                             gold: '#f59e0b',
                             whatnot: '#ffd800'
                         }
@@ -95,14 +95,14 @@
         .radar-pin {
             width: 16px;
             height: 16px;
-            background-color: #00ff66;
+            background-color: #4dff88;
             border: 2px solid #ffffff;
             border-radius: 50%;
-            box-shadow: 0 0 10px #00ff66, 0 0 0 0 rgba(0, 255, 102, 0.85);
+            box-shadow: 0 0 10px #4dff88, 0 0 0 0 rgba(77, 255, 136, 0.85);
             animation: pin-pulse 1.8s infinite cubic-bezier(0.66, 0, 0, 1);
         }
         @keyframes pin-pulse {
-            to { box-shadow: 0 0 10px #00ff66, 0 0 0 16px rgba(0, 255, 102, 0); }
+            to { box-shadow: 0 0 10px #4dff88, 0 0 0 16px rgba(77, 255, 136, 0); }
         }
 
         /* Splash Logo Idle Halo */
@@ -112,7 +112,7 @@
                 transform: scale(1);
             }
             50% {
-                box-shadow: 0 0 38px rgba(0, 255, 102, 0.65), 0 0 85px rgba(34, 197, 94, 0.28);
+                box-shadow: 0 0 38px rgba(77, 255, 136, 0.65), 0 0 85px rgba(34, 197, 94, 0.28);
                 transform: scale(1.03);
             }
         }
@@ -151,12 +151,12 @@
                     <line x1="100" y1="8" x2="100" y2="192" stroke="#22c55e" stroke-opacity="0.35" stroke-width="1.5"/>
                     <line x1="8" y1="100" x2="192" y2="100" stroke="#22c55e" stroke-opacity="0.35" stroke-width="1.5"/>
                     <path d="M100 100 L100 10 A90 90 0 0 1 178 55 Z" fill="url(#splashRadarGrad)" opacity="0.6"/>
-                    <circle cx="142" cy="64" r="5" fill="#00ff66"/>
+                    <circle cx="142" cy="64" r="5" fill="#4dff88"/>
                     <circle cx="66" cy="134" r="4" fill="#22c55e"/>
-                    <circle cx="100" cy="100" r="4.5" fill="#00ff66"/>
+                    <circle cx="100" cy="100" r="4.5" fill="#4dff88"/>
                     <defs>
                         <linearGradient id="splashRadarGrad" x1="100" y1="10" x2="178" y2="55" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#00ff66"/>
+                            <stop stop-color="#4dff88"/>
                             <stop offset="1" stop-color="#22c55e" stop-opacity="0"/>
                         </linearGradient>
                     </defs>
@@ -201,8 +201,8 @@
                     <svg id="header-logo-svg" class="hidden w-6 h-6" viewBox="0 0 100 100" fill="none">
                         <circle cx="50" cy="50" r="44" stroke="#22c55e" stroke-width="6"/>
                         <circle cx="50" cy="50" r="22" stroke="#22c55e" stroke-opacity="0.5" stroke-width="3"/>
-                        <circle cx="50" cy="50" r="5" fill="#00ff66"/>
-                        <line x1="50" y1="50" x2="78" y2="24" stroke="#00ff66" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="50" cy="50" r="5" fill="#4dff88"/>
+                        <line x1="50" y1="50" x2="78" y2="24" stroke="#4dff88" stroke-width="4" stroke-linecap="round"/>
                     </svg>
                 </div>
                 <div class="font-extrabold text-xs sm:text-sm tracking-wider uppercase leading-none">
@@ -253,7 +253,7 @@
                 </p>
             </button>
 
-            <!-- Card 2: Separate Whatnot £10 Voucher Card -->
+            <!-- Card 2: Standalone Whatnot £10 Voucher Card (ONLY Whatnot banner on page) -->
             <a href="https://whatnot.com/invite/any_deloreans" target="_blank" rel="noopener noreferrer" class="block w-full bg-[#111514] border border-radar-whatnot/70 hover:border-radar-whatnot rounded-2xl p-3.5 shadow-lg transition group">
                 <div class="flex items-center justify-between gap-3">
                     <div class="space-y-1 min-w-0">
@@ -276,7 +276,7 @@
 
         <!-- ====================================== -->
         <!-- FOUR HOME NAVIGATION TABS              -->
-        <!-- 📡 Feed | 🗺️ Radar | 🏪 Shops | 🎬 Videos -->
+        <!-- 📡 FEED | 🗺️ RADAR | 🏪 SHOPS | 🎬 VIDEOS -->
         <!-- ====================================== -->
         <nav aria-label="Home sections" class="grid grid-cols-4 gap-1 bg-radar-card border border-radar-border p-1.5 rounded-xl shadow-md">
             <button id="tab-btn-feed" type="button" onclick="switchTab('feed')" class="tab-btn py-2 px-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wide transition-all flex items-center justify-center gap-1 bg-radar-green text-black shadow-[0_0_14px_rgba(34,197,94,0.35)]">
@@ -297,6 +297,19 @@
         <!-- TAB 1: 📡 FEED (STRICTLY NO MAP HERE)  -->
         <!-- ====================================== -->
         <section id="tab-panel-feed" class="space-y-4">
+            <!-- REINSTATED: Hot Wheels & Diecast Fun Fact of the Day Card -->
+            <div class="bg-radar-card border border-radar-border rounded-2xl p-3.5 shadow-lg space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-radar-green/15 border border-radar-green/40 text-radar-neon text-[10px] font-black uppercase tracking-wider">
+                        🔥 DIECAST FUN FACT OF THE DAY
+                    </span>
+                    <button type="button" onclick="cycleFunFact()" class="text-[10px] font-bold text-slate-400 hover:text-radar-green bg-black/50 border border-radar-border hover:border-radar-green/50 px-2.5 py-1 rounded-lg transition shrink-0">
+                        Next Fact ↻
+                    </button>
+                </div>
+                <p id="daily-fun-fact-text" class="text-xs text-slate-200 leading-relaxed font-medium"></p>
+            </div>
+
             <!-- Search Bar -->
             <div class="relative">
                 <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
@@ -306,10 +319,10 @@
                 </button>
             </div>
 
-            <!-- Radar Active Status Bar + Quick Report Stock Button -->
+            <!-- Radar Active Status Bar + Quick + LOG FIND Button -->
             <div class="flex items-center justify-between bg-radar-card border border-radar-border rounded-xl p-3 shadow-md">
                 <div class="flex items-center gap-2.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-radar-neon animate-pulse shadow-[0_0_8px_#00ff66]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-radar-neon animate-pulse shadow-[0_0_8px_#4dff88]"></span>
                     <div>
                         <div class="text-xs font-extrabold text-radar-green tracking-wider uppercase leading-none">RADAR ACTIVE</div>
                         <div class="text-[9px] text-slate-400 font-mono tracking-widest uppercase mt-0.5">
@@ -318,7 +331,7 @@
                     </div>
                 </div>
                 <button type="button" onclick="openReportModal()" class="bg-radar-green text-black px-3 py-2 rounded-lg font-extrabold text-[11px] tracking-wider uppercase hover:bg-green-400 transition shadow-[0_0_12px_rgba(34,197,94,0.35)] flex items-center gap-1.5">
-                    <i class="fas fa-plus"></i> REPORT STOCK
+                    <i class="fas fa-plus"></i> LOG FIND
                 </button>
             </div>
 
@@ -339,7 +352,7 @@
             <!-- Radar Controls Header -->
             <div class="flex items-center justify-between bg-radar-card border border-radar-border rounded-xl p-3 shadow-md">
                 <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-radar-neon animate-pulse shadow-[0_0_8px_#00ff66]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-radar-neon animate-pulse shadow-[0_0_8px_#4dff88]"></span>
                     <div>
                         <div class="text-xs font-extrabold text-white tracking-wider uppercase">UK Live Radar</div>
                         <div id="radar-pin-count" class="text-[10px] text-radar-green font-mono uppercase">0 Active Pins</div>
@@ -416,24 +429,9 @@
 
         <!-- ====================================== -->
         <!-- TAB 4: 🎬 VIDEOS (3 CREATORS ONLY)     -->
+        <!-- Duplicate Whatnot card removed         -->
         <!-- ====================================== -->
         <section id="tab-panel-videos" class="hidden space-y-4">
-            <!-- Featured Whatnot Live Banner Card -->
-            <a href="https://whatnot.com/invite/any_deloreans" target="_blank" rel="noopener noreferrer" class="block bg-[#111514] border border-radar-whatnot/70 rounded-2xl p-4 shadow-xl hover:border-radar-whatnot transition">
-                <div class="flex items-center justify-between gap-3">
-                    <div class="space-y-1 min-w-0">
-                        <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-radar-whatnot text-black text-[9px] font-black uppercase tracking-widest">
-                            <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse"></span> LIVE ON WHATNOT
-                        </div>
-                        <h3 class="text-sm font-extrabold text-white leading-snug">Watch Live on Whatnot (@any_deloreans)</h3>
-                        <p class="text-[11px] text-radar-whatnot font-semibold leading-snug">Claim your free £10 voucher when you sign up using this link!</p>
-                    </div>
-                    <div class="w-10 h-10 rounded-xl bg-radar-whatnot text-black flex items-center justify-center shrink-0 shadow-md">
-                        <i class="fas fa-bolt text-base"></i>
-                    </div>
-                </div>
-            </a>
-
             <!-- Creator Filter Pills (Strictly the 3 Creators) -->
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                 <button type="button" onclick="setVideoCreatorFilter('All')" data-vcreator="All" class="video-creator-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-green text-black border border-radar-green transition">All</button>
@@ -456,21 +454,21 @@
         </section>
     </main>
 
-    <!-- Floating Bottom + REPORT STOCK Button (Feed Tab Only) -->
+    <!-- Floating Bottom + LOG FIND Button (Feed Tab Only) -->
     <div id="floating-report-btn" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-full max-w-md px-4 flex justify-center pointer-events-none">
         <button type="button" onclick="openReportModal()" class="pointer-events-auto bg-radar-green text-black px-6 py-3 rounded-full font-extrabold text-xs tracking-wider uppercase shadow-[0_0_24px_rgba(34,197,94,0.5)] hover:scale-105 hover:bg-green-400 transition-all flex items-center gap-2 border-2 border-black">
-            <i class="fas fa-plus"></i> REPORT STOCK
+            <i class="fas fa-plus"></i> LOG FIND
         </button>
     </div>
 
     <!-- ========================================== -->
-    <!-- 4. REPORT STOCK MODAL                      -->
+    <!-- 4. LOG FIND / REPORT STOCK MODAL           -->
     <!-- ========================================== -->
     <div id="report-modal" class="fixed inset-0 bg-black/90 z-[100] hidden items-end sm:items-center justify-center backdrop-blur-sm">
         <div class="bg-radar-card w-full max-w-md rounded-t-2xl sm:rounded-2xl border border-radar-border p-5 max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl">
             <div class="flex justify-between items-center mb-4 border-b border-radar-border pb-3">
                 <h2 class="text-base font-extrabold text-white uppercase tracking-wider">
-                    <i class="fas fa-satellite-dish text-radar-green mr-2"></i> Report Stock
+                    <i class="fas fa-satellite-dish text-radar-green mr-2"></i> Log Stock Find
                 </h2>
                 <button type="button" onclick="closeReportModal()" class="text-slate-400 hover:text-white bg-black/60 border border-radar-border rounded-full w-8 h-8 flex items-center justify-center transition">
                     <i class="fas fa-times"></i>
@@ -716,11 +714,6 @@
                 </button>
             </div>
 
-            <!-- Whatnot Quick Link Button -->
-            <a href="https://whatnot.com/invite/any_deloreans" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-radar-whatnot text-black font-black text-xs uppercase tracking-wider hover:brightness-95 transition flex items-center justify-center gap-2 shadow-md">
-                <i class="fas fa-bolt"></i> Watch Live on Whatnot (£10 Voucher)
-            </a>
-
             <!-- Sign Out / Status Button -->
             <button id="garage-auth-btn" type="button" onclick="handleGarageAuthAction()" class="w-full py-2.5 rounded-xl bg-red-950/60 hover:bg-red-900/70 border border-red-800/60 text-red-300 font-bold text-xs uppercase tracking-wider transition">
                 Sign Out
@@ -766,16 +759,6 @@
     <!-- 8. FIREBASE V10, SHOPS.JSON, LEAFLET & JS  -->
     <!-- ========================================== -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import {
-            getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
-            onAuthStateChanged, signOut
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-        import {
-            getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, getDoc,
-            onSnapshot, query, orderBy, limit, runTransaction, serverTimestamp, increment
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
         // ============================================================
         // FIREBASE CONFIG — PASTE YOUR KEYS HERE TO GO LIVE
         // (Automatically runs in Demo Mode while placeholder keys remain)
@@ -788,6 +771,64 @@
   messagingSenderId: "918192680035",
   appId: "1:918192680035:web:d11555276d973b993b5c56",
   measurementId: "G-T05Y2L42L5"
+        };
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+            onAuthStateChanged, signOut
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import {
+            getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, getDoc,
+            onSnapshot, query, orderBy, limit, runTransaction, serverTimestamp, increment
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // ============================================================
+        // HOT WHEELS & DIECAST FUN FACTS OF THE DAY (22 REAL FACTS)
+        // Automatically selects today's fact based on day of the year
+        // ============================================================
+        const DIECAST_FUN_FACTS = [
+            "Hot Wheels launched in May 1968 with the 'Sweet 16'—a lineup of 16 cars led by the Custom Camaro, designed by former GM stylist Harry Bradley.",
+            "The rarest Hot Wheels car ever made is the 1969 pink Rear-Loader Beach Bomb prototype, valued at over £120,000 ($150,000+).",
+            "In 1995, Mattel introduced Treasure Hunts—limited to just 10,000 pieces per casting in their very first year.",
+            "Super Treasure Hunts (STH) debuted in 2007, featuring Spectraflame paint, rubber Real Riders tyres, and a hidden 'TH' logo on the body.",
+            "Matchbox got its name in 1953 because Jack Odell's daughter was only allowed to take a toy to school if it fit inside a matchbox.",
+            "Hot Wheels produces over 500 million cars every year—making Mattel the largest car manufacturer in the world by sheer volume.",
+            "The iconic 'Redline' stripe on early 1968–1977 Hot Wheels tyres was inspired by real 1960s muscle car redline tyres.",
+            "The Twin Mill, designed by Ira Gilford in 1969, was the very first original in-house Hot Wheels fantasy casting—and a real drivable version was built in 2001.",
+            "UK supermarkets like Tesco, Asda, and Morrisons typically receive 'short card' Hot Wheels, whereas Smyths and US stores often carry 'long cards'.",
+            "On modern Hot Wheels blister cards, look behind the car for a silver flame circle (regular Treasure Hunt) or a gold flame circle (Super Treasure Hunt).",
+            "Hot Wheels' famous 'Spectraflame' paint is actually a translucent lacquer sprayed over a polished zinc-alloy (Zamak) body.",
+            "The 'Zamak' metal used in diecast cars is an acronym for its four alloys: Zinc, Aluminium, Magnesium, and Copper (Kupfer in German).",
+            "In 2018, Hot Wheels celebrated its 50th anniversary by releasing a 1:1 scale life-size Camaro and a special '50th Favorites' Real Riders series.",
+            "The Deora II, Bone Shaker, and Twin Mill are among the handful of Hot Wheels originals that have been built into real, full-size working cars.",
+            "Hot Wheels mainlines are released in 15 'Cases' per year, lettered A through Q (skipping the letters I and O to avoid confusion with 1 and 0).",
+            "The tiny 3-digit code stamped on the base of a Hot Wheels car (like 'S24') tells you the exact year and week it was manufactured.",
+            "Real Riders—Hot Wheels' famous two-piece rubber tyres—were first introduced in 1983 on a special 15-car lineup.",
+            "Corgi Toys, founded in Swansea, Wales in 1956, was the first diecast brand to add clear plastic windows to model cars—earning them the nickname 'The Ones with Windows'.",
+            "In 1968, Mattel co-founder Elliot Handler reportedly exclaimed 'Those are some hot wheels!' the first time he saw the prototypes roll across the office floor.",
+            "Hot Wheels' fastest-rolling early castings used low-friction Delrin plastic bearings and piano-wire axles so they could fly down orange gravity track.",
+            "Car Culture 'Chase' models—introduced in 2022—are numbered '0/5' on the card and are usually finished in sleek gloss or matte black.",
+            "Mini GT, launched by TSM-Model in 2018, helped spark the modern UK 1:64 collector boom with true-scale mirrors, metal bases, and rubber tyres."
+        ];
+
+        function getDayOfYear() {
+            const now = new Date();
+            const start = new Date(now.getFullYear(), 0, 0);
+            const diff = now - start;
+            return Math.floor(diff / 86400000);
+        }
+
+        let currentFunFactIndex = getDayOfYear() % DIECAST_FUN_FACTS.length;
+
+        function renderFunFact() {
+            const el = document.getElementById('daily-fun-fact-text');
+            if (el) el.textContent = DIECAST_FUN_FACTS[currentFunFactIndex];
+        }
+
+        window.cycleFunFact = function() {
+            currentFunFactIndex = (currentFunFactIndex + 1) % DIECAST_FUN_FACTS.length;
+            renderFunFact();
         };
 
         // ============================================================
@@ -957,7 +998,6 @@
                 const now = audioCtx.currentTime;
                 const duration = 0.6;
 
-                // Fundamental resonant ~988Hz sine wave
                 const osc1 = audioCtx.createOscillator();
                 const gain1 = audioCtx.createGain();
                 osc1.type = 'sine';
@@ -968,7 +1008,6 @@
                 osc1.connect(gain1);
                 gain1.connect(audioCtx.destination);
 
-                // Subtle harmonic overtone (1976Hz)
                 const osc2 = audioCtx.createOscillator();
                 const gain2 = audioCtx.createGain();
                 osc2.type = 'triangle';
@@ -1067,7 +1106,6 @@
         let allReports = [];
         let allShops = [];
         let shopsLastUpdated = null;
-        let shopsIsLive = false;
         let shopsLoadedOnce = false;
         let expandedShops = new Set();
         let followedShops = [];
@@ -1256,7 +1294,6 @@
 
             updateFloatingBtnVisibility();
 
-            // LAZY MAP INITIALIZATION: Only init/resize Leaflet when Radar tab is clicked
             if (tabName === 'radar') {
                 setTimeout(() => {
                     if (!map) {
@@ -1268,12 +1305,10 @@
                 }, 120);
             }
 
-            // Load live shops.json on first visit to Shops tab
             if (tabName === 'shops' && !shopsLoadedOnce) {
                 loadShopsData(false);
             }
 
-            // Load creator RSS feeds on first visit to Videos tab
             if (tabName === 'videos' && !rssLoadedOnce) {
                 rssLoadedOnce = true;
                 loadCreatorRssFeeds();
@@ -1363,17 +1398,14 @@
 
                 allShops = data.shops;
                 shopsLastUpdated = data.lastUpdated || new Date().toISOString();
-                shopsIsLive = true;
 
                 badgeEl.textContent = `LIVE SCANNER · Updated ${formatTimeAgo(shopsLastUpdated)}`;
                 badgeEl.className = "text-[10px] font-mono font-bold text-radar-green uppercase tracking-wider truncate";
                 dotEl.className = "w-2 h-2 rounded-full bg-radar-neon animate-pulse shrink-0";
                 if (showFeedback) showToast("🏪 Live UK shop stock refreshed!");
             } catch (err) {
-                // Graceful fallback preview dataset when running locally or before shops.json is reachable
                 allShops = FALLBACK_SHOPS_DATA.shops;
                 shopsLastUpdated = FALLBACK_SHOPS_DATA.lastUpdated;
-                shopsIsLive = false;
 
                 badgeEl.textContent = `PREVIEW SCANNER · Live on GitHub Pages`;
                 badgeEl.className = "text-[10px] font-mono font-bold text-amber-300 uppercase tracking-wider truncate";
@@ -1396,7 +1428,7 @@
                 const isRecent = i >= 23 && val > 0;
                 const barColor = val === 0
                     ? 'bg-radar-border/80'
-                    : (isRecent ? 'bg-radar-neon shadow-[0_0_6px_rgba(0,255,102,0.5)]' : 'bg-radar-green/70');
+                    : (isRecent ? 'bg-radar-neon shadow-[0_0_6px_rgba(77,255,136,0.5)]' : 'bg-radar-green/70');
                 return `<div class="flex-1 rounded-t-sm transition-all ${barColor}" style="height: ${heightPct}%;" title="${val} arrival${val === 1 ? '' : 's'}"></div>`;
             }).join('');
         }
@@ -1404,7 +1436,6 @@
         function renderShops() {
             const q = shopsSearchInput.value.trim().toLowerCase();
 
-            // Update filter pill counts
             const countAllEl = document.getElementById('shops-count-all');
             const countFollowEl = document.getElementById('shops-count-following');
             const countInStockEl = document.getElementById('shops-count-instock');
@@ -1461,7 +1492,6 @@
 
                 return `
                     <article class="bg-radar-card border border-radar-border rounded-2xl p-4 shadow-lg space-y-3.5">
-                        <!-- Top Row: Badge + Name + Follow Toggle -->
                         <div class="flex items-start justify-between gap-2.5">
                             <div class="flex items-center gap-3 min-w-0">
                                 <div class="w-10 h-10 rounded-full flex items-center justify-center font-black text-xs text-black shrink-0 shadow-md" style="background-color: ${escapeHTML(badgeColor)};">
@@ -1475,19 +1505,17 @@
                                 </div>
                             </div>
                             <button type="button" onclick="toggleFollowShop('${escapeHTML(shop.id)}')" class="shrink-0 px-3 py-1.5 rounded-xl text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1.5 ${isFollowing ? 'bg-radar-green/15 border border-radar-green text-radar-green' : 'bg-black/60 border border-radar-border text-slate-300 hover:border-radar-green/60'}">
-                                <i class="fas ${isFollowing ? 'fa-bell' : 'fa-bell'} text-[9px]"></i>
+                                <i class="fas fa-bell text-[9px]"></i>
                                 <span>${isFollowing ? 'Following' : 'Follow'}</span>
                             </button>
                         </div>
 
-                        <!-- Tags Row -->
                         ${tags.length > 0 ? `
                             <div class="flex items-center gap-1.5 flex-wrap">
                                 ${tags.map(t => `<span class="px-2 py-0.5 rounded-md bg-black/60 border border-radar-border text-[9px] font-mono font-semibold text-slate-300">${escapeHTML(t)}</span>`).join('')}
                             </div>
                         ` : ''}
 
-                        <!-- 30-Day Arrivals Mini Bar Chart -->
                         <div class="bg-black/45 border border-radar-border/80 rounded-xl p-2.5 space-y-1.5">
                             <div class="flex items-center justify-between text-[10px] font-mono">
                                 <span class="text-slate-400">30-day arrivals</span>
@@ -1498,7 +1526,6 @@
                             </div>
                         </div>
 
-                        <!-- 3-Column Metrics Row -->
                         <div class="grid grid-cols-3 divide-x divide-radar-border bg-black/40 border border-radar-border/80 rounded-xl py-2.5 text-center">
                             <div class="px-1">
                                 <div class="text-sm font-black text-white font-mono">${shop.tracked || 0}</div>
@@ -1514,7 +1541,6 @@
                             </div>
                         </div>
 
-                        <!-- Action Row: Expand Latest Drops + Visit Shop -->
                         <div class="grid grid-cols-2 gap-2">
                             <button type="button" onclick="toggleShopDrops('${escapeHTML(shop.id)}')" class="py-2 px-3 rounded-xl bg-black/60 hover:bg-radar-elevated border border-radar-border text-slate-200 font-bold text-[11px] transition flex items-center justify-center gap-1.5">
                                 <i class="fas fa-chevron-${isExpanded ? 'up' : 'down'} text-[9px] text-radar-green"></i>
@@ -1555,7 +1581,6 @@
         function initRadarMap() {
             map = L.map('radar-map', { zoomControl: true }).setView([54.0, -2.5], 6);
 
-            // Standard OpenStreetMap tiles (darkened via CSS on .leaflet-tile-pane — NO CARTO)
             L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 maxZoom: 19,
                 attribution: '&copy; OpenStreetMap contributors'
@@ -1923,7 +1948,7 @@
         };
 
         // ============================================================
-        // 9. REPORT STOCK MODAL & OPTIONAL PRIVACY-FUZZED GPS
+        // 9. LOG FIND MODAL & OPTIONAL PRIVACY-FUZZED GPS
         // ============================================================
         window.openReportModal = function() {
             pendingFuzzedGPS = null;
@@ -2418,6 +2443,7 @@
         // 12. BOOTSTRAP: FIREBASE LIVE OR DEMO MODE
         // ============================================================
         function initApp() {
+            renderFunFact();
             renderCreatorVideosUI();
             loadShopsData(false);
 
@@ -2452,7 +2478,6 @@
                     renderFeed();
                 });
 
-                // Live Founding 50 Counter
                 onSnapshot(doc(db, 'meta', 'founding50'), (snap) => {
                     if (snap.exists() && typeof snap.data().claimed === 'number') {
                         foundersClaimed = snap.data().claimed;
@@ -2460,7 +2485,6 @@
                     }
                 });
 
-                // Live Stock Reports
                 onSnapshot(query(collection(db, 'reports'), orderBy('timestamp', 'desc'), limit(50)), (snap) => {
                     allReports = snap.docs.map(d => ({ id: d.id, ...d.data() }));
                     renderFeed();
