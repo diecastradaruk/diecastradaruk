@@ -229,7 +229,7 @@
                 </button>
 
                 <!-- Compact Sign In / Handle Pill -->
-                <button id="auth-pill-btn" type="button" onclick="openGarageModal()" class="bg-radar-green/15 text-radar-green border border-radar-green/40 px-2.5 py-1.5 rounded-full text-[10px] font-extrabold tracking-wider hover:bg-radar-green/25 transition flex items-center gap-1 max-w-[90px]">
+                <button id="auth-pill-btn" type="button" onclick="handleAuthPillClick()" class="bg-radar-green/15 text-radar-green border border-radar-green/40 px-2.5 py-1.5 rounded-full text-[10px] font-extrabold tracking-wider hover:bg-radar-green/25 transition flex items-center gap-1 max-w-[90px]">
                     <span id="auth-pill-dot" class="hidden w-1.5 h-1.5 rounded-full bg-radar-green shrink-0"></span>
                     <span id="auth-pill-text" class="truncate">SIGN IN</span>
                 </button>
@@ -275,17 +275,20 @@
         </div>
 
         <!-- ====================================== -->
-        <!-- HOME NAVIGATION TABS (EXACT ORDER)     -->
-        <!-- 1: 📡 Feed | 2: 🗺️ Radar | 3: 🎬 Videos -->
+        <!-- FOUR HOME NAVIGATION TABS              -->
+        <!-- 📡 Feed | 🗺️ Radar | 🏪 Shops | 🎬 Videos -->
         <!-- ====================================== -->
-        <nav aria-label="Home sections" class="grid grid-cols-3 gap-1.5 bg-radar-card border border-radar-border p-1.5 rounded-xl shadow-md">
-            <button id="tab-btn-feed" type="button" onclick="switchTab('feed')" class="tab-btn py-2 px-2 rounded-lg text-xs font-extrabold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 bg-radar-green text-black shadow-[0_0_14px_rgba(34,197,94,0.35)]">
+        <nav aria-label="Home sections" class="grid grid-cols-4 gap-1 bg-radar-card border border-radar-border p-1.5 rounded-xl shadow-md">
+            <button id="tab-btn-feed" type="button" onclick="switchTab('feed')" class="tab-btn py-2 px-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wide transition-all flex items-center justify-center gap-1 bg-radar-green text-black shadow-[0_0_14px_rgba(34,197,94,0.35)]">
                 <span>📡</span><span>Feed</span>
             </button>
-            <button id="tab-btn-radar" type="button" onclick="switchTab('radar')" class="tab-btn py-2 px-2 rounded-lg text-xs font-extrabold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-black/40">
+            <button id="tab-btn-radar" type="button" onclick="switchTab('radar')" class="tab-btn py-2 px-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wide transition-all flex items-center justify-center gap-1 text-slate-300 hover:text-white hover:bg-black/40">
                 <span>🗺️</span><span>Radar</span>
             </button>
-            <button id="tab-btn-videos" type="button" onclick="switchTab('videos')" class="tab-btn py-2 px-2 rounded-lg text-xs font-extrabold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-black/40">
+            <button id="tab-btn-shops" type="button" onclick="switchTab('shops')" class="tab-btn py-2 px-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wide transition-all flex items-center justify-center gap-1 text-slate-300 hover:text-white hover:bg-black/40">
+                <span>🏪</span><span>Shops</span>
+            </button>
+            <button id="tab-btn-videos" type="button" onclick="switchTab('videos')" class="tab-btn py-2 px-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wide transition-all flex items-center justify-center gap-1 text-slate-300 hover:text-white hover:bg-black/40">
                 <span>🎬</span><span>Videos</span>
             </button>
         </nav>
@@ -367,7 +370,52 @@
         </section>
 
         <!-- ====================================== -->
-        <!-- TAB 3: 🎬 VIDEOS (3 CREATORS ONLY)     -->
+        <!-- TAB 3: 🏪 SHOPS (WIRED TO shops.json)  -->
+        <!-- ====================================== -->
+        <section id="tab-panel-shops" class="hidden space-y-3.5">
+            <!-- Live Scanner Status Bar -->
+            <div class="flex items-center justify-between bg-radar-card border border-radar-border rounded-xl px-3.5 py-2.5 shadow-md gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span id="shops-status-dot" class="w-2 h-2 rounded-full bg-radar-neon animate-pulse shrink-0"></span>
+                    <span id="shops-scanner-badge" class="text-[10px] font-mono font-bold text-radar-green uppercase tracking-wider truncate">
+                        CONNECTING TO SCANNER...
+                    </span>
+                </div>
+                <button type="button" onclick="loadShopsData(true)" class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider text-slate-300 hover:text-radar-green bg-black/60 border border-radar-border hover:border-radar-green/50 px-2.5 py-1 rounded-lg transition flex items-center gap-1">
+                    <i class="fas fa-sync-alt text-[9px]"></i> Refresh
+                </button>
+            </div>
+
+            <!-- Shops Search Bar -->
+            <div class="relative">
+                <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+                <input type="text" id="shops-search-input" placeholder="Search UK shops..." class="w-full bg-radar-card border border-radar-border rounded-xl py-2.5 pl-10 pr-9 text-white placeholder-slate-500 focus:outline-none focus:border-radar-green focus:ring-1 focus:ring-radar-green transition text-sm">
+                <button id="clear-shops-search-btn" type="button" onclick="clearShopsSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs">
+                    <i class="fas fa-times-circle"></i>
+                </button>
+            </div>
+
+            <!-- Shops Filter Pills: All | Following | In Stock -->
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                    <button type="button" onclick="setShopsFilter('All')" data-sfilter="All" class="shops-filter-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-green text-black border border-radar-green transition">
+                        All <span id="shops-count-all" class="opacity-80 ml-0.5">0</span>
+                    </button>
+                    <button type="button" onclick="setShopsFilter('Following')" data-sfilter="Following" class="shops-filter-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">
+                        Following <span id="shops-count-following" class="opacity-70 ml-0.5">0</span>
+                    </button>
+                    <button type="button" onclick="setShopsFilter('In Stock')" data-sfilter="In Stock" class="shops-filter-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">
+                        In Stock <span id="shops-count-instock" class="opacity-70 ml-0.5">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Shop Cards Container -->
+            <div id="shops-list" class="space-y-3.5"></div>
+        </section>
+
+        <!-- ====================================== -->
+        <!-- TAB 4: 🎬 VIDEOS (3 CREATORS ONLY)     -->
         <!-- ====================================== -->
         <section id="tab-panel-videos" class="hidden space-y-4">
             <!-- Featured Whatnot Live Banner Card -->
@@ -403,7 +451,7 @@
             <!-- Live RSS YouTube Embeds (Populated automatically via api.rss2json.com) -->
             <div id="videos-rss-list" class="space-y-4"></div>
 
-            <!-- Featured Creator Channel Hub Cards (Always available & clean fallback) -->
+            <!-- Featured Creator Channel Hub Cards -->
             <div id="featured-creators-hub" class="space-y-3"></div>
         </section>
     </main>
@@ -610,6 +658,17 @@
                 <div id="garage-rank-next" class="text-[10px] text-slate-400 font-mono text-right">Next rank: 2 more spots</div>
             </div>
 
+            <!-- Followed UK Shops Summary -->
+            <div class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono">🏪 Followed UK Shops</div>
+                    <button type="button" onclick="closeGarageModal(); switchTab('shops'); setShopsFilter('Following');" class="text-[10px] font-extrabold text-radar-green hover:underline uppercase tracking-wider">
+                        View All ➔
+                    </button>
+                </div>
+                <div id="garage-followed-shops" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
             <!-- Founding Hunter Pass Status & Claim -->
             <div class="bg-black/60 border border-amber-500/35 rounded-xl p-3.5 space-y-2">
                 <div class="flex items-center justify-between gap-2">
@@ -662,17 +721,6 @@
                 <i class="fas fa-bolt"></i> Watch Live on Whatnot (£10 Voucher)
             </a>
 
-            <!-- Email / Password Auth Section (Live Firebase Mode) -->
-            <div id="garage-email-auth-box" class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2.5 hidden">
-                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono">Account Sign In / Create Account</div>
-                <input type="email" id="auth-email" placeholder="Email address" class="w-full bg-black border border-radar-border rounded-lg py-2 px-3 text-white text-xs focus:border-radar-green outline-none">
-                <input type="password" id="auth-password" placeholder="Password (6+ chars)" class="w-full bg-black border border-radar-border rounded-lg py-2 px-3 text-white text-xs focus:border-radar-green outline-none">
-                <div class="grid grid-cols-2 gap-2">
-                    <button type="button" onclick="emailSignIn()" class="bg-radar-green text-black py-2 rounded-lg font-extrabold text-[11px] uppercase tracking-wider hover:bg-green-400 transition">Sign In</button>
-                    <button type="button" onclick="emailSignUp()" class="bg-slate-800 text-white py-2 rounded-lg font-bold text-[11px] uppercase tracking-wider hover:bg-slate-700 transition">Create Account</button>
-                </div>
-            </div>
-
             <!-- Sign Out / Status Button -->
             <button id="garage-auth-btn" type="button" onclick="handleGarageAuthAction()" class="w-full py-2.5 rounded-xl bg-red-950/60 hover:bg-red-900/70 border border-red-800/60 text-red-300 font-bold text-xs uppercase tracking-wider transition">
                 Sign Out
@@ -681,7 +729,41 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- 7. FIREBASE V10, LEAFLET, RSS & AUDIO JS   -->
+    <!-- 7. SIGN-IN / CREATE ACCOUNT MODAL          -->
+    <!-- ========================================== -->
+    <div id="signin-modal" class="fixed inset-0 bg-black/90 z-[120] hidden items-center justify-center backdrop-blur-sm p-4">
+        <div class="bg-radar-card w-full max-w-sm rounded-2xl border border-radar-border p-5 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-radar-border pb-3">
+                <h2 class="text-base font-extrabold text-white uppercase tracking-wider">
+                    <i class="fas fa-user-shield text-radar-green mr-2"></i> Hunter Sign In
+                </h2>
+                <button type="button" onclick="closeSignInModal()" class="text-slate-400 hover:text-white bg-black/60 border border-radar-border rounded-full w-8 h-8 flex items-center justify-center transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Email Address</label>
+                    <input type="email" id="auth-email" placeholder="hunter@diecastradar.uk" class="w-full bg-black border border-radar-border rounded-xl py-2.5 px-3 text-white text-sm focus:border-radar-green outline-none">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Password</label>
+                    <input type="password" id="auth-password" placeholder="6+ characters" class="w-full bg-black border border-radar-border rounded-xl py-2.5 px-3 text-white text-sm focus:border-radar-green outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="button" onclick="emailSignIn()" class="bg-radar-green text-black py-2.5 rounded-xl font-extrabold text-xs uppercase tracking-wider hover:bg-green-400 transition">Sign In</button>
+                    <button type="button" onclick="emailSignUp()" class="bg-slate-800 text-white py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-slate-700 transition">Create Account</button>
+                </div>
+                <p id="signin-demo-note" class="hidden text-[10px] text-amber-300/90 text-center font-mono pt-1">
+                    Demo Mode active — paste your Firebase keys in index.html to enable live accounts.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 8. FIREBASE V10, SHOPS.JSON, LEAFLET & JS  -->
     <!-- ========================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -711,8 +793,6 @@
         // ============================================================
         // FEATURED CREATORS CONFIG (RSS-TO-JSON AUTO-LOADER)
         // Strictly the 3 requested diecast creators.
-        // Fetches latest YouTube uploads via api.rss2json.com when
-        // channelId is present, falling back cleanly to official links.
         // ============================================================
         const CREATOR_CHANNELS = [
             {
@@ -740,6 +820,108 @@
                 channelUrl: 'https://www.youtube.com/@CustomCollects/videos'
             }
         ];
+
+        // ============================================================
+        // GRACEFUL FALLBACK PREVIEW DATASET FOR SHOPS TAB
+        // Used automatically if ./shops.json cannot be fetched in preview
+        // ============================================================
+        const FALLBACK_SHOPS_DATA = {
+            lastUpdated: new Date().toISOString(),
+            shops: [
+                {
+                    id: 'modelmatic',
+                    name: 'Modelmatic',
+                    url: 'https://modelmatic.uk',
+                    badge: 'MM',
+                    color: '#22c55e',
+                    shipping: 'Free UK delivery over £50',
+                    tags: ['1:64', 'Hot Wheels', 'Mini GT'],
+                    status: 'live',
+                    tracked: 412,
+                    inStock: 268,
+                    new7d: 18,
+                    arrivals30dTotal: 54,
+                    dailyArrivals: [1,0,2,1,0,0,3,2,1,0,0,4,2,1,0,3,5,2,1,0,2,1,4,3,2,1,5,4,3,2],
+                    latestDrops: [
+                        { title: 'Mini GT 1:64 Nissan Skyline GT-R (R34) V-Spec II', price: '£13.99', url: 'https://modelmatic.uk', image: 'https://placehold.co/96x96/0d1512/22c55e?text=1:64' },
+                        { title: 'Hot Wheels Car Culture Porsche 911 GT3 RS', price: '£8.99', url: 'https://modelmatic.uk', image: 'https://placehold.co/96x96/0d1512/22c55e?text=HW' }
+                    ]
+                },
+                {
+                    id: 'jadlam',
+                    name: 'Jadlam Toys & Models',
+                    url: 'https://www.jadlamracingmodels.com',
+                    badge: 'JD',
+                    color: '#3b82f6',
+                    shipping: 'Fast UK tracked delivery',
+                    tags: ['Mini GT', 'Corgi', 'Diecast'],
+                    status: 'live',
+                    tracked: 325,
+                    inStock: 194,
+                    new7d: 11,
+                    arrivals30dTotal: 31,
+                    dailyArrivals: [0,1,0,2,1,0,1,0,2,1,0,0,3,1,0,2,1,0,1,2,0,1,2,1,0,2,3,1,2,1],
+                    latestDrops: [
+                        { title: 'Mini GT 1:64 Lamborghini Countach LPI 800-4', price: '£14.49', url: 'https://www.jadlamracingmodels.com', image: 'https://placehold.co/96x96/0d1512/3b82f6?text=JD' },
+                        { title: 'Corgi Vanguards Ford Escort RS Turbo', price: '£29.99', url: 'https://www.jadlamracingmodels.com', image: 'https://placehold.co/96x96/0d1512/3b82f6?text=CG' }
+                    ]
+                },
+                {
+                    id: 'gadsbys',
+                    name: "Gadsby's Collectables",
+                    url: 'https://www.gadsbyscollectables.co.uk',
+                    badge: 'GC',
+                    color: '#a855f7',
+                    shipping: 'Free UK delivery over £65',
+                    tags: ['1:64', 'Mini GT', 'Hot Wheels'],
+                    status: 'live',
+                    tracked: 188,
+                    inStock: 121,
+                    new7d: 9,
+                    arrivals30dTotal: 26,
+                    dailyArrivals: [0,0,1,0,2,1,0,1,0,0,2,1,0,1,1,0,2,0,1,0,1,2,0,1,2,1,0,3,2,1],
+                    latestDrops: [
+                        { title: 'Kaido House x Mini GT Datsun 510 Wagon', price: '£21.99', url: 'https://www.gadsbyscollectables.co.uk', image: 'https://placehold.co/96x96/0d1512/a855f7?text=KH' }
+                    ]
+                },
+                {
+                    id: 'dmc',
+                    name: 'Diecast Model Centre',
+                    url: 'https://diecastmodelcentre.co.uk',
+                    badge: 'DM',
+                    color: '#f59e0b',
+                    shipping: 'UK Diecast Specialist',
+                    tags: ['Mini GT', 'Kaido House', '1:64'],
+                    status: 'live',
+                    tracked: 210,
+                    inStock: 142,
+                    new7d: 6,
+                    arrivals30dTotal: 19,
+                    dailyArrivals: [1,0,0,1,0,1,0,0,2,0,1,0,0,1,0,1,0,2,0,1,0,0,1,1,0,1,2,1,1,1],
+                    latestDrops: [
+                        { title: 'Mini GT 1:64 BMW M3 (E30) Touring', price: '£13.95', url: 'https://diecastmodelcentre.co.uk', image: 'https://placehold.co/96x96/0d1512/f59e0b?text=DM' }
+                    ]
+                },
+                {
+                    id: 'superfast',
+                    name: 'Superfast Diecast',
+                    url: 'https://superfastdiecast.co.uk',
+                    badge: 'SF',
+                    color: '#ef4444',
+                    shipping: 'UK Diecast & Resin',
+                    tags: ['1:64', '1:43', '1:18'],
+                    status: 'live',
+                    tracked: 164,
+                    inStock: 88,
+                    new7d: 4,
+                    arrivals30dTotal: 14,
+                    dailyArrivals: [0,0,1,0,0,1,0,1,0,0,1,0,0,1,0,0,1,1,0,0,1,0,1,0,0,1,1,1,1,1],
+                    latestDrops: [
+                        { title: 'Tarmac Works 1:64 Ferrari 488 GT3', price: '£19.99', url: 'https://superfastdiecast.co.uk', image: 'https://placehold.co/96x96/0d1512/ef4444?text=SF' }
+                    ]
+                }
+            ]
+        };
 
         const isDemoMode = !firebaseConfig.apiKey || firebaseConfig.apiKey.includes("PASTE_YOUR_API_KEY");
         let db = null;
@@ -865,6 +1047,7 @@
         let activeTab = 'feed';
         let activeVideoCreator = 'All';
         let activeRadarStore = 'All';
+        let activeShopsFilter = 'All';
         let pendingFuzzedGPS = null;
 
         let currentUser = null;
@@ -882,6 +1065,19 @@
         const FOUNDERS_LIMIT = 50;
 
         let allReports = [];
+        let allShops = [];
+        let shopsLastUpdated = null;
+        let shopsIsLive = false;
+        let shopsLoadedOnce = false;
+        let expandedShops = new Set();
+        let followedShops = [];
+        try {
+            followedShops = JSON.parse(localStorage.getItem('dr_followed_shops') || '[]');
+            if (!Array.isArray(followedShops)) followedShops = [];
+        } catch {
+            followedShops = [];
+        }
+
         let rssCreatorVideos = [];
         let rssLoadedOnce = false;
         let dmThreads = [];
@@ -1030,7 +1226,7 @@
         }
 
         function updateFloatingBtnVisibility() {
-            const modals = ['report-modal', 'inbox-modal', 'garage-modal'];
+            const modals = ['report-modal', 'inbox-modal', 'garage-modal', 'signin-modal'];
             const anyOpen = modals.some(id => !document.getElementById(id).classList.contains('hidden'));
             const floatingBtn = document.getElementById('floating-report-btn');
             if (floatingBtn) {
@@ -1039,21 +1235,21 @@
         }
 
         // ============================================================
-        // 4. STRICT TAB NAVIGATION & CLICKABLE HOME BUTTON
+        // 4. FOUR-TAB NAVIGATION & CLICKABLE HOME BUTTON
         // ============================================================
         window.switchTab = function(tabName) {
             activeTab = tabName;
 
-            ['feed', 'radar', 'videos'].forEach(t => {
+            ['feed', 'radar', 'shops', 'videos'].forEach(t => {
                 const btn = document.getElementById(`tab-btn-${t}`);
                 const panel = document.getElementById(`tab-panel-${t}`);
                 if (!btn || !panel) return;
 
                 if (t === tabName) {
-                    btn.className = "tab-btn py-2 px-2 rounded-lg text-xs font-extrabold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 bg-radar-green text-black shadow-[0_0_14px_rgba(34,197,94,0.35)]";
+                    btn.className = "tab-btn py-2 px-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wide transition-all flex items-center justify-center gap-1 bg-radar-green text-black shadow-[0_0_14px_rgba(34,197,94,0.35)]";
                     panel.classList.remove('hidden');
                 } else {
-                    btn.className = "tab-btn py-2 px-2 rounded-lg text-xs font-extrabold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-black/40";
+                    btn.className = "tab-btn py-2 px-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wide transition-all flex items-center justify-center gap-1 text-slate-300 hover:text-white hover:bg-black/40";
                     panel.classList.add('hidden');
                 }
             });
@@ -1072,6 +1268,11 @@
                 }, 120);
             }
 
+            // Load live shops.json on first visit to Shops tab
+            if (tabName === 'shops' && !shopsLoadedOnce) {
+                loadShopsData(false);
+            }
+
             // Load creator RSS feeds on first visit to Videos tab
             if (tabName === 'videos' && !rssLoadedOnce) {
                 rssLoadedOnce = true;
@@ -1083,6 +1284,7 @@
             closeReportModal();
             closeInboxModal();
             closeGarageModal();
+            closeSignInModal();
 
             const searchInput = document.getElementById('search-input');
             if (searchInput) searchInput.value = '';
@@ -1099,7 +1301,256 @@
         };
 
         // ============================================================
-        // 5. LAZY-LOADED LEAFLET UK RADAR MAP (OPENSTREETMAP DARK)
+        // 5. LIVE UK SHOPS TAB (WIRED TO ./shops.json)
+        // ============================================================
+        const shopsSearchInput = document.getElementById('shops-search-input');
+        shopsSearchInput.addEventListener('input', () => {
+            document.getElementById('clear-shops-search-btn').classList.toggle('hidden', !shopsSearchInput.value.trim());
+            renderShops();
+        });
+
+        window.clearShopsSearch = function() {
+            shopsSearchInput.value = '';
+            document.getElementById('clear-shops-search-btn').classList.add('hidden');
+            renderShops();
+        };
+
+        window.setShopsFilter = function(filterName) {
+            activeShopsFilter = filterName;
+            document.querySelectorAll('.shops-filter-pill').forEach(btn => {
+                const isMatch = btn.dataset.sfilter === activeShopsFilter;
+                btn.className = isMatch
+                    ? "shops-filter-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-green text-black border border-radar-green transition"
+                    : "shops-filter-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition";
+            });
+            renderShops();
+        };
+
+        window.toggleFollowShop = function(shopId) {
+            const idx = followedShops.indexOf(shopId);
+            const shop = allShops.find(s => s.id === shopId);
+            if (idx >= 0) {
+                followedShops.splice(idx, 1);
+                if (shop) showToast(`Unfollowed ${shop.name}`);
+            } else {
+                followedShops.push(shopId);
+                if (shop) showToast(`🔔 Following ${shop.name}!`);
+            }
+            localStorage.setItem('dr_followed_shops', JSON.stringify(followedShops));
+            renderShops();
+            updateGarageFollowedShops();
+        };
+
+        window.toggleShopDrops = function(shopId) {
+            if (expandedShops.has(shopId)) {
+                expandedShops.delete(shopId);
+            } else {
+                expandedShops.add(shopId);
+            }
+            renderShops();
+        };
+
+        window.loadShopsData = async function(showFeedback = false) {
+            shopsLoadedOnce = true;
+            const badgeEl = document.getElementById('shops-scanner-badge');
+            const dotEl = document.getElementById('shops-status-dot');
+
+            try {
+                const res = await fetch('./shops.json?t=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                if (!data || !Array.isArray(data.shops)) throw new Error('Invalid shops.json');
+
+                allShops = data.shops;
+                shopsLastUpdated = data.lastUpdated || new Date().toISOString();
+                shopsIsLive = true;
+
+                badgeEl.textContent = `LIVE SCANNER · Updated ${formatTimeAgo(shopsLastUpdated)}`;
+                badgeEl.className = "text-[10px] font-mono font-bold text-radar-green uppercase tracking-wider truncate";
+                dotEl.className = "w-2 h-2 rounded-full bg-radar-neon animate-pulse shrink-0";
+                if (showFeedback) showToast("🏪 Live UK shop stock refreshed!");
+            } catch (err) {
+                // Graceful fallback preview dataset when running locally or before shops.json is reachable
+                allShops = FALLBACK_SHOPS_DATA.shops;
+                shopsLastUpdated = FALLBACK_SHOPS_DATA.lastUpdated;
+                shopsIsLive = false;
+
+                badgeEl.textContent = `PREVIEW SCANNER · Live on GitHub Pages`;
+                badgeEl.className = "text-[10px] font-mono font-bold text-amber-300 uppercase tracking-wider truncate";
+                dotEl.className = "w-2 h-2 rounded-full bg-amber-400 shrink-0";
+                if (showFeedback) showToast("Showing preview shop data.", false);
+            }
+
+            renderShops();
+            updateGarageFollowedShops();
+        };
+
+        function build30DayChartHTML(dailyArrivals) {
+            const bars = Array.isArray(dailyArrivals) && dailyArrivals.length === 30
+                ? dailyArrivals
+                : new Array(30).fill(0);
+            const maxVal = Math.max(1, ...bars);
+
+            return bars.map((val, i) => {
+                const heightPct = val > 0 ? Math.max(18, Math.round((val / maxVal) * 100)) : 8;
+                const isRecent = i >= 23 && val > 0;
+                const barColor = val === 0
+                    ? 'bg-radar-border/80'
+                    : (isRecent ? 'bg-radar-neon shadow-[0_0_6px_rgba(0,255,102,0.5)]' : 'bg-radar-green/70');
+                return `<div class="flex-1 rounded-t-sm transition-all ${barColor}" style="height: ${heightPct}%;" title="${val} arrival${val === 1 ? '' : 's'}"></div>`;
+            }).join('');
+        }
+
+        function renderShops() {
+            const q = shopsSearchInput.value.trim().toLowerCase();
+
+            // Update filter pill counts
+            const countAllEl = document.getElementById('shops-count-all');
+            const countFollowEl = document.getElementById('shops-count-following');
+            const countInStockEl = document.getElementById('shops-count-instock');
+            if (countAllEl) countAllEl.textContent = allShops.length;
+            if (countFollowEl) countFollowEl.textContent = allShops.filter(s => followedShops.includes(s.id)).length;
+            if (countInStockEl) countInStockEl.textContent = allShops.filter(s => (s.inStock || 0) > 0).length;
+
+            const filtered = allShops.filter(s => {
+                if (activeShopsFilter === 'Following' && !followedShops.includes(s.id)) return false;
+                if (activeShopsFilter === 'In Stock' && !(s.inStock > 0)) return false;
+                if (!q) return true;
+                const inName = (s.name || '').toLowerCase().includes(q);
+                const inTags = Array.isArray(s.tags) && s.tags.some(t => t.toLowerCase().includes(q));
+                const inShipping = (s.shipping || '').toLowerCase().includes(q);
+                return inName || inTags || inShipping;
+            });
+
+            const container = document.getElementById('shops-list');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-radar-card border border-radar-border rounded-2xl p-8 text-center space-y-2">
+                        <i class="fas fa-store-slash text-2xl text-slate-600"></i>
+                        <p class="text-xs font-mono uppercase tracking-wider text-slate-400">
+                            ${activeShopsFilter === 'Following' ? 'No followed shops yet. Tap Follow on any UK retailer!' : 'No matching UK shops found.'}
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(shop => {
+                const isFollowing = followedShops.includes(shop.id);
+                const isExpanded = expandedShops.has(shop.id);
+                const drops = Array.isArray(shop.latestDrops) ? shop.latestDrops : [];
+                const tags = Array.isArray(shop.tags) ? shop.tags : [];
+                const badgeColor = shop.color || '#22c55e';
+                const arrivalsTotal = shop.arrivals30dTotal ?? 0;
+
+                const dropsHTML = isExpanded ? `
+                    <div class="pt-2.5 border-t border-radar-border/80 space-y-2">
+                        <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Latest In-Stock Drops</div>
+                        ${drops.length > 0 ? drops.map(d => `
+                            <a href="${escapeHTML(d.url || shop.url)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 bg-black/55 hover:bg-radar-elevated border border-radar-border rounded-xl p-2 transition group">
+                                <img src="${escapeHTML(d.image || 'https://placehold.co/80x80/0d1512/22c55e?text=1:64')}" alt="${escapeHTML(d.title)}" onerror="this.src='https://placehold.co/80x80/0d1512/22c55e?text=1:64'" class="w-11 h-11 rounded-lg object-cover bg-black shrink-0 border border-radar-border">
+                                <div class="min-w-0 flex-1">
+                                    <div class="text-xs font-bold text-white group-hover:text-radar-green leading-snug line-clamp-2 transition">${escapeHTML(d.title)}</div>
+                                    <div class="text-[11px] font-mono font-extrabold text-radar-green mt-0.5">${escapeHTML(d.price || 'Check Site')}</div>
+                                </div>
+                                <i class="fas fa-external-link-alt text-[10px] text-slate-500 group-hover:text-radar-green shrink-0 pr-1"></i>
+                            </a>
+                        `).join('') : `<p class="text-[11px] text-slate-500 font-mono py-2">No recent drops captured yet.</p>`}
+                    </div>
+                ` : '';
+
+                return `
+                    <article class="bg-radar-card border border-radar-border rounded-2xl p-4 shadow-lg space-y-3.5">
+                        <!-- Top Row: Badge + Name + Follow Toggle -->
+                        <div class="flex items-start justify-between gap-2.5">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center font-black text-xs text-black shrink-0 shadow-md" style="background-color: ${escapeHTML(badgeColor)};">
+                                    ${escapeHTML(shop.badge || 'UK')}
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="text-sm font-extrabold text-white leading-tight truncate">
+                                        ${escapeHTML(shop.name)} <span class="ml-0.5">🇬🇧</span>
+                                    </h3>
+                                    <p class="text-[10px] text-slate-400 truncate mt-0.5">${escapeHTML(shop.shipping || 'UK Diecast Retailer')}</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="toggleFollowShop('${escapeHTML(shop.id)}')" class="shrink-0 px-3 py-1.5 rounded-xl text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1.5 ${isFollowing ? 'bg-radar-green/15 border border-radar-green text-radar-green' : 'bg-black/60 border border-radar-border text-slate-300 hover:border-radar-green/60'}">
+                                <i class="fas ${isFollowing ? 'fa-bell' : 'fa-bell'} text-[9px]"></i>
+                                <span>${isFollowing ? 'Following' : 'Follow'}</span>
+                            </button>
+                        </div>
+
+                        <!-- Tags Row -->
+                        ${tags.length > 0 ? `
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                ${tags.map(t => `<span class="px-2 py-0.5 rounded-md bg-black/60 border border-radar-border text-[9px] font-mono font-semibold text-slate-300">${escapeHTML(t)}</span>`).join('')}
+                            </div>
+                        ` : ''}
+
+                        <!-- 30-Day Arrivals Mini Bar Chart -->
+                        <div class="bg-black/45 border border-radar-border/80 rounded-xl p-2.5 space-y-1.5">
+                            <div class="flex items-center justify-between text-[10px] font-mono">
+                                <span class="text-slate-400">30-day arrivals</span>
+                                <span class="font-extrabold text-radar-green">${arrivalsTotal}</span>
+                            </div>
+                            <div class="h-8 flex items-end gap-[2px] pt-1">
+                                ${build30DayChartHTML(shop.dailyArrivals)}
+                            </div>
+                        </div>
+
+                        <!-- 3-Column Metrics Row -->
+                        <div class="grid grid-cols-3 divide-x divide-radar-border bg-black/40 border border-radar-border/80 rounded-xl py-2.5 text-center">
+                            <div class="px-1">
+                                <div class="text-sm font-black text-white font-mono">${shop.tracked || 0}</div>
+                                <div class="text-[9px] text-slate-400 uppercase tracking-wider mt-0.5">tracked</div>
+                            </div>
+                            <div class="px-1">
+                                <div class="text-sm font-black text-radar-green font-mono">${shop.inStock || 0}</div>
+                                <div class="text-[9px] text-slate-400 uppercase tracking-wider mt-0.5">in stock</div>
+                            </div>
+                            <div class="px-1">
+                                <div class="text-sm font-black text-white font-mono">+${shop.new7d || 0}</div>
+                                <div class="text-[9px] text-slate-400 uppercase tracking-wider mt-0.5">new · 7d</div>
+                            </div>
+                        </div>
+
+                        <!-- Action Row: Expand Latest Drops + Visit Shop -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="toggleShopDrops('${escapeHTML(shop.id)}')" class="py-2 px-3 rounded-xl bg-black/60 hover:bg-radar-elevated border border-radar-border text-slate-200 font-bold text-[11px] transition flex items-center justify-center gap-1.5">
+                                <i class="fas fa-chevron-${isExpanded ? 'up' : 'down'} text-[9px] text-radar-green"></i>
+                                <span>Latest Drops (${drops.length})</span>
+                            </button>
+                            <a href="${escapeHTML(shop.url)}" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-radar-green/15 hover:bg-radar-green hover:text-black border border-radar-green/50 text-radar-green font-extrabold text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5">
+                                <span>Visit Shop ↗</span>
+                            </a>
+                        </div>
+
+                        ${dropsHTML}
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function updateGarageFollowedShops() {
+            const box = document.getElementById('garage-followed-shops');
+            if (!box) return;
+            const sourceShops = allShops.length ? allShops : FALLBACK_SHOPS_DATA.shops;
+            const followedList = sourceShops.filter(s => followedShops.includes(s.id));
+
+            if (followedList.length === 0) {
+                box.innerHTML = `<span class="text-[11px] text-slate-500">None yet — tap Follow in the 🏪 Shops tab.</span>`;
+                return;
+            }
+            box.innerHTML = followedList.map(s => `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-radar-card border border-radar-green/40 text-[10px] font-bold text-white">
+                    <span class="w-2 h-2 rounded-full" style="background-color: ${escapeHTML(s.color || '#22c55e')};"></span>
+                    ${escapeHTML(s.name)}
+                </span>
+            `).join('');
+        }
+
+        // ============================================================
+        // 6. LAZY-LOADED LEAFLET UK RADAR MAP (OPENSTREETMAP DARK)
         // ============================================================
         function initRadarMap() {
             map = L.map('radar-map', { zoomControl: true }).setView([54.0, -2.5], 6);
@@ -1204,7 +1655,7 @@
         }
 
         // ============================================================
-        // 6. FEED RENDERING, SEARCH, CONFIRM STOCK & OWNER DELETE
+        // 7. FEED RENDERING, SEARCH, CONFIRM STOCK & OWNER DELETE
         // ============================================================
         const searchInput = document.getElementById('search-input');
         searchInput.addEventListener('input', () => {
@@ -1333,7 +1784,7 @@
         }
 
         // ============================================================
-        // 7. VIDEOS TAB: STRICTLY 3 CREATORS + RSS AUTO-LOADER
+        // 8. VIDEOS TAB: STRICTLY 3 CREATORS + RSS AUTO-LOADER
         // ============================================================
         function extractYouTubeId(url) {
             if (!url) return null;
@@ -1352,7 +1803,6 @@
             renderCreatorVideosUI();
         };
 
-        // Automatic YouTube RSS-to-JSON loader for CREATOR_CHANNELS
         async function loadCreatorRssFeeds() {
             const configured = CREATOR_CHANNELS.filter(c => c.channelId && c.channelId.trim().startsWith('UC'));
             if (configured.length === 0) return;
@@ -1406,7 +1856,6 @@
                     : `${visibleCreators.length} Channel${visibleCreators.length === 1 ? '' : 's'}`;
             }
 
-            // Render Live RSS YouTube Embeds (if available)
             const rssList = document.getElementById('videos-rss-list');
             if (filteredRss.length > 0) {
                 rssList.innerHTML = filteredRss.map(v => `
@@ -1440,7 +1889,6 @@
                 rssList.innerHTML = '';
             }
 
-            // Render Featured Creator Channel Hub Cards
             const hub = document.getElementById('featured-creators-hub');
             hub.innerHTML = visibleCreators.map(c => `
                 <div class="bg-radar-card border border-radar-border rounded-2xl p-4 shadow-lg space-y-2.5">
@@ -1475,7 +1923,7 @@
         };
 
         // ============================================================
-        // 8. REPORT STOCK MODAL & OPTIONAL PRIVACY-FUZZED GPS
+        // 9. REPORT STOCK MODAL & OPTIONAL PRIVACY-FUZZED GPS
         // ============================================================
         window.openReportModal = function() {
             pendingFuzzedGPS = null;
@@ -1574,7 +2022,7 @@
         });
 
         // ============================================================
-        // 9. TRADE DM INBOX MODAL
+        // 10. TRADE DM INBOX MODAL
         // ============================================================
         function updateUnreadBadge() {
             const totalUnread = dmThreads.reduce((acc, t) => acc + (t.unread || 0), 0);
@@ -1757,7 +2205,7 @@
         });
 
         // ============================================================
-        // 10. MY GARAGE, FOUNDING 50 TRANSACTION & AUTH
+        // 11. MY GARAGE, SIGN-IN MODAL & FOUNDING 50 TRANSACTION
         // ============================================================
         function updateGarageUI() {
             const spots = currentProfile.spotsCount || 0;
@@ -1796,29 +2244,38 @@
             }
 
             syncDMToggles();
+            updateGarageFollowedShops();
 
             const pillText = document.getElementById('auth-pill-text');
             const pillDot = document.getElementById('auth-pill-dot');
             const garageAuthBtn = document.getElementById('garage-auth-btn');
-            const emailBox = document.getElementById('garage-email-auth-box');
+            const demoNote = document.getElementById('signin-demo-note');
 
             if (isDemoMode) {
                 pillText.textContent = currentProfile.handle || 'HUNTER';
                 pillDot.classList.remove('hidden');
-                emailBox.classList.add('hidden');
                 garageAuthBtn.textContent = 'Demo Mode Active';
+                if (demoNote) demoNote.classList.remove('hidden');
             } else if (currentUser) {
                 pillText.textContent = currentProfile.handle || 'HUNTER';
                 pillDot.classList.remove('hidden');
-                emailBox.classList.add('hidden');
                 garageAuthBtn.textContent = 'Sign Out';
+                if (demoNote) demoNote.classList.add('hidden');
             } else {
                 pillText.textContent = 'SIGN IN';
                 pillDot.classList.add('hidden');
-                emailBox.classList.remove('hidden');
-                garageAuthBtn.textContent = 'Not Signed In';
+                garageAuthBtn.textContent = 'Sign In / Create Account';
+                if (demoNote) demoNote.classList.add('hidden');
             }
         }
+
+        window.handleAuthPillClick = function() {
+            if (!isDemoMode && !currentUser) {
+                openSignInModal();
+            } else {
+                openGarageModal();
+            }
+        };
 
         window.openGarageModal = function() {
             updateGarageUI();
@@ -1830,6 +2287,20 @@
 
         window.closeGarageModal = function() {
             const modal = document.getElementById('garage-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            updateFloatingBtnVisibility();
+        };
+
+        window.openSignInModal = function() {
+            const modal = document.getElementById('signin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            updateFloatingBtnVisibility();
+        };
+
+        window.closeSignInModal = function() {
+            const modal = document.getElementById('signin-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
             updateFloatingBtnVisibility();
@@ -1877,10 +2348,14 @@
                     currentProfile.founderNumber = num;
                     foundersClaimed = num;
                 } catch (err) {
-                    showToast("Sign in via My Garage to claim your Founding Hunter spot.", true);
-                    openGarageModal();
+                    showToast("Sign in to claim your Founding Hunter spot.", true);
+                    openSignInModal();
                     return;
                 }
+            } else if (!isDemoMode && !currentUser) {
+                showToast("Sign in first to claim your Founding Hunter spot.", true);
+                openSignInModal();
+                return;
             } else {
                 foundersClaimed += 1;
                 currentProfile.isFounder = true;
@@ -1893,11 +2368,15 @@
         };
 
         window.emailSignIn = async function() {
-            if (isDemoMode || !auth) return;
+            if (isDemoMode || !auth) {
+                showToast("Demo Mode active — paste Firebase keys to sign in.");
+                return;
+            }
             const email = document.getElementById('auth-email').value.trim();
             const pass = document.getElementById('auth-password').value;
             try {
                 await signInWithEmailAndPassword(auth, email, pass);
+                closeSignInModal();
                 showToast("✅ Signed in!");
             } catch (err) {
                 showToast(err.message || "Sign-in failed.", true);
@@ -1905,11 +2384,15 @@
         };
 
         window.emailSignUp = async function() {
-            if (isDemoMode || !auth) return;
+            if (isDemoMode || !auth) {
+                showToast("Demo Mode active — paste Firebase keys to create an account.");
+                return;
+            }
             const email = document.getElementById('auth-email').value.trim();
             const pass = document.getElementById('auth-password').value;
             try {
                 await createUserWithEmailAndPassword(auth, email, pass);
+                closeSignInModal();
                 showToast("✅ Account created!");
             } catch (err) {
                 showToast(err.message || "Could not create account.", true);
@@ -1925,14 +2408,18 @@
                 await signOut(auth);
                 closeGarageModal();
                 showToast("Signed out.");
+            } else {
+                closeGarageModal();
+                openSignInModal();
             }
         };
 
         // ============================================================
-        // 11. BOOTSTRAP: FIREBASE LIVE OR DEMO MODE
+        // 12. BOOTSTRAP: FIREBASE LIVE OR DEMO MODE
         // ============================================================
         function initApp() {
             renderCreatorVideosUI();
+            loadShopsData(false);
 
             if (isDemoMode) {
                 allReports = [...DEMO_REPORTS];
