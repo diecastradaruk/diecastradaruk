@@ -1,0 +1,404 @@
+{
+  "lastUpdated": "2026-12-06T00:40:43.547Z",
+  "shops": [
+    {
+      "id": "modelmatic",
+      "name": "Modelmatic",
+      "url": "https://modelmatic.uk",
+      "badge": "MM",
+      "color": "#22c55e",
+      "shipping": "Free UK delivery over £50",
+      "tags": [
+        "1:64",
+        "Hot Wheels",
+        "Mini GT"
+      ],
+      "status": "live",
+      "tracked": 1000,
+      "inStock": 841,
+      "new7d": 56,
+      "arrivals30dTotal": 161,
+      "dailyArrivals": [
+        0,
+        0,
+        0,
+        0,
+        11,
+        1,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        37,
+        46,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        39,
+        0,
+        0,
+        0,
+        0,
+        2,
+        15
+      ],
+      "latestDrops": [
+        {
+          "title": "[Pre-Order] 1:64 Diorama Kit - Airtime!",
+          "price": "£34.00",
+          "url": "https://modelmatic.uk/products/1-64-diorama-kit-airtime",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_59006d47-e58a-4861-a9be-3d31c7b527d3.jpg?v=1796505360",
+          "createdAt": "2026-12-05T21:22:09+00:00"
+        },
+        {
+          "title": "Lancia LC2 No.5 7th Le Mans 24H 1985 H. Pescarolo - M. Baldi",
+          "price": "£30.00",
+          "url": "https://modelmatic.uk/products/lancia-lc2-no-5-7th-le-mans-24h-1985-h-pescarolo-m-baldi",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_645833f0-8961-47de-b7a8-eae45b5152c5.jpg?v=1796499803",
+          "createdAt": "2026-12-05T19:45:50+00:00"
+        },
+        {
+          "title": "Lancia LC2 No.4 6th Le Mans 24H 1985 B. Wollek - A. Nannini - L. Cesario",
+          "price": "£30.00",
+          "url": "https://modelmatic.uk/products/lancia-lc2-no-4-6th-le-mans-24h-1985-b-wollek-a-nannini-l-cesario",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_ee6c43a6-e71e-45cb-90f2-321f821cacf3.jpg?v=1796499542",
+          "createdAt": "2026-12-05T19:45:49+00:00"
+        },
+        {
+          "title": "Nissan Nismo R34 GT-R Z-Tune (Silver)",
+          "price": "£23.00",
+          "url": "https://modelmatic.uk/products/nissan-nismo-r34-gt-r-z-tune-silver",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_d73fb25b-a0aa-4cdc-9a12-93b152125613.jpg?v=1796493891",
+          "createdAt": "2026-12-05T19:45:48+00:00"
+        },
+        {
+          "title": "Mazda RX7 FD Rocket Bunny (White)",
+          "price": "£20.00",
+          "url": "https://modelmatic.uk/products/mazda-rx7-fd-rocket-bunny-white",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_79fcefda-fcb1-498b-b35a-843ed311ea69.jpg?v=1796492149",
+          "createdAt": "2026-12-05T17:41:05+00:00"
+        }
+      ]
+    },
+    {
+      "id": "jadlam",
+      "name": "Jadlam Toys & Models",
+      "url": "https://www.jadlamracingmodels.com",
+      "badge": "JD",
+      "color": "#3b82f6",
+      "shipping": "Fast UK tracked delivery",
+      "tags": [
+        "Mini GT",
+        "Corgi",
+        "Diecast"
+      ],
+      "status": "live",
+      "tracked": 1000,
+      "inStock": 651,
+      "new7d": 0,
+      "arrivals30dTotal": 13,
+      "dailyArrivals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "latestDrops": [
+        {
+          "title": "Oxford Diecast NVWB001 VW Beetle Herbie N Gauge",
+          "price": "£9.49",
+          "url": "https://www.jadlamracingmodels.com/products/oxford-diecast-nvwb001-vw-beetle-herbie-n-gauge",
+          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/odnvwb001_55f1a041-28ad-4366-a9a0-208dfc149957.jpg?v=1759230566",
+          "createdAt": "2026-11-25T06:37:14+00:00"
+        },
+        {
+          "title": "Oxford Diecast Ford Transit MkV Network Rail Speed Camera Van OO Gauge 76FT026",
+          "price": "£11.99",
+          "url": "https://www.jadlamracingmodels.com/products/oxford-diecast-ford-transit-mkv-network-rail-speed-camera-van-oo-gauge-76ft026",
+          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/od76ft026_1.jpg?v=1758886198",
+          "createdAt": "2026-11-25T06:37:14+00:00"
+        },
+        {
+          "title": "Oxford Diecast 76DIS006 Land Rover Discovery 4 West Midlands Police OO Gauge",
+          "price": "£12.99",
+          "url": "https://www.jadlamracingmodels.com/products/oxford-diecast-76dis006-land-rover-discovery-4-west-midlands-police-oo-gauge",
+          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/od76dis006_27f5011a-e07d-4c28-8cd6-78061d98b655.jpg?v=1758886198",
+          "createdAt": "2026-11-25T06:37:11+00:00"
+        },
+        {
+          "title": "Oxford Diecast 76CUS003  Ford Transit Custom RAC OO Gauge",
+          "price": "£11.99",
+          "url": "https://www.jadlamracingmodels.com/products/oxford-diecast-76cus003-ford-transit-custom-rac-oo-gauge",
+          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/od76cus003_f5936f9b-2348-4dd7-9d24-f0e26d94cc05.jpg?v=1759141966",
+          "createdAt": "2026-11-25T06:37:11+00:00"
+        },
+        {
+          "title": "Oxford Diecast 76105007 Ford Anglia Light Blue/Ermine White OO Gauge",
+          "price": "£10.99",
+          "url": "https://www.jadlamracingmodels.com/products/oxford-diecast-76105007-ford-anglia-light-blue-ermine-white-oo-gauge",
+          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/od76105007_f856eb7a-28e7-4a39-8a68-a9c2448baa73.jpg?v=1758883668",
+          "createdAt": "2026-11-25T06:37:10+00:00"
+        }
+      ]
+    },
+    {
+      "id": "gadsbys",
+      "name": "Gadsby's Collectables",
+      "url": "https://www.gadsbyscollectables.co.uk",
+      "badge": "GC",
+      "color": "#a855f7",
+      "shipping": "Free UK delivery over £65",
+      "tags": [
+        "1:64",
+        "Mini GT",
+        "Hot Wheels"
+      ],
+      "status": "unavailable",
+      "tracked": 0,
+      "inStock": 0,
+      "new7d": 0,
+      "arrivals30dTotal": 0,
+      "dailyArrivals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "latestDrops": []
+    },
+    {
+      "id": "dmc",
+      "name": "Diecast Model Centre",
+      "url": "https://diecastmodelcentre.co.uk",
+      "badge": "DM",
+      "color": "#f59e0b",
+      "shipping": "UK Diecast Specialist",
+      "tags": [
+        "Mini GT",
+        "Kaido House",
+        "1:64"
+      ],
+      "status": "live",
+      "tracked": 624,
+      "inStock": 330,
+      "new7d": 7,
+      "arrivals30dTotal": 30,
+      "dailyArrivals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        21,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0
+      ],
+      "latestDrops": [
+        {
+          "title": "Abarth 595 LB-Works X Abas Works 1000 TC Tribute (LHD) 1:64 Scale Diecast Car – MINI GT",
+          "price": "£15.99",
+          "url": "https://diecastmodelcentre.co.uk/products/abarth-595-lb-works-x-abas-works-1000-tc-tribute-lhd-1-64-scale-diecast-car-mini-gt",
+          "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/Abarth-595-LB-Works-X-Abas-Works-1000-TC-Tribute-LHD-164-Scale-Diecast-Car-MINI-GT-MINI-GT.jpg?v=1796424796",
+          "createdAt": "2026-12-04T16:43:21+00:00"
+        },
+        {
+          "title": "Abarth 595 LB-Works X Abas Works 1000 TC Tribute (RHD) 1:64 Scale Diecast Car – MINI GT",
+          "price": "£15.99",
+          "url": "https://diecastmodelcentre.co.uk/products/abarth-595-lb-works-x-abas-works-1000-tc-tribute-rhd-1-64-scale-diecast-car-mini-gt",
+          "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/Abarth-595-LB-Works-X-Abas-Works-1000-TC-Tribute-RHD-164-Scale-Diecast-Car-MINI-GT-MINI-GT.jpg?v=1796424797",
+          "createdAt": "2026-12-04T16:43:21+00:00"
+        },
+        {
+          "title": "Nissan LB-Super Silhouette 180SX 2026 TAS (RHD) Blister Packaging 1:64 Scale Diecast Car – MINI GT",
+          "price": "£18.99",
+          "url": "https://diecastmodelcentre.co.uk/products/nissan-lb-super-silhouette-180sx-2026-tas-rhd-blister-packaging-1-64-scale-diecast-car-mini-gt",
+          "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/Nissan-LB-Super-Silhouette-180SX-2026-TAS-RHD-Blister-Packaging-164-Scale-Diecast-Car-MINI-GT-MINI-GT.jpg?v=1796424794",
+          "createdAt": "2026-12-04T16:43:10+00:00"
+        },
+        {
+          "title": "Abarth 595 LB-Works X Abas Works 1000 TC Tribute (LHD) Blister Packaging 1:64 Scale Diecast Car – MINI GT",
+          "price": "£16.99",
+          "url": "https://diecastmodelcentre.co.uk/products/abarth-595-lb-works-x-abas-works-1000-tc-tribute-lhd-blister-packaging-1-64-scale-diecast-car-mini-gt",
+          "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/Abarth-595-LB-Works-X-Abas-Works-1000-TC-Tribute-LHD-Blister-Packaging-164-Scale-Diecast-Car-MINI-GT-MINI-GT.jpg?v=1796424790",
+          "createdAt": "2026-12-04T16:43:10+00:00"
+        },
+        {
+          "title": "Nissan LB-Super Silhouette 180SX 2026 TAS (RHD) 1:64 Scale Diecast Car – MINI GT",
+          "price": "£16.99",
+          "url": "https://diecastmodelcentre.co.uk/products/nissan-lb-super-silhouette-180sx-2026-tas-rhd-1-64-scale-diecast-car-mini-gt",
+          "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/Nissan-LB-Super-Silhouette-180SX-2026-TAS-RHD-164-Scale-Diecast-Car-MINI-GT-MINI-GT.jpg?v=1796424790",
+          "createdAt": "2026-12-04T16:43:10+00:00"
+        }
+      ]
+    },
+    {
+      "id": "superfast",
+      "name": "Superfast Diecast",
+      "url": "https://superfastdiecast.co.uk",
+      "badge": "SF",
+      "color": "#ef4444",
+      "shipping": "UK Diecast & Resin",
+      "tags": [
+        "1:64",
+        "1:43",
+        "1:18"
+      ],
+      "status": "live",
+      "tracked": 1000,
+      "inStock": 856,
+      "new7d": 15,
+      "arrivals30dTotal": 147,
+      "dailyArrivals": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        8,
+        2,
+        18,
+        5,
+        17,
+        2,
+        13,
+        36,
+        15,
+        7,
+        0,
+        0,
+        0,
+        1,
+        1,
+        3,
+        0,
+        0,
+        1,
+        0,
+        4,
+        1,
+        1,
+        8,
+        0
+      ],
+      "latestDrops": [
+        {
+          "title": "WERK 83 1:18 - Ford Capri RS 3100 #4 Sieger ETCC Zandvoort 1974 Stommelen/Mass - W1801102",
+          "price": "£79.95",
+          "url": "https://superfastdiecast.co.uk/products/werk-83-1-18-ford-capri-rs-3100-4-sieger-etcc-zandvoort-1974-stommelen-mass-w1801102",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/ixow1801102.png?v=1796411991",
+          "createdAt": "2026-12-04T19:20:49+00:00"
+        },
+        {
+          "title": "WERK 83 1:18 - Porsche 911 GT1 #25 Pre Qualifying 24h Le Mans 1997 Dalmas/Boutsen/Stuck - W18012006",
+          "price": "£69.95",
+          "url": "https://superfastdiecast.co.uk/products/werk-83-1-18-porsche-911-gt1-25-pre-qualifying-24h-le-mans-1997-dalmas-boutsen-stuck-w18012006",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/ixow18012006.png?v=1796411315",
+          "createdAt": "2026-12-04T19:09:48+00:00"
+        },
+        {
+          "title": "WERK 83 1:18 - Zakspeed Ford Capri Turbo Gr.5 1978 #52 DRM Hans Heyer - W1804003",
+          "price": "£79.95",
+          "url": "https://superfastdiecast.co.uk/products/werk-83-1-18-zakspeed-ford-capri-turbo-gr-5-1978-52-drm-hans-heyer-w1804003",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/werk83_1_18_zakspeed_ford_capri_turbo_gr5_no52_drm.webp?v=1796411065",
+          "createdAt": "2026-12-04T19:06:55+00:00"
+        },
+        {
+          "title": "WERK 83 1:18 - WERK 83 1:18 - Ford Capri Turbo Gr. 5 #7 Zakspeed Jorg van Ommen DRM 1983 - W1804012",
+          "price": "£79.95",
+          "url": "https://superfastdiecast.co.uk/products/werk-83-1-18-werk-83-1-18-ford-capri-turbo-gr-5-7-zakspeed-jorg-van-ommen-drm-1983-w1804012",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/ixow1804012.png?v=1796410428",
+          "createdAt": "2026-12-04T18:54:41+00:00"
+        },
+        {
+          "title": "WERK 83 1:18 - Ford Capri RS 3100 #2 Winner DRM Nurburgring 1974 Rolf Stommelen - W1801103",
+          "price": "£79.95",
+          "url": "https://superfastdiecast.co.uk/products/werk-83-1-18-ford-capri-rs-3100-2-winner-drm-nurburgring-1974-rolf-stommelen-w1801103",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/ixow1801103.png?v=1796410028",
+          "createdAt": "2026-12-04T18:47:55+00:00"
+        }
+      ]
+    }
+  ]
+}
