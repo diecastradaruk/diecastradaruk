@@ -55,6 +55,11 @@
     </script>
 
     <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
         body {
             background-color: #050908;
             color: #e2e8f0;
@@ -3380,27 +3385,27 @@
                         ${photoHTML}
                         ${notesText ? `<p class="text-xs text-slate-300 leading-relaxed">${escapeHTML(notesText)}</p>` : ''}
 
-                        <div class="pt-2 border-t border-radar-border/80 flex items-center justify-between gap-2 flex-wrap">
+                        <div class="pt-2.5 border-t border-radar-border/80 space-y-2">
                             <div class="flex items-center gap-1.5 flex-wrap min-w-0">
                                 <span class="text-[11px] font-bold text-slate-300 truncate">@${escapeHTML(r.user || 'Hunter')}</span>
                                 ${isoGrailBadge}
                                 ${founderBadge}
                             </div>
-                            <div class="flex items-center gap-1.5 flex-wrap shrink-0">
-                                <a href="${ebayValueUrl}" target="_blank" rel="noopener noreferrer" title="Check eBay UK Sold Prices" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-400 hover:text-black border border-amber-500/40 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1">
+                            <div class="flex items-center gap-1.5 flex-wrap w-full">
+                                <a href="${ebayValueUrl}" target="_blank" rel="noopener noreferrer" title="Check eBay UK Sold Prices" class="px-2 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-400 hover:text-black border border-amber-500/40 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider transition inline-flex items-center gap-1">
                                     <span>🏷️</span><span>eBay Value</span>
                                 </a>
-                                <button type="button" onclick="confirmStockReport('${escapeHTML(r.id)}')" class="px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1 ${r.confirmed ? 'bg-radar-green text-black border border-radar-green' : 'bg-black/60 border border-radar-border text-slate-300 hover:border-radar-green/50'}">
+                                <button type="button" onclick="confirmStockReport('${escapeHTML(r.id)}')" class="px-2 py-1.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wider transition inline-flex items-center gap-1 ${r.confirmed ? 'bg-radar-green text-black border border-radar-green' : 'bg-black/60 border border-radar-border text-slate-300 hover:border-radar-green/50'}">
                                     <span>✓</span><span>Confirm (${r.confirmations || 0})</span>
                                 </button>
-                                ${canDelete ? `<button type="button" onclick="deleteReport('${escapeHTML(r.id)}')" class="px-2.5 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/70 border border-red-800/50 text-red-400 text-[10px] font-bold transition" title="Delete post"><i class="fas fa-trash-alt"></i></button>` : ''}
-                                ${canBan ? `<button type="button" onclick="banUser('${escapeHTML(r.uid || '')}', '${escapeHTML(r.user || 'Hunter')}')" class="px-2 py-1.5 rounded-lg bg-red-950/75 hover:bg-red-700 hover:text-white border border-red-500/50 text-red-300 text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1" title="Ban @${escapeHTML(r.user || 'Hunter')}">🔨 Ban</button>` : ''}
-                                <button type="button" onclick="shareStockReport('${escapeHTML(r.id)}')" title="Share this sighting" class="px-2.5 py-1.5 rounded-lg bg-black/60 hover:bg-radar-elevated border border-radar-border hover:border-radar-green/50 text-slate-200 text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1">
+                                <button type="button" onclick="shareStockReport('${escapeHTML(r.id)}')" title="Share this sighting" class="px-2 py-1.5 rounded-lg bg-black/60 hover:bg-radar-elevated border border-radar-border hover:border-radar-green/50 text-slate-200 text-[10px] font-extrabold uppercase tracking-wider transition inline-flex items-center gap-1">
                                     <span>📤</span><span>Share</span>
                                 </button>
-                                <button type="button" onclick="startTradeDM('${escapeHTML(r.user || 'Hunter')}', '${escapeHTML(carTitle)}', '${escapeHTML(r.uid || '')}')" class="px-2.5 py-1.5 rounded-lg bg-black/60 hover:bg-radar-green hover:text-black border border-radar-green/40 text-radar-green text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1">
+                                <button type="button" onclick="startTradeDM('${escapeHTML(r.user || 'Hunter')}', '${escapeHTML(carTitle)}', '${escapeHTML(r.uid || '')}')" class="px-2.5 py-1.5 rounded-lg bg-black/60 hover:bg-radar-green hover:text-black border border-radar-green/40 text-radar-green text-[10px] font-extrabold uppercase tracking-wider transition inline-flex items-center gap-1">
                                     💬 DM
                                 </button>
+                                ${canDelete ? `<button type="button" onclick="deleteReport('${escapeHTML(r.id)}')" class="px-2 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/70 border border-red-800/50 text-red-400 text-[10px] font-bold transition inline-flex items-center justify-center" title="Delete post"><i class="fas fa-trash-alt"></i></button>` : ''}
+                                ${canBan ? `<button type="button" onclick="banUser('${escapeHTML(r.uid || '')}', '${escapeHTML(r.user || 'Hunter')}')" class="px-2 py-1.5 rounded-lg bg-red-950/75 hover:bg-red-700 hover:text-white border border-red-500/50 text-red-300 text-[10px] font-extrabold uppercase tracking-wider transition inline-flex items-center gap-1" title="Ban @${escapeHTML(r.user || 'Hunter')}">🔨 Ban</button>` : ''}
                             </div>
                         </div>
                     </article>
