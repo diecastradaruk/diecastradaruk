@@ -806,9 +806,15 @@
             <!-- INBOX THREAD LIST VIEW -->
             <div id="inbox-list-view" class="flex flex-col h-full">
                 <div class="flex items-center justify-between px-4 py-3.5 border-b border-radar-border bg-black/50 shrink-0">
-                    <h2 class="text-sm font-extrabold text-white uppercase tracking-wider">
-                        💬 Trade DM Inbox
-                    </h2>
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-sm font-extrabold text-white uppercase tracking-wider">
+                            💬 Trade DM Inbox
+                        </h2>
+                        <span id="inbox-sync-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-radar-green/15 border border-radar-green/40 text-radar-neon text-[9px] font-mono font-extrabold uppercase tracking-wider">
+                            <span class="w-1.5 h-1.5 rounded-full bg-radar-neon animate-pulse"></span>
+                            <span id="inbox-sync-text">LIVE</span>
+                        </span>
+                    </div>
                     <button type="button" onclick="closeInboxModal()" class="text-slate-400 hover:text-white bg-black/60 border border-radar-border rounded-full w-8 h-8 flex items-center justify-center transition">
                         <i class="fas fa-times"></i>
                     </button>
@@ -1157,7 +1163,7 @@
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import {
             getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, getDoc,
-            onSnapshot, query, orderBy, limit, runTransaction, serverTimestamp, increment
+            onSnapshot, query, where, orderBy, limit, runTransaction, serverTimestamp, increment
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         // ============================================================
@@ -2814,7 +2820,7 @@
                                 </button>
                                 ${canDelete ? `<button type="button" onclick="deleteReport('${escapeHTML(r.id)}')" class="px-2.5 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/70 border border-red-800/50 text-red-400 text-[10px] font-bold transition" title="Delete post"><i class="fas fa-trash-alt"></i></button>` : ''}
                                 ${canBan ? `<button type="button" onclick="banUser('${escapeHTML(r.uid || '')}', '${escapeHTML(r.user || 'Hunter')}')" class="px-2 py-1.5 rounded-lg bg-red-950/75 hover:bg-red-700 hover:text-white border border-red-500/50 text-red-300 text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1" title="Ban @${escapeHTML(r.user || 'Hunter')}">🔨 Ban</button>` : ''}
-                                <button type="button" onclick="startTradeDM('${escapeHTML(r.user || 'Hunter')}', '${escapeHTML(carTitle)}')" class="px-2.5 py-1.5 rounded-lg bg-black/60 hover:bg-radar-green hover:text-black border border-radar-green/40 text-radar-green text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1">
+                                <button type="button" onclick="startTradeDM('${escapeHTML(r.user || 'Hunter')}', '${escapeHTML(carTitle)}', '${escapeHTML(r.uid || '')}')" class="px-2.5 py-1.5 rounded-lg bg-black/60 hover:bg-radar-green hover:text-black border border-radar-green/40 text-radar-green text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1">
                                     💬 DM
                                 </button>
                             </div>
@@ -3086,8 +3092,237 @@
             showToast("📡 Stock intel transmitted to UK Radar!");
         });
 
+        // ============================================================
+        // REAL-TIME FIRESTORE TRADE DM SYNC ENGINE
+        // ============================================================
+        let dmUnsubscribers = [];
+        let dmDocsById = new Map();
+        let optimisticDmMessages = [];
+        let draftDmThread = null;
+        let dmLastReadMap = {};
+
+        function getDmReadStorageKey() {
+            const id = currentUser ? currentUser.uid : (currentProfile.uid || 'guest');
+            return `dr_dm_last_read_${id}`;
+        }
+
+        function loadDmLastReadMap() {
+            try {
+                const local = JSON.parse(localStorage.getItem(getDmReadStorageKey()) || '{}');
+                const remote = (currentProfile && typeof currentProfile.dmLastRead === 'object' && currentProfile.dmLastRead) ? currentProfile.dmLastRead : {};
+                const merged = { ...local };
+                Object.keys(remote).forEach(k => {
+                    merged[k] = Math.max(merged[k] || 0, Number(remote[k]) || 0);
+                });
+                dmLastReadMap = merged;
+            } catch {
+                dmLastReadMap = {};
+            }
+        }
+
+        async function markThreadRead(thread) {
+            if (!thread) return;
+            const latestMs = thread.messages.reduce((mx, m) => Math.max(mx, m.tsMs || 0), Date.now());
+            thread.unread = 0;
+            dmLastReadMap[thread.id] = latestMs;
+            try {
+                localStorage.setItem(getDmReadStorageKey(), JSON.stringify(dmLastReadMap));
+            } catch {}
+            updateUnreadBadge();
+
+            if (!isDemoMode && db && currentUser) {
+                try {
+                    await setDoc(doc(db, 'users', currentUser.uid), {
+                        dmLastRead: dmLastReadMap
+                    }, { merge: true });
+                } catch {}
+            }
+        }
+
+        function stopRealtimeDMListeners() {
+            dmUnsubscribers.forEach(unsub => {
+                try { unsub(); } catch {}
+            });
+            dmUnsubscribers = [];
+            dmDocsById.clear();
+            optimisticDmMessages = [];
+        }
+
+        function syncInboxStatusBadge() {
+            const textEl = document.getElementById('inbox-sync-text');
+            if (!textEl) return;
+            if (isDemoMode) {
+                textEl.textContent = 'DEMO MODE';
+            } else if (currentUser) {
+                textEl.textContent = 'LIVE SYNC';
+            } else {
+                textEl.textContent = 'SIGN IN REQUIRED';
+            }
+        }
+
+        function isMessageFromCurrentUser(msg) {
+            if (!msg) return false;
+            if (msg.fromUid && currentUser && msg.fromUid === currentUser.uid) return true;
+            const myHandle = (currentProfile.handle || '').trim().toLowerCase();
+            const sender = (msg.sender || msg.from || '').trim().toLowerCase();
+            return Boolean(myHandle && sender && myHandle === sender);
+        }
+
+        function getMessageTimestampMs(ts) {
+            if (!ts) return Date.now();
+            if (typeof ts.toMillis === 'function') return ts.toMillis();
+            if (typeof ts.toDate === 'function') return ts.toDate().getTime();
+            const parsed = new Date(ts).getTime();
+            return Number.isNaN(parsed) ? Date.now() : parsed;
+        }
+
+        function rebuildDmThreadsFromFirestore() {
+            if (isDemoMode) return;
+            loadDmLastReadMap();
+
+            const myUid = currentUser ? currentUser.uid : '';
+            const myHandleLower = (currentProfile.handle || '').trim().toLowerCase();
+
+            // Merge Firestore docs with any in-flight optimistic messages not yet echoed
+            const serverClientIds = new Set();
+            const combinedDocs = [];
+            dmDocsById.forEach((docData, docId) => {
+                if (docData.clientMsgId) serverClientIds.add(docData.clientMsgId);
+                combinedDocs.push({ id: docId, ...docData });
+            });
+            optimisticDmMessages.forEach(opt => {
+                if (!opt.clientMsgId || !serverClientIds.has(opt.clientMsgId)) {
+                    combinedDocs.push(opt);
+                }
+            });
+
+            // Sort chronologically ascending
+            combinedDocs.sort((a, b) => getMessageTimestampMs(a.timestamp) - getMessageTimestampMs(b.timestamp));
+
+            const threadsMap = new Map();
+
+            combinedDocs.forEach(m => {
+                const isMine = isMessageFromCurrentUser(m);
+                const partnerHandle = isMine
+                    ? (m.to || 'Collector').trim()
+                    : (m.from || m.sender || 'Collector').trim();
+                const partnerUid = isMine ? (m.toUid || '') : (m.fromUid || '');
+                const partnerKey = partnerHandle.toLowerCase();
+                if (!partnerKey) return;
+
+                // Group by canonical partner handle key so both directions merge cleanly
+                const threadId = `dm_${partnerKey}`;
+                let thread = threadsMap.get(threadId);
+                if (!thread) {
+                    thread = {
+                        id: threadId,
+                        partner: partnerHandle,
+                        partnerUid: partnerUid,
+                        context: m.context || 'Diecast Trade',
+                        unread: 0,
+                        lastTsMs: 0,
+                        messages: []
+                    };
+                    threadsMap.set(threadId, thread);
+                }
+
+                if (partnerUid && !thread.partnerUid) thread.partnerUid = partnerUid;
+                if (m.context) thread.context = m.context;
+
+                const tsMs = getMessageTimestampMs(m.timestamp);
+                thread.lastTsMs = Math.max(thread.lastTsMs, tsMs);
+                thread.messages.push({
+                    id: m.id,
+                    sender: m.from || m.sender || 'Collector',
+                    fromUid: m.fromUid || '',
+                    text: m.text || '',
+                    tsMs,
+                    time: formatTimeAgo(m.timestamp || new Date(tsMs))
+                });
+            });
+
+            // Preserve an active draft thread if no message has been sent in it yet
+            if (draftDmThread && !threadsMap.has(draftDmThread.id)) {
+                threadsMap.set(draftDmThread.id, draftDmThread);
+            } else if (draftDmThread && threadsMap.has(draftDmThread.id)) {
+                draftDmThread = null;
+            }
+
+            // Compute unread counts & sort threads by most recent activity
+            const nextThreads = Array.from(threadsMap.values()).map(t => {
+                const lastReadMs = dmLastReadMap[t.id] || 0;
+                if (activeThreadId === t.id) {
+                    t.unread = 0;
+                    if (t.lastTsMs > lastReadMs) {
+                        dmLastReadMap[t.id] = t.lastTsMs;
+                        try { localStorage.setItem(getDmReadStorageKey(), JSON.stringify(dmLastReadMap)); } catch {}
+                    }
+                } else {
+                    t.unread = t.messages.filter(msg => !isMessageFromCurrentUser(msg) && msg.tsMs > lastReadMs).length;
+                }
+                return t;
+            }).sort((a, b) => (b.lastTsMs || Date.now()) - (a.lastTsMs || Date.now()));
+
+            dmThreads = nextThreads;
+            updateUnreadBadge();
+
+            // Refresh open inbox / chat views live
+            const inboxModal = document.getElementById('inbox-modal');
+            if (inboxModal && !inboxModal.classList.contains('hidden')) {
+                if (activeThreadId) {
+                    const openThread = dmThreads.find(t => t.id === activeThreadId);
+                    if (openThread) renderChatMessages(openThread);
+                } else {
+                    renderInboxThreads();
+                }
+            }
+        }
+
+        function startRealtimeDMListeners() {
+            stopRealtimeDMListeners();
+            syncInboxStatusBadge();
+
+            if (isDemoMode || !db || !currentUser) {
+                if (!isDemoMode && !currentUser) {
+                    dmThreads = [];
+                    updateUnreadBadge();
+                }
+                return;
+            }
+
+            loadDmLastReadMap();
+
+            const attachQuery = (qRef) => {
+                const unsub = onSnapshot(qRef, (snap) => {
+                    snap.docChanges().forEach(change => {
+                        if (change.type === 'removed') {
+                            dmDocsById.delete(change.doc.id);
+                        } else {
+                            dmDocsById.set(change.doc.id, change.doc.data());
+                        }
+                    });
+                    rebuildDmThreadsFromFirestore();
+                }, (err) => {
+                    console.warn("Trade DM listener warning:", err);
+                });
+                dmUnsubscribers.push(unsub);
+            };
+
+            // 1. Listen by Firebase Auth UID (works across all devices regardless of handle changes)
+            attachQuery(query(collection(db, 'dms'), where('participants', 'array-contains', currentUser.uid)));
+
+            // 2. Also listen by lowercase @handle (catches legacy posts without a sender UID)
+            const handleLower = (currentProfile.handle || '').trim().toLowerCase();
+            if (handleLower) {
+                attachQuery(query(collection(db, 'dms'), where('participants', 'array-contains', handleLower)));
+            }
+        }
+
         function updateUnreadBadge() {
-            const totalUnread = dmThreads.reduce((acc, t) => acc + (t.unread || 0), 0);
+            const blockedLower = (currentProfile.blockedUsers || []).map(u => u.toLowerCase());
+            const totalUnread = dmThreads
+                .filter(t => !blockedLower.includes((t.partner || '').toLowerCase()))
+                .reduce((acc, t) => acc + (t.unread || 0), 0);
             const badge = document.getElementById('inbox-unread-badge');
             if (totalUnread > 0) {
                 badge.textContent = totalUnread;
@@ -3102,6 +3337,12 @@
                 openBannedModal();
                 return;
             }
+            if (!isDemoMode && !currentUser) {
+                showToast("Sign in to open your live Trade DM Inbox.", true);
+                openSignInModal();
+                return;
+            }
+            syncInboxStatusBadge();
             document.getElementById('accept-dms-toggle').checked = currentProfile.acceptDMs;
             const modal = document.getElementById('inbox-modal');
             modal.classList.remove('hidden');
@@ -3126,21 +3367,25 @@
 
         function renderInboxThreads() {
             const container = document.getElementById('inbox-threads-list');
-            const visible = dmThreads.filter(t => !currentProfile.blockedUsers.includes(t.partner));
+            const blockedLower = (currentProfile.blockedUsers || []).map(u => u.toLowerCase());
+            const visible = dmThreads.filter(t => !blockedLower.includes((t.partner || '').toLowerCase()));
 
             if (visible.length === 0) {
-                container.innerHTML = `<p class="text-center text-xs text-slate-500 py-10 font-mono">No active Trade DMs yet.</p>`;
+                container.innerHTML = `<p class="text-center text-xs text-slate-500 py-10 font-mono">No active Trade DMs yet. Tap 💬 DM on any stock post to message a UK collector.</p>`;
                 return;
             }
 
             container.innerHTML = visible.map(t => {
                 const lastMsg = t.messages[t.messages.length - 1];
                 return `
-                    <button type="button" onclick="openChatThread('${escapeHTML(t.id)}')" class="w-full text-left bg-black/60 hover:bg-radar-elevated border border-radar-border rounded-xl p-3 transition flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <div class="text-xs font-extrabold text-white flex items-center gap-1.5">
-                                <span>@${escapeHTML(t.partner)}</span>
-                                ${t.unread ? `<span class="w-2 h-2 rounded-full bg-radar-green"></span>` : ''}
+                    <button type="button" onclick="openChatThread('${escapeHTML(t.id)}')" class="w-full text-left bg-black/60 hover:bg-radar-elevated border ${t.unread ? 'border-radar-green/60' : 'border-radar-border'} rounded-xl p-3 transition flex items-center justify-between gap-2">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="text-xs font-extrabold text-white flex items-center gap-1.5 truncate">
+                                    <span>@${escapeHTML(t.partner)}</span>
+                                    ${t.unread ? `<span class="px-1.5 py-0.2 rounded-full bg-radar-green text-black text-[9px] font-black">${t.unread}</span>` : ''}
+                                </div>
+                                ${lastMsg ? `<span class="text-[9px] font-mono text-slate-500 shrink-0">${escapeHTML(lastMsg.time)}</span>` : ''}
                             </div>
                             <div class="text-[10px] text-radar-green truncate">${escapeHTML(t.context)}</div>
                             <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHTML(lastMsg ? lastMsg.text : 'Start a trade chat...')}</div>
@@ -3151,20 +3396,39 @@
             }).join('');
         }
 
-        window.startTradeDM = function(partnerHandle, carContext) {
+        window.startTradeDM = function(partnerHandle, carContext, partnerUid = '') {
             if (currentProfile.banned) {
                 openBannedModal();
+                return;
+            }
+            if (!isDemoMode && !currentUser) {
+                showToast("Sign in to send and receive live Trade DMs.", true);
+                openSignInModal();
+                return;
+            }
+            const cleanPartner = (partnerHandle || 'Hunter').trim();
+            const partnerKey = cleanPartner.toLowerCase();
+            const myHandleLower = (currentProfile.handle || '').trim().toLowerCase();
+
+            if ((partnerUid && currentUser && partnerUid === currentUser.uid) || (myHandleLower && partnerKey === myHandleLower)) {
+                showToast("That's your own stock find!");
                 return;
             }
             if (!currentProfile.acceptDMs) {
                 showToast("Enable 'Allow Trade DMs' in your Inbox first.", true);
                 return;
             }
-            if (currentProfile.blockedUsers.includes(partnerHandle)) {
-                showToast(`You have blocked @${partnerHandle}.`, true);
+            const blockedLower = (currentProfile.blockedUsers || []).map(u => u.toLowerCase());
+            if (blockedLower.includes(partnerKey)) {
+                showToast(`You have blocked @${cleanPartner}.`, true);
                 return;
             }
-            let thread = dmThreads.find(t => t.partner === partnerHandle);
+
+            let thread = dmThreads.find(t =>
+                (partnerUid && t.partnerUid && t.partnerUid === partnerUid) ||
+                (t.partner || '').toLowerCase() === partnerKey
+            );
+
             if (!thread) {
                 // Only Founding 50 members or active Trade Pass subscribers can start a NEW conversation
                 if (!isUserVIP()) {
@@ -3173,15 +3437,25 @@
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                     return;
                 }
+                const newId = isDemoMode ? ('thread-' + Date.now()) : `dm_${partnerKey}`;
                 thread = {
-                    id: 'thread-' + Date.now(),
-                    partner: partnerHandle,
-                    context: carContext,
+                    id: newId,
+                    partner: cleanPartner,
+                    partnerUid: partnerUid || '',
+                    context: carContext || 'Diecast Trade',
                     unread: 0,
+                    lastTsMs: Date.now(),
                     messages: []
                 };
+                if (!isDemoMode) {
+                    draftDmThread = thread;
+                }
                 dmThreads.unshift(thread);
+            } else {
+                if (partnerUid && !thread.partnerUid) thread.partnerUid = partnerUid;
+                if (carContext) thread.context = carContext;
             }
+
             openInboxModal();
             openChatThread(thread.id);
         };
@@ -3190,8 +3464,7 @@
             const thread = dmThreads.find(t => t.id === threadId);
             if (!thread) return;
             activeThreadId = threadId;
-            thread.unread = 0;
-            updateUnreadBadge();
+            markThreadRead(thread);
 
             document.getElementById('inbox-list-view').classList.add('hidden');
             const chatView = document.getElementById('inbox-chat-view');
@@ -3210,7 +3483,7 @@
                 return;
             }
             box.innerHTML = thread.messages.map(m => {
-                const isMe = m.sender === currentProfile.handle;
+                const isMe = isMessageFromCurrentUser(m);
                 return `
                     <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
                         <div class="max-w-[82%] rounded-2xl px-3.5 py-2 text-xs leading-relaxed ${isMe ? 'bg-radar-green text-black font-semibold rounded-br-sm' : 'bg-radar-elevated border border-radar-border text-slate-200 rounded-bl-sm'}">
@@ -3230,43 +3503,102 @@
                 openBannedModal();
                 return;
             }
+            if (!isDemoMode && !currentUser) {
+                showToast("Sign in to send Trade DMs.", true);
+                openSignInModal();
+                return;
+            }
             const input = document.getElementById('chat-message-input');
             const text = input.value.trim();
             if (!text || !activeThreadId) return;
             const thread = dmThreads.find(t => t.id === activeThreadId);
             if (!thread) return;
 
-            thread.messages.push({ sender: currentProfile.handle, text, time: 'Just now' });
+            const myHandle = currentProfile.handle || (currentUser?.email || 'Hunter').split('@')[0].slice(0, 18);
+            const nowMs = Date.now();
             input.value = '';
-            renderChatMessages(thread);
 
-            if (!isDemoMode && db && currentUser) {
+            if (isDemoMode) {
+                thread.messages.push({ sender: myHandle, text, tsMs: nowMs, time: 'Just now' });
+                thread.lastTsMs = nowMs;
+                renderChatMessages(thread);
+                return;
+            }
+
+            if (db && currentUser) {
+                const clientMsgId = `${currentUser.uid}_${nowMs}_${Math.random().toString(36).slice(2, 7)}`;
+                const participants = Array.from(new Set([
+                    myHandle.toLowerCase(),
+                    (thread.partner || '').trim().toLowerCase(),
+                    currentUser.uid,
+                    ...(thread.partnerUid ? [thread.partnerUid] : [])
+                ].filter(Boolean)));
+
+                // Optimistic instant render while Firestore syncs across devices
+                optimisticDmMessages.push({
+                    id: 'opt-' + clientMsgId,
+                    clientMsgId,
+                    from: myHandle,
+                    fromUid: currentUser.uid,
+                    to: thread.partner,
+                    toUid: thread.partnerUid || '',
+                    participants,
+                    context: thread.context || 'Diecast Trade',
+                    text,
+                    timestamp: new Date(nowMs)
+                });
+                rebuildDmThreadsFromFirestore();
+                markThreadRead(thread);
+
                 try {
                     await addDoc(collection(db, 'dms'), {
-                        from: currentProfile.handle,
+                        threadId: thread.id,
+                        clientMsgId,
+                        from: myHandle,
+                        fromUid: currentUser.uid,
                         to: thread.partner,
-                        context: thread.context,
+                        toUid: thread.partnerUid || '',
+                        participants,
+                        context: thread.context || 'Diecast Trade',
                         text,
                         timestamp: serverTimestamp()
                     });
                 } catch (err) {
-                    console.warn("DM sync skipped:", err);
+                    console.error("DM send failed:", err);
+                    optimisticDmMessages = optimisticDmMessages.filter(m => m.clientMsgId !== clientMsgId);
+                    rebuildDmThreadsFromFirestore();
+                    showToast("Could not send DM. Check your connection or Firestore rules.", true);
                 }
             }
         });
 
-        window.blockActivePartner = function() {
+        window.blockActivePartner = async function() {
             const thread = dmThreads.find(t => t.id === activeThreadId);
             if (!thread) return;
             if (!currentProfile.blockedUsers.includes(thread.partner)) {
                 currentProfile.blockedUsers.push(thread.partner);
+                if (!isDemoMode && db && currentUser) {
+                    try {
+                        await setDoc(doc(db, 'users', currentUser.uid), {
+                            blockedUsers: currentProfile.blockedUsers
+                        }, { merge: true });
+                    } catch {}
+                }
             }
+            updateUnreadBadge();
             showToast(`🚫 Blocked @${thread.partner}.`);
             showInboxListView();
         };
 
-        document.getElementById('accept-dms-toggle').addEventListener('change', (e) => {
+        document.getElementById('accept-dms-toggle').addEventListener('change', async (e) => {
             currentProfile.acceptDMs = e.target.checked;
+            if (!isDemoMode && db && currentUser) {
+                try {
+                    await setDoc(doc(db, 'users', currentUser.uid), {
+                        acceptDMs: currentProfile.acceptDMs
+                    }, { merge: true });
+                } catch {}
+            }
             showToast(currentProfile.acceptDMs ? "Trade DMs enabled." : "Trade DMs paused.");
         });
 
@@ -3518,6 +3850,7 @@
             currentProfile.handle = val;
             if (!isDemoMode && db && currentUser) {
                 await setDoc(doc(db, 'users', currentUser.uid), { handle: val }, { merge: true });
+                startRealtimeDMListeners();
             }
             updateGarageUI();
             showToast(`✅ Handle saved as @${val}`);
@@ -3632,7 +3965,8 @@
                     if (Array.isArray(cachedWanted)) currentProfile.wantedCars = cachedWanted.slice(0, 5);
                 } catch {}
                 allReports = [...DEMO_REPORTS];
-                dmThreads = [...DEMO_THREADS];
+                dmThreads = [];
+                syncInboxStatusBadge();
                 updateFoundersBanner();
                 updateUnreadBadge();
                 updateGarageUI();
@@ -3662,17 +3996,26 @@
                             }
                         } catch {}
 
+                        startRealtimeDMListeners();
+
                         // Real-time listener on user profile for instant ban lockout & admin sync
                         userProfileUnsub = onSnapshot(doc(db, 'users', user.uid), async (userSnap) => {
                             if (userSnap.exists()) {
                                 const data = userSnap.data();
+                                const prevHandle = (currentProfile.handle || '').toLowerCase();
                                 currentProfile = {
                                     ...currentProfile,
                                     ...data,
                                     uid: user.uid,
                                     wantedCars: Array.isArray(data.wantedCars) ? data.wantedCars.slice(0, 5) : (currentProfile.wantedCars || [])
                                 };
+                                if ((currentProfile.handle || '').toLowerCase() !== prevHandle) {
+                                    startRealtimeDMListeners();
+                                } else {
+                                    rebuildDmThreadsFromFirestore();
+                                }
                                 if (data.banned === true) {
+                                    stopRealtimeDMListeners();
                                     await signOut(auth);
                                     closeGarageModal();
                                     closeReportModal();
@@ -3689,7 +4032,12 @@
                             console.warn("User profile listener error:", err);
                         });
                     } else {
+                        stopRealtimeDMListeners();
+                        draftDmThread = null;
+                        dmThreads = [];
                         currentProfile = { ...GUEST_PROFILE };
+                        syncInboxStatusBadge();
+                        updateUnreadBadge();
                         updateGarageUI();
                         updateVIPTabUI();
                         renderFeed();
