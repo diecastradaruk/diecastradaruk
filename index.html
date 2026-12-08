@@ -588,11 +588,6 @@
                     <input type="text" id="input-city" required placeholder="e.g. Liverpool, Manchester, Leeds, London" class="w-full bg-black border border-radar-border rounded-xl py-2.5 px-3 text-white text-sm focus:border-radar-green outline-none">
                 </div>
 
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-400 mb-1 uppercase tracking-wider">Notes / Peg Intel</label>
-                    <textarea id="input-details" rows="2" placeholder="e.g. Fresh Case J dump bin, 2x left on front pegs" class="w-full bg-black border border-radar-border rounded-xl py-2.5 px-3 text-white text-sm focus:border-radar-green outline-none resize-none"></textarea>
-                </div>
-
                 <!-- Find Photo (Optional: Take a Picture or Pick from Gallery) -->
                 <div class="bg-black/50 border border-radar-border rounded-xl p-3 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
@@ -618,6 +613,11 @@
                             ✕ Remove
                         </button>
                     </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-400 mb-1 uppercase tracking-wider">Notes / Peg Intel</label>
+                    <textarea id="input-details" rows="2" placeholder="e.g. Fresh Case J dump bin, 2x left on front pegs" class="w-full bg-black border border-radar-border rounded-xl py-2.5 px-3 text-white text-sm focus:border-radar-green outline-none resize-none"></textarea>
                 </div>
 
                 <!-- Optional Privacy-Fuzzed GPS -->
@@ -960,7 +960,7 @@
                 name: 'Nathskieecollects',
                 handle: '@Nathskieecollects',
                 badge: 'UK HUNTS & DIORAMAS',
-                description: 'UK Hot Wheels peg hunts, 1:64 dioramas & diecast showcases.',
+                description: 'UK Hot Wheels peg hunts, 1:64 dioramas & collector finds.',
                 channelId: 'UCVLaPDe8Yhcl_AaSt0hfiJg',
                 channelUrl: 'https://www.youtube.com/@Nathskieecollects/videos'
             }
@@ -1316,7 +1316,7 @@
             toastTimer = setTimeout(() => wrap.classList.add('hidden'), 3200);
         }
 
-        function compressImageToDataUrl(file, maxWidth = 900, quality = 0.72) {
+        function compressImageToDataUrl(file, maxWidth = 800, quality = 0.72) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onerror = () => reject(new Error('Failed to read image file.'));
@@ -1353,7 +1353,7 @@
 
             statusEl.textContent = 'Compressing photo...';
             try {
-                const dataUrl = await compressImageToDataUrl(file, 900, 0.72);
+                const dataUrl = await compressImageToDataUrl(file, 800, 0.72);
                 pendingPhotoDataUrl = dataUrl;
                 previewImg.src = dataUrl;
                 previewWrap.classList.remove('hidden');
@@ -1846,6 +1846,8 @@
                     iconAnchor: [8, 8]
                 });
 
+                const nearestShopUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((r.store || 'Toy Shop') + ' near me')}`;
+
                 const photoThumbHTML = r.photo
                     ? `<img src="${escapeHTML(r.photo)}" alt="${escapeHTML(r.car || r.grail)}" onclick="openPhotoLightbox('${escapeHTML(r.photo)}')" class="w-full h-24 object-cover rounded-lg border border-radar-border mt-1.5 cursor-pointer">`
                     : '';
@@ -1853,7 +1855,14 @@
                 const popupHTML = `
                     <div class="min-w-[180px] space-y-1.5">
                         <div class="text-xs font-extrabold text-radar-green leading-snug">${escapeHTML(r.car || r.grail)}</div>
-                        <div class="text-[11px] text-white font-semibold"><i class="fas fa-store text-radar-green mr-1"></i>${escapeHTML(r.store)} — ${escapeHTML(r.city || 'UK')}</div>
+                        <div class="text-[11px] text-white font-semibold flex items-center gap-1 flex-wrap">
+                            <a href="${nearestShopUrl}" target="_blank" rel="noopener noreferrer" title="Find nearest ${escapeHTML(r.store)}" class="text-radar-neon hover:underline inline-flex items-center gap-1">
+                                <i class="fas fa-store text-radar-green"></i>
+                                <span>${escapeHTML(r.store)}</span>
+                                <i class="fas fa-location-arrow text-[8px]"></i>
+                            </a>
+                            <span>— ${escapeHTML(r.city || 'UK')}</span>
+                        </div>
                         ${photoThumbHTML}
                         <div class="text-[10px] text-slate-400">Spotted by @${escapeHTML(r.user || 'Hunter')} • ${formatTimeAgo(r.timestamp)}</div>
                         <div class="pt-1 text-[9px] font-mono text-radar-green/80 uppercase tracking-wider">● Privacy Fuzzed Pin</div>
@@ -1982,6 +1991,10 @@
                 const founderBadge = r.isFounder
                     ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[9px] font-extrabold uppercase tracking-wider">👑 Founder${r.founderNumber ? ' #' + r.founderNumber : ''}</span>`
                     : '';
+
+                const nearestShopUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((r.store || 'Toy Shop') + ' near me')}`;
+                const ebayValueUrl = `https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent(carTitle)}&LH_Sold=1&LH_Complete=1`;
+
                 const photoHTML = r.photo
                     ? `<img src="${escapeHTML(r.photo)}" alt="${escapeHTML(carTitle)}" onclick="openPhotoLightbox('${escapeHTML(r.photo)}')" class="max-h-64 w-full object-cover rounded-xl border border-radar-border cursor-pointer hover:border-radar-green/60 transition">`
                     : '';
@@ -1992,7 +2005,10 @@
                             <div class="space-y-1.5 min-w-0">
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     ${getRarityBadgeHTML(r.rarity)}
-                                    <span class="px-2 py-0.5 rounded-md bg-radar-green/15 border border-radar-green/40 text-radar-green text-[10px] font-extrabold uppercase tracking-wider">${escapeHTML(r.store)}</span>
+                                    <a href="${nearestShopUrl}" target="_blank" rel="noopener noreferrer" title="Find nearest ${escapeHTML(r.store)}" class="px-2 py-0.5 rounded-md bg-radar-green/15 hover:bg-radar-green hover:text-black border border-radar-green/40 text-radar-green text-[10px] font-extrabold uppercase tracking-wider transition inline-flex items-center gap-1">
+                                        <span>${escapeHTML(r.store)}</span>
+                                        <i class="fas fa-location-arrow text-[8px]"></i>
+                                    </a>
                                     <span class="text-[11px] text-slate-400 font-medium truncate"><i class="fas fa-map-marker-alt text-radar-green/70 mr-1"></i>${escapeHTML(r.city || 'UK')}</span>
                                 </div>
                                 <h3 class="text-sm font-extrabold text-white leading-snug">${escapeHTML(carTitle)}</h3>
@@ -2005,15 +2021,18 @@
                             </div>
                         </div>
 
-                        ${notesText ? `<p class="text-xs text-slate-300 leading-relaxed">${escapeHTML(notesText)}</p>` : ''}
                         ${photoHTML}
+                        ${notesText ? `<p class="text-xs text-slate-300 leading-relaxed">${escapeHTML(notesText)}</p>` : ''}
 
                         <div class="pt-2 border-t border-radar-border/80 flex items-center justify-between gap-2 flex-wrap">
                             <div class="flex items-center gap-1.5 flex-wrap min-w-0">
                                 <span class="text-[11px] font-bold text-slate-300 truncate">@${escapeHTML(r.user || 'Hunter')}</span>
                                 ${founderBadge}
                             </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
+                            <div class="flex items-center gap-1.5 flex-wrap shrink-0">
+                                <a href="${ebayValueUrl}" target="_blank" rel="noopener noreferrer" title="Check eBay UK Sold Prices" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-400 hover:text-black border border-amber-500/40 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1">
+                                    <span>🏷️</span><span>eBay Value</span>
+                                </a>
                                 <button type="button" onclick="confirmStockReport('${escapeHTML(r.id)}')" class="px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1 ${r.confirmed ? 'bg-radar-green text-black border border-radar-green' : 'bg-black/60 border border-radar-border text-slate-300 hover:border-radar-green/50'}">
                                     <span>✓</span><span>Confirm (${r.confirmations || 0})</span>
                                 </button>
@@ -2052,19 +2071,19 @@
             const configured = CREATOR_CHANNELS.filter(c => c.channelId && c.channelId.trim().startsWith('UC'));
             if (configured.length === 0) return;
 
-            const fetched = [];
-            for (const creator of configured) {
+            const results = await Promise.all(configured.map(async (creator) => {
+                const items = [];
                 try {
                     const rssUrl = encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?channel_id=${creator.channelId.trim()}`);
                     const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
-                    if (!res.ok) continue;
+                    if (!res.ok) return items;
                     const data = await res.json();
-                    if (data.status !== 'ok' || !Array.isArray(data.items)) continue;
+                    if (data.status !== 'ok' || !Array.isArray(data.items)) return items;
 
                     data.items.slice(0, 3).forEach(item => {
                         const ytId = extractYouTubeId(item.link);
                         if (!ytId) return;
-                        fetched.push({
+                        items.push({
                             id: 'rss-' + ytId,
                             title: item.title || `${creator.name} Upload`,
                             youtubeId: ytId,
@@ -2078,8 +2097,10 @@
                 } catch (err) {
                     console.warn(`RSS feed skipped for ${creator.name}:`, err);
                 }
-            }
+                return items;
+            }));
 
+            const fetched = results.flat().sort((a, b) => b.timestamp - a.timestamp);
             if (fetched.length > 0) {
                 rssCreatorVideos = fetched;
                 renderCreatorVideosUI();
