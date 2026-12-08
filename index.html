@@ -443,7 +443,7 @@
         </section>
 
         <!-- ====================================== -->
-        <!-- TAB 4: 🎬 VIDEOS (3 CREATORS ONLY)     -->
+        <!-- TAB 4: 🎬 VIDEOS (4 CREATORS ONLY)     -->
         <!-- ====================================== -->
         <section id="tab-panel-videos" class="hidden space-y-4">
             <!-- Creator Filter Pills -->
@@ -452,12 +452,13 @@
                 <button type="button" onclick="setVideoCreatorFilter('Lamley Group')" data-vcreator="Lamley Group" class="video-creator-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Lamley Group</button>
                 <button type="button" onclick="setVideoCreatorFilter('The Wheel Collector')" data-vcreator="The Wheel Collector" class="video-creator-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">The Wheel Collector</button>
                 <button type="button" onclick="setVideoCreatorFilter('Custom Collects')" data-vcreator="Custom Collects" class="video-creator-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Custom Collects</button>
+                <button type="button" onclick="setVideoCreatorFilter('Nathskieecollects')" data-vcreator="Nathskieecollects" class="video-creator-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Nathskieecollects</button>
             </div>
 
             <!-- Section Header -->
             <div class="flex items-center justify-between px-1">
                 <h2 class="text-[11px] font-bold uppercase tracking-widest text-slate-400 font-mono">LATEST CREATOR UPLOADS</h2>
-                <span id="videos-count-label" class="text-[10px] font-mono text-radar-green">3 Channels</span>
+                <span id="videos-count-label" class="text-[10px] font-mono text-radar-green">4 Channels</span>
             </div>
 
             <!-- Live RSS YouTube Embeds -->
@@ -587,6 +588,33 @@
                 <div>
                     <label class="block text-[11px] font-bold text-slate-400 mb-1 uppercase tracking-wider">Notes / Peg Intel</label>
                     <textarea id="input-details" rows="2" placeholder="e.g. Fresh Case J dump bin, 2x left on front pegs" class="w-full bg-black border border-radar-border rounded-xl py-2.5 px-3 text-white text-sm focus:border-radar-green outline-none resize-none"></textarea>
+                </div>
+
+                <!-- Find Photo (Optional: Take a Picture or Pick from Gallery) -->
+                <div class="bg-black/50 border border-radar-border rounded-xl p-3 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Find Photo (Optional)</label>
+                        <span id="photo-status-text" class="text-[10px] font-mono text-slate-400 truncate">No photo attached</span>
+                    </div>
+
+                    <input type="file" id="input-photo-camera" accept="image/*" capture="environment" class="hidden" onchange="handleReportPhotoSelect(event)">
+                    <input type="file" id="input-photo-gallery" accept="image/*" class="hidden" onchange="handleReportPhotoSelect(event)">
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="document.getElementById('input-photo-camera').click()" class="py-2.5 px-3 rounded-xl bg-radar-green/15 hover:bg-radar-green/25 border border-radar-green/50 text-radar-green font-extrabold text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5">
+                            <span>📸</span><span>Take Photo</span>
+                        </button>
+                        <button type="button" onclick="document.getElementById('input-photo-gallery').click()" class="py-2.5 px-3 rounded-xl bg-radar-card hover:bg-radar-elevated border border-radar-border text-slate-200 font-bold text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5">
+                            <span>🖼️</span><span>Gallery</span>
+                        </button>
+                    </div>
+
+                    <div id="photo-preview-wrap" class="hidden relative rounded-xl overflow-hidden border border-radar-green/40 bg-black">
+                        <img id="photo-preview-img" src="" alt="Find preview" class="w-full max-h-44 object-cover">
+                        <button type="button" onclick="clearPendingPhoto()" class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-black/80 hover:bg-red-950 border border-red-500/60 text-red-300 text-[10px] font-extrabold uppercase tracking-wider backdrop-blur-sm transition">
+                            ✕ Remove
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Optional Privacy-Fuzzed GPS -->
@@ -817,6 +845,16 @@
     </div>
 
     <!-- ========================================== -->
+    <!-- 8B. FULL-SCREEN PHOTO LIGHTBOX MODAL       -->
+    <!-- ========================================== -->
+    <div id="photo-lightbox" onclick="closePhotoLightbox()" class="fixed inset-0 bg-black/95 z-[220] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <button type="button" onclick="closePhotoLightbox()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-radar-card border border-radar-border text-white hover:border-radar-green flex items-center justify-center shadow-lg transition">
+            <i class="fas fa-times"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Stock find photo" onclick="event.stopPropagation()" class="max-w-full max-h-[85vh] rounded-2xl border border-radar-green/50 shadow-2xl object-contain">
+    </div>
+
+    <!-- ========================================== -->
     <!-- 9. FIREBASE V10, SHOPS.JSON, LEAFLET & JS  -->
     <!-- ========================================== -->
     <script type="module">
@@ -888,7 +926,7 @@
         };
 
         // ============================================================
-        // CREATORS-ONLY HUB CONFIG (3 CREATORS, NO WHATNOT HERE)
+        // CREATORS-ONLY HUB CONFIG (4 CREATORS, NO WHATNOT HERE)
         // ============================================================
         const CREATOR_CHANNELS = [
             {
@@ -914,6 +952,14 @@
                 description: 'UK diecast customs, hunts & collection spotlights.',
                 channelId: '',
                 channelUrl: 'https://www.youtube.com/@CustomCollects/videos'
+            },
+            {
+                name: 'Nathskieecollects',
+                handle: '@Nathskieecollects',
+                badge: 'UK HUNTS & DIORAMAS',
+                description: 'UK Hot Wheels peg hunts, 1:64 dioramas & diecast showcases.',
+                channelId: 'UCVLaPDe8Yhcl_AaSt0hfiJg',
+                channelUrl: 'https://www.youtube.com/channel/UCVLaPDe8Yhcl_AaSt0hfiJg'
             }
         ];
 
@@ -1123,6 +1169,7 @@
         let activeRadarStore = 'All';
         let activeShopsFilter = 'All';
         let pendingFuzzedGPS = null;
+        let pendingPhotoDataUrl = null;
 
         let currentUser = null;
         let currentProfile = {
@@ -1245,7 +1292,7 @@
         ];
 
         // ============================================================
-        // 3. UI HELPERS & TOAST
+        // 3. UI HELPERS, PHOTO COMPRESSION & TOAST
         // ============================================================
         function showToast(message, isError = false) {
             const wrap = document.getElementById('radar-toast');
@@ -1265,6 +1312,89 @@
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => wrap.classList.add('hidden'), 3200);
         }
+
+        function compressImageToDataUrl(file, maxWidth = 800, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Failed to read image file.'));
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Invalid image format.'));
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxWidth) {
+                            h = Math.round((h * maxWidth) / w);
+                            w = maxWidth;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        window.handleReportPhotoSelect = async function(event) {
+            const file = event.target && event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const statusEl = document.getElementById('photo-status-text');
+            const previewWrap = document.getElementById('photo-preview-wrap');
+            const previewImg = document.getElementById('photo-preview-img');
+
+            statusEl.textContent = 'Compressing photo...';
+            try {
+                const dataUrl = await compressImageToDataUrl(file, 800, 0.72);
+                pendingPhotoDataUrl = dataUrl;
+                previewImg.src = dataUrl;
+                previewWrap.classList.remove('hidden');
+                const approxKb = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
+                statusEl.textContent = `✅ Ready (~${approxKb} KB)`;
+                showToast("📸 Photo attached to your find!");
+            } catch (err) {
+                console.error("Photo compression failed:", err);
+                clearPendingPhoto();
+                showToast("Could not process photo. Try another image.", true);
+            }
+        };
+
+        window.clearPendingPhoto = function() {
+            pendingPhotoDataUrl = null;
+            const camInput = document.getElementById('input-photo-camera');
+            const galInput = document.getElementById('input-photo-gallery');
+            const previewWrap = document.getElementById('photo-preview-wrap');
+            const previewImg = document.getElementById('photo-preview-img');
+            const statusEl = document.getElementById('photo-status-text');
+
+            if (camInput) camInput.value = '';
+            if (galInput) galInput.value = '';
+            if (previewImg) previewImg.src = '';
+            if (previewWrap) previewWrap.classList.add('hidden');
+            if (statusEl) statusEl.textContent = 'No photo attached';
+        };
+
+        window.openPhotoLightbox = function(photoUrl) {
+            if (!photoUrl) return;
+            const modal = document.getElementById('photo-lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = photoUrl;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closePhotoLightbox = function() {
+            const modal = document.getElementById('photo-lightbox');
+            const img = document.getElementById('lightbox-img');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            img.src = '';
+        };
 
         function escapeHTML(str) {
             return String(str || '')
@@ -1350,6 +1480,7 @@
             closeInboxModal();
             closeGarageModal();
             closeSignInModal();
+            closePhotoLightbox();
 
             const searchInput = document.getElementById('search-input');
             if (searchInput) searchInput.value = '';
@@ -1712,10 +1843,15 @@
                     iconAnchor: [8, 8]
                 });
 
+                const photoThumbHTML = r.photo
+                    ? `<img src="${escapeHTML(r.photo)}" alt="${escapeHTML(r.car || r.grail)}" onclick="openPhotoLightbox('${escapeHTML(r.photo)}')" class="w-full h-24 object-cover rounded-lg border border-radar-border mt-1.5 cursor-pointer">`
+                    : '';
+
                 const popupHTML = `
                     <div class="min-w-[180px] space-y-1.5">
                         <div class="text-xs font-extrabold text-radar-green leading-snug">${escapeHTML(r.car || r.grail)}</div>
                         <div class="text-[11px] text-white font-semibold"><i class="fas fa-store text-radar-green mr-1"></i>${escapeHTML(r.store)} — ${escapeHTML(r.city || 'UK')}</div>
+                        ${photoThumbHTML}
                         <div class="text-[10px] text-slate-400">Spotted by @${escapeHTML(r.user || 'Hunter')} • ${formatTimeAgo(r.timestamp)}</div>
                         <div class="pt-1 text-[9px] font-mono text-radar-green/80 uppercase tracking-wider">● Privacy Fuzzed Pin</div>
                     </div>
@@ -1843,6 +1979,9 @@
                 const founderBadge = r.isFounder
                     ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[9px] font-extrabold uppercase tracking-wider">👑 Founder${r.founderNumber ? ' #' + r.founderNumber : ''}</span>`
                     : '';
+                const photoHTML = r.photo
+                    ? `<img src="${escapeHTML(r.photo)}" alt="${escapeHTML(carTitle)}" onclick="openPhotoLightbox('${escapeHTML(r.photo)}')" class="max-h-64 w-full object-cover rounded-xl border border-radar-border cursor-pointer hover:border-radar-green/60 transition">`
+                    : '';
 
                 return `
                     <article class="bg-radar-card border border-radar-border rounded-2xl p-4 shadow-lg space-y-2.5">
@@ -1864,6 +2003,7 @@
                         </div>
 
                         ${notesText ? `<p class="text-xs text-slate-300 leading-relaxed">${escapeHTML(notesText)}</p>` : ''}
+                        ${photoHTML}
 
                         <div class="pt-2 border-t border-radar-border/80 flex items-center justify-between gap-2 flex-wrap">
                             <div class="flex items-center gap-1.5 flex-wrap min-w-0">
@@ -1886,7 +2026,7 @@
         }
 
         // ============================================================
-        // 8. VIDEOS TAB: CREATORS-ONLY HUB (3 CREATORS)
+        // 8. VIDEOS TAB: CREATORS-ONLY HUB (4 CREATORS)
         // ============================================================
         function extractYouTubeId(url) {
             if (!url) return null;
@@ -2040,6 +2180,7 @@
 
         window.openReportModal = function() {
             pendingFuzzedGPS = null;
+            clearPendingPhoto();
             document.getElementById('gps-status-text').textContent = 'Optional — uses city center if off';
             const modal = document.getElementById('report-modal');
             modal.classList.remove('hidden');
@@ -2096,6 +2237,7 @@
                 store,
                 city,
                 notes,
+                photo: pendingPhotoDataUrl || null,
                 user: currentProfile.handle || 'UK_Hunter',
                 uid: currentUser ? currentUser.uid : currentProfile.uid,
                 isFounder: currentProfile.isFounder,
@@ -2128,6 +2270,7 @@
             document.getElementById('report-form').reset();
             document.getElementById('custom-store-wrap').classList.add('hidden');
             pendingFuzzedGPS = null;
+            clearPendingPhoto();
             closeReportModal();
             showToast("📡 Stock intel transmitted to UK Radar!");
         });
