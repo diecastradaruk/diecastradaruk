@@ -226,6 +226,7 @@
                 <!-- Widened Sign In / Handle Pill -->
                 <button id="auth-pill-btn" type="button" onclick="handleAuthPillClick()" class="bg-radar-green/15 text-radar-green border border-radar-green/40 px-2.5 py-1.5 rounded-full text-[10px] font-extrabold tracking-wider hover:bg-radar-green/25 transition flex items-center gap-1 max-w-[125px]">
                     <span id="auth-pill-dot" class="hidden w-1.5 h-1.5 rounded-full bg-radar-green shrink-0"></span>
+                    <span id="auth-pill-admin" class="hidden text-[10px] shrink-0" title="Founder Admin">🛡️</span>
                     <span id="auth-pill-text" class="truncate">SIGN IN</span>
                 </button>
             </div>
@@ -275,6 +276,29 @@
                     </span>
                 </div>
             </a>
+
+            <!-- Card 3: Smart Platform-Aware Install App Banner (Auto-Hidden if Installed or Dismissed) -->
+            <div id="install-app-banner" class="hidden w-full bg-radar-card border border-radar-green/50 rounded-2xl p-3 shadow-[0_0_18px_rgba(34,197,94,0.12)]">
+                <div class="flex items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-radar-green/15 border border-radar-green/40 text-radar-neon flex items-center justify-center shrink-0">
+                            <i class="fas fa-download text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-extrabold text-white leading-tight truncate">Install Diecast Radar UK</div>
+                            <div id="install-banner-sub" class="text-[10px] text-slate-300 truncate mt-0.5">1-tap install for instant access</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="handleInstallAppClick()" class="bg-radar-green hover:bg-green-400 active:scale-95 text-black px-3 py-2 rounded-xl font-black text-[10px] uppercase tracking-wider shadow-[0_0_12px_rgba(34,197,94,0.35)] transition">
+                            INSTALL
+                        </button>
+                        <button type="button" onclick="dismissInstallBanner()" title="Dismiss install banner" class="w-7 h-7 rounded-lg bg-black/50 hover:bg-black border border-radar-border text-slate-400 hover:text-white flex items-center justify-center text-xs transition">
+                            ✕
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- ====================================== -->
@@ -903,6 +927,25 @@
                 <p class="text-[10px] text-slate-400 leading-snug">First 50 UK collectors get Trade Pass <strong class="text-amber-300">Free For Life</strong>. After 50 spots are claimed, Trade Pass is <strong class="text-amber-300">£1.49/mo</strong>.</p>
             </div>
 
+            <!-- 🛡️ FOUNDER ADMIN PANEL (Visible ONLY to Founder Admin) -->
+            <div id="garage-admin-panel" class="hidden bg-gradient-to-br from-red-950/60 via-black/80 to-amber-950/40 border border-red-500/50 rounded-xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="text-xs font-black text-white flex items-center gap-1.5 uppercase tracking-wider">
+                        <span>🛡️</span><span>Founder Admin</span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full bg-red-500/20 border border-red-400/60 text-amber-300 text-[9px] font-black uppercase tracking-wider">
+                        FOUNDER ADMIN ACTIVE
+                    </span>
+                </div>
+                <p class="text-[10px] text-slate-300 leading-snug">
+                    You can delete any post or ban spam accounts directly from the Feed. Manage banned hunters below:
+                </p>
+                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono pt-1">
+                    Banned Accounts (<span id="admin-banned-count">0</span>)
+                </div>
+                <div id="admin-banned-list" class="space-y-1.5"></div>
+            </div>
+
             <!-- Audio Settings + Test Sonar Ping -->
             <div class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2.5">
                 <div class="flex items-center justify-between">
@@ -921,6 +964,11 @@
                     📡 Test Ping
                 </button>
             </div>
+
+            <!-- Permanent Install App Button (Hidden only if already in standalone mode) -->
+            <button id="garage-install-btn" type="button" onclick="closeGarageModal(); handleInstallAppClick();" class="w-full py-2.5 rounded-xl bg-radar-green/15 hover:bg-radar-green hover:text-black border border-radar-green/50 text-radar-green font-extrabold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2">
+                <span>📲</span><span>Install App</span>
+            </button>
 
             <!-- Sign Out / Status Button -->
             <button id="garage-auth-btn" type="button" onclick="handleGarageAuthAction()" class="w-full py-2.5 rounded-xl bg-red-950/60 hover:bg-red-900/70 border border-red-800/60 text-red-300 font-bold text-xs uppercase tracking-wider transition">
@@ -974,6 +1022,70 @@
     </div>
 
     <!-- ========================================== -->
+    <!-- 8C. SMART INSTALL INSTRUCTIONS MODAL       -->
+    <!-- ========================================== -->
+    <div id="install-modal" onclick="closeInstallModal()" class="fixed inset-0 bg-black/90 z-[130] hidden items-center justify-center backdrop-blur-sm p-4">
+        <div onclick="event.stopPropagation()" class="bg-radar-card w-full max-w-md rounded-2xl border border-radar-green/50 p-5 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-radar-border pb-3">
+                <h2 id="install-modal-title" class="text-base font-extrabold text-white uppercase tracking-wider flex items-center gap-2">
+                    <span>📲</span><span>Install Diecast Radar UK</span>
+                </h2>
+                <button type="button" onclick="closeInstallModal()" class="text-slate-400 hover:text-white bg-black/60 border border-radar-border rounded-full w-8 h-8 flex items-center justify-center transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Dynamic iOS / Android Fallback Steps -->
+            <div id="install-modal-body" class="space-y-3 text-xs text-slate-200 leading-relaxed"></div>
+
+            <button type="button" onclick="closeInstallModal()" class="w-full py-2.5 rounded-xl bg-radar-green hover:bg-green-400 text-black font-extrabold text-xs uppercase tracking-wider transition shadow-[0_0_14px_rgba(34,197,94,0.3)]">
+                Got It
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 8D. CUSTOM CONFIRMATION MODAL (NO confirm())-->
+    <!-- ========================================== -->
+    <div id="confirm-action-modal" onclick="closeConfirmModal()" class="fixed inset-0 bg-black/90 z-[230] hidden items-center justify-center backdrop-blur-sm p-4">
+        <div onclick="event.stopPropagation()" class="bg-radar-card w-full max-w-sm rounded-2xl border border-red-500/50 p-5 shadow-2xl space-y-4">
+            <div class="flex items-center gap-2.5 border-b border-radar-border pb-3">
+                <span id="confirm-modal-icon" class="text-lg">⚠️</span>
+                <h2 id="confirm-modal-title" class="text-sm font-extrabold text-white uppercase tracking-wider">Confirm Action</h2>
+            </div>
+            <p id="confirm-modal-msg" class="text-xs text-slate-300 leading-relaxed"></p>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" onclick="closeConfirmModal()" class="py-2.5 rounded-xl bg-black border border-radar-border text-slate-300 hover:bg-slate-800 font-bold text-xs uppercase tracking-wider transition">
+                    Cancel
+                </button>
+                <button id="confirm-modal-ok-btn" type="button" class="py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-xs uppercase tracking-wider transition shadow-[0_0_14px_rgba(239,68,68,0.35)]">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 8E. ACCOUNT SUSPENDED / BANNED MODAL       -->
+    <!-- ========================================== -->
+    <div id="banned-modal" class="fixed inset-0 bg-black/95 z-[240] hidden items-center justify-center backdrop-blur-md p-4">
+        <div class="bg-radar-card w-full max-w-sm rounded-2xl border border-red-500/60 p-5 shadow-2xl space-y-4 text-center">
+            <div class="w-14 h-14 mx-auto rounded-full bg-red-500/15 border border-red-500/50 text-red-400 flex items-center justify-center text-2xl">
+                🚫
+            </div>
+            <div class="space-y-1.5">
+                <h2 class="text-base font-black text-red-400 uppercase tracking-wider">Account Suspended</h2>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    This account has been suspended by the <strong>Diecast Radar UK</strong> host for violating community guidelines. You have been signed out.
+                </p>
+            </div>
+            <button type="button" onclick="closeBannedModal()" class="w-full py-2.5 rounded-xl bg-red-950/80 hover:bg-red-900 border border-red-700/60 text-red-200 font-extrabold text-xs uppercase tracking-wider transition">
+                Understood
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
     <!-- 9. FIREBASE V10, SHOPS.JSON, LEAFLET & JS  -->
     <!-- ========================================== -->
     <script type="module">
@@ -987,6 +1099,8 @@
   appId: "1:918192680035:web:d11555276d973b993b5c56",
   measurementId: "G-T05Y2L42L5"
         };
+
+        const ADMIN_EMAILS = ["YOUR_ADMIN_EMAIL@example.com"]; // 👈 PASTE YOUR FIREBASE LOGIN EMAIL HERE
 
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import {
@@ -1280,7 +1394,7 @@
         syncSoundUI();
 
         // ============================================================
-        // 2. APP STATE & DEMO DATA
+        // 2. APP STATE, ADMIN HELPERS & DEMO DATA
         // ============================================================
         let activeTab = 'feed';
         let activeFeedStore = 'All';
@@ -1291,19 +1405,45 @@
         let pendingPhotoDataUrl = null;
 
         let currentUser = null;
+        let userProfileUnsub = null;
         let currentProfile = {
             uid: 'demo-user-1',
             handle: 'Any_Deloreans',
             isFounder: false,
             isSubscriber: false,
+            isAdmin: false,
+            banned: false,
             founderNumber: null,
             acceptDMs: true,
             blockedUsers: [],
             spotsCount: 1
         };
 
+        // List of banned accounts: [{ uid, handle, bannedAt }]
+        let bannedUsersList = [];
+
         function isUserVIP() {
             return Boolean(currentProfile.isFounder || currentProfile.isSubscriber);
+        }
+
+        function isAdminUser() {
+            if (isDemoMode) {
+                return currentProfile.handle === 'Any_Deloreans';
+            }
+            if (!currentUser) return false;
+            const userEmail = (currentUser.email || '').toLowerCase();
+            const inAdminEmails = ADMIN_EMAILS.map(e => e.toLowerCase()).includes(userEmail);
+            return Boolean(inAdminEmails || currentProfile.isAdmin === true);
+        }
+
+        function isPostFromBannedUser(report) {
+            if (!report || bannedUsersList.length === 0) return false;
+            const rUid = report.uid || '';
+            const rHandle = (report.user || '').toLowerCase();
+            return bannedUsersList.some(b =>
+                (b.uid && rUid && b.uid === rUid) ||
+                (b.handle && rHandle && b.handle.toLowerCase() === rHandle)
+            );
         }
 
         let foundersClaimed = 3;
@@ -1335,6 +1475,328 @@
         let map = null;
         let mapMarkers = [];
         let toastTimer = null;
+        let deferredInstallPrompt = null;
+
+        // ============================================================
+        // CUSTOM CONFIRMATION & BANNED MODALS (NO window.confirm())
+        // ============================================================
+        let pendingConfirmCallback = null;
+
+        function openConfirmModal({ title, message, confirmLabel = 'Confirm', icon = '⚠️', onConfirm }) {
+            document.getElementById('confirm-modal-icon').textContent = icon;
+            document.getElementById('confirm-modal-title').textContent = title;
+            document.getElementById('confirm-modal-msg').textContent = message;
+            const okBtn = document.getElementById('confirm-modal-ok-btn');
+            okBtn.textContent = confirmLabel;
+            pendingConfirmCallback = onConfirm;
+            const modal = document.getElementById('confirm-action-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        window.closeConfirmModal = function() {
+            pendingConfirmCallback = null;
+            const modal = document.getElementById('confirm-action-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        };
+
+        document.getElementById('confirm-modal-ok-btn').addEventListener('click', async () => {
+            const cb = pendingConfirmCallback;
+            closeConfirmModal();
+            if (typeof cb === 'function') {
+                await cb();
+            }
+        });
+
+        window.openBannedModal = function() {
+            const modal = document.getElementById('banned-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        };
+
+        window.closeBannedModal = function() {
+            const modal = document.getElementById('banned-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        };
+
+        // ============================================================
+        // FOUNDER ADMIN: BAN / UNBAN & ADMIN PANEL RENDERING
+        // ============================================================
+        window.banUser = function(targetUid, targetHandle) {
+            if (!isAdminUser()) {
+                showToast("Founder Admin permission required.", true);
+                return;
+            }
+            const cleanHandle = targetHandle || 'Hunter';
+            const cleanUid = targetUid || ('handle-' + cleanHandle.toLowerCase());
+
+            openConfirmModal({
+                icon: '🔨',
+                title: `Ban @${cleanHandle}?`,
+                message: `Ban @${cleanHandle} and remove their posts from Diecast Radar UK? You can unban them later from My Garage.`,
+                confirmLabel: 'Ban User',
+                onConfirm: async () => {
+                    if (!isDemoMode && db) {
+                        try {
+                            await setDoc(doc(db, 'users', cleanUid), {
+                                banned: true,
+                                handle: cleanHandle,
+                                bannedAt: serverTimestamp(),
+                                bannedBy: currentProfile.handle || 'Founder'
+                            }, { merge: true });
+
+                            await setDoc(doc(db, 'bannedUsers', cleanUid), {
+                                uid: cleanUid,
+                                handle: cleanHandle,
+                                bannedAt: serverTimestamp(),
+                                bannedBy: currentProfile.handle || 'Founder'
+                            }, { merge: true });
+
+                            const matchingReports = allReports.filter(r =>
+                                (r.uid && r.uid === cleanUid) ||
+                                (r.user && r.user.toLowerCase() === cleanHandle.toLowerCase())
+                            );
+                            await Promise.all(matchingReports.map(r => deleteDoc(doc(db, 'reports', r.id)).catch(() => {})));
+                        } catch (err) {
+                            console.error("Ban failed:", err);
+                            showToast("Could not ban user in Firebase. Check Firestore rules.", true);
+                            return;
+                        }
+                    } else {
+                        if (!bannedUsersList.some(b => b.uid === cleanUid)) {
+                            bannedUsersList.unshift({ uid: cleanUid, handle: cleanHandle, bannedAt: new Date() });
+                        }
+                        allReports = allReports.filter(r =>
+                            r.uid !== cleanUid && (r.user || '').toLowerCase() !== cleanHandle.toLowerCase()
+                        );
+                    }
+
+                    renderFeed();
+                    if (map) renderMapMarkers();
+                    renderAdminBannedList();
+                    showToast(`🔨 Banned @${cleanHandle} and removed their posts.`);
+                }
+            });
+        };
+
+        window.unbanUser = async function(targetUid, targetHandle) {
+            if (!isAdminUser()) return;
+            const cleanHandle = targetHandle || 'Hunter';
+
+            if (!isDemoMode && db) {
+                try {
+                    await setDoc(doc(db, 'users', targetUid), { banned: false }, { merge: true });
+                    await deleteDoc(doc(db, 'bannedUsers', targetUid));
+                } catch (err) {
+                    console.error("Unban failed:", err);
+                    showToast("Could not unban user in Firebase.", true);
+                    return;
+                }
+            } else {
+                bannedUsersList = bannedUsersList.filter(b => b.uid !== targetUid);
+            }
+
+            renderAdminBannedList();
+            renderFeed();
+            if (map) renderMapMarkers();
+            showToast(`✅ Unbanned @${cleanHandle}.`);
+        };
+
+        function renderAdminBannedList() {
+            const panel = document.getElementById('garage-admin-panel');
+            const countEl = document.getElementById('admin-banned-count');
+            const listEl = document.getElementById('admin-banned-list');
+            if (!panel || !countEl || !listEl) return;
+
+            const adminActive = isAdminUser();
+            panel.classList.toggle('hidden', !adminActive);
+            if (!adminActive) return;
+
+            countEl.textContent = bannedUsersList.length;
+
+            if (bannedUsersList.length === 0) {
+                listEl.innerHTML = `<p class="text-[11px] text-slate-500 font-mono">No banned accounts.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = bannedUsersList.map(b => `
+                <div class="flex items-center justify-between gap-2 bg-black/70 border border-red-900/50 rounded-lg px-2.5 py-2">
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold text-white truncate">@${escapeHTML(b.handle || 'Hunter')}</div>
+                        <div class="text-[9px] text-slate-500 font-mono truncate">${escapeHTML(b.uid)}</div>
+                    </div>
+                    <button type="button" onclick="unbanUser('${escapeHTML(b.uid)}', '${escapeHTML(b.handle || 'Hunter')}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-radar-green/15 hover:bg-radar-green hover:text-black border border-radar-green/50 text-radar-green text-[10px] font-extrabold uppercase tracking-wider transition">
+                        Unban
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // ============================================================
+        // SMART PLATFORM-AWARE PWA INSTALL LOGIC
+        // ============================================================
+        function isStandaloneMode() {
+            return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        }
+
+        function isIOSDevice() {
+            const ua = window.navigator.userAgent || '';
+            const isIOSUA = /iPhone|iPad|iPod/i.test(ua);
+            const isIPadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+            return isIOSUA || isIPadOS;
+        }
+
+        function hideAllInstallUI() {
+            const banner = document.getElementById('install-app-banner');
+            const garageBtn = document.getElementById('garage-install-btn');
+            if (banner) banner.classList.add('hidden');
+            if (garageBtn) garageBtn.classList.add('hidden');
+        }
+
+        function initSmartInstall() {
+            const banner = document.getElementById('install-app-banner');
+            const subEl = document.getElementById('install-banner-sub');
+            const garageBtn = document.getElementById('garage-install-btn');
+
+            if (isStandaloneMode()) {
+                hideAllInstallUI();
+                return;
+            }
+
+            if (garageBtn) garageBtn.classList.remove('hidden');
+
+            if (subEl) {
+                subEl.textContent = isIOSDevice()
+                    ? 'Add to iPhone Home Screen'
+                    : '1-tap install for instant access';
+            }
+
+            const dismissed = sessionStorage.getItem('dr_install_banner_dismissed') === 'true';
+            if (banner && !dismissed) {
+                banner.classList.remove('hidden');
+            }
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                if (subEl) subEl.textContent = '1-Tap Android / Chrome Install';
+                if (banner && sessionStorage.getItem('dr_install_banner_dismissed') !== 'true') {
+                    banner.classList.remove('hidden');
+                }
+            });
+
+            window.addEventListener('appinstalled', () => {
+                deferredInstallPrompt = null;
+                hideAllInstallUI();
+                showToast('📲 Diecast Radar UK installed to your Home Screen!');
+            });
+        }
+
+        window.dismissInstallBanner = function() {
+            sessionStorage.setItem('dr_install_banner_dismissed', 'true');
+            const banner = document.getElementById('install-app-banner');
+            if (banner) banner.classList.add('hidden');
+        };
+
+        window.openInstallModal = function(mode = 'ios') {
+            const modal = document.getElementById('install-modal');
+            const titleEl = document.getElementById('install-modal-title');
+            const bodyEl = document.getElementById('install-modal-body');
+
+            if (mode === 'ios') {
+                titleEl.innerHTML = `<span>🍎</span><span>Install on iPhone / iPad</span>`;
+                bodyEl.innerHTML = `
+                    <div class="bg-black/55 border border-radar-border rounded-xl p-3 space-y-2.5">
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-radar-green/20 border border-radar-green/50 text-radar-neon text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <p>Open this page in <strong>Safari</strong> (if you are in Chrome or an in-app browser, copy the link and paste it into Safari).</p>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-radar-green/20 border border-radar-green/50 text-radar-neon text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <p class="flex items-center flex-wrap gap-1">
+                                <span>Tap the <strong>Share</strong> icon at the bottom of Safari:</span>
+                                <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-radar-elevated border border-radar-green/40 text-radar-neon align-middle">
+                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 3v12"/>
+                                        <path d="M7 8l5-5 5 5"/>
+                                        <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>
+                                    </svg>
+                                </span>
+                            </p>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-radar-green/20 border border-radar-green/50 text-radar-neon text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <p>Scroll down and tap <strong>Add to Home Screen</strong>.</p>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-radar-green/20 border border-radar-green/50 text-radar-neon text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">4</span>
+                            <p>Tap <strong>Add</strong> in the top-right corner to launch Diecast Radar UK full-screen.</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                titleEl.innerHTML = `<span>📲</span><span>Install Diecast Radar UK</span>`;
+                bodyEl.innerHTML = `
+                    <div class="bg-black/55 border border-radar-border rounded-xl p-3 space-y-2.5">
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-radar-green/20 border border-radar-green/50 text-radar-neon text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <p>Tap your browser menu icon <strong>⋮</strong> in the top-right corner.</p>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-radar-green/20 border border-radar-green/50 text-radar-neon text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <p>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-radar-green/20 border border-radar-green/50 text-radar-neon text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <p>Confirm to add the Diecast Radar UK icon straight to your Home Screen.</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeInstallModal = function() {
+            const modal = document.getElementById('install-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        };
+
+        window.handleInstallAppClick = async function() {
+            if (deferredInstallPrompt) {
+                try {
+                    deferredInstallPrompt.prompt();
+                    const { outcome } = await deferredInstallPrompt.userChoice;
+                    if (outcome === 'accepted') {
+                        deferredInstallPrompt = null;
+                        hideAllInstallUI();
+                        showToast('📲 Diecast Radar UK installed to your Home Screen!');
+                    }
+                } catch (err) {
+                    console.warn('Install prompt skipped:', err);
+                    openInstallModal('fallback');
+                }
+                return;
+            }
+
+            if (isIOSDevice()) {
+                openInstallModal('ios');
+            } else {
+                openInstallModal('fallback');
+            }
+        };
 
         const DEMO_REPORTS = [
             {
@@ -1666,6 +2128,8 @@
             closeGarageModal();
             closeSignInModal();
             closePhotoLightbox();
+            closeInstallModal();
+            closeConfirmModal();
 
             const searchInput = document.getElementById('search-input');
             if (searchInput) searchInput.value = '';
@@ -1966,7 +2430,7 @@
         function updateGarageSavedFinds() {
             const box = document.getElementById('garage-saved-finds');
             if (!box) return;
-            const saved = allReports.filter(r => savedFindIds.includes(r.id));
+            const saved = allReports.filter(r => savedFindIds.includes(r.id) && !isPostFromBannedUser(r));
             if (saved.length === 0) {
                 box.innerHTML = `<span class="text-[11px] text-slate-500">No saved finds yet — tap ⭐ on any Feed sighting.</span>`;
                 return;
@@ -2056,6 +2520,7 @@
 
             let count = 0;
             allReports.forEach(r => {
+                if (isPostFromBannedUser(r)) return;
                 const lat = r.location?.lat ?? r.lat;
                 const lng = r.location?.lng ?? r.lng;
                 if (!lat || !lng) return;
@@ -2161,25 +2626,34 @@
             if (rep.confirmed) showToast("✅ Stock confirmed!");
         };
 
-        window.deleteReport = async function(reportId) {
-            if (!isDemoMode && db) {
-                try {
-                    await deleteDoc(doc(db, 'reports', reportId));
-                    showToast("🗑️ Stock report deleted.");
-                } catch (err) {
-                    showToast("Could not delete report.", true);
+        window.deleteReport = function(reportId) {
+            openConfirmModal({
+                icon: '🗑️',
+                title: 'Delete Stock Report?',
+                message: 'Remove this stock find from the Live UK Feed and Radar Map?',
+                confirmLabel: 'Delete',
+                onConfirm: async () => {
+                    if (!isDemoMode && db) {
+                        try {
+                            await deleteDoc(doc(db, 'reports', reportId));
+                            showToast("🗑️ Stock report deleted.");
+                        } catch (err) {
+                            showToast("Could not delete report.", true);
+                        }
+                    } else {
+                        allReports = allReports.filter(r => r.id !== reportId);
+                        renderFeed();
+                        if (map) renderMapMarkers();
+                        showToast("🗑️ Stock report deleted.");
+                    }
                 }
-            } else {
-                allReports = allReports.filter(r => r.id !== reportId);
-                renderFeed();
-                if (map) renderMapMarkers();
-                showToast("🗑️ Stock report deleted.");
-            }
+            });
         };
 
         function renderFeed() {
             const q = searchInput.value.trim().toLowerCase();
             const filtered = allReports.filter(r => {
+                if (isPostFromBannedUser(r)) return false;
                 if (activeFeedStore !== 'All' && !(r.store || '').toLowerCase().includes(activeFeedStore.toLowerCase())) {
                     return false;
                 }
@@ -2208,11 +2682,14 @@
             }
 
             const myUid = currentUser ? currentUser.uid : currentProfile.uid;
+            const adminActive = isAdminUser();
 
             list.innerHTML = filtered.map(r => {
                 const carTitle = r.car || r.grail || 'Unknown Diecast';
                 const notesText = r.notes || r.details || '';
                 const isOwner = (r.uid && r.uid === myUid) || (r.user && r.user === currentProfile.handle);
+                const canDelete = isOwner || adminActive;
+                const canBan = adminActive && !isOwner;
                 const isSaved = savedFindIds.includes(r.id);
                 const founderBadge = r.isFounder
                     ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[9px] font-extrabold uppercase tracking-wider">👑 Founder${r.founderNumber ? ' #' + r.founderNumber : ''}</span>`
@@ -2262,7 +2739,8 @@
                                 <button type="button" onclick="confirmStockReport('${escapeHTML(r.id)}')" class="px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1 ${r.confirmed ? 'bg-radar-green text-black border border-radar-green' : 'bg-black/60 border border-radar-border text-slate-300 hover:border-radar-green/50'}">
                                     <span>✓</span><span>Confirm (${r.confirmations || 0})</span>
                                 </button>
-                                ${isOwner ? `<button type="button" onclick="deleteReport('${escapeHTML(r.id)}')" class="px-2.5 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/70 border border-red-800/50 text-red-400 text-[10px] font-bold transition" title="Delete post"><i class="fas fa-trash-alt"></i></button>` : ''}
+                                ${canDelete ? `<button type="button" onclick="deleteReport('${escapeHTML(r.id)}')" class="px-2.5 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/70 border border-red-800/50 text-red-400 text-[10px] font-bold transition" title="Delete post"><i class="fas fa-trash-alt"></i></button>` : ''}
+                                ${canBan ? `<button type="button" onclick="banUser('${escapeHTML(r.uid || '')}', '${escapeHTML(r.user || 'Hunter')}')" class="px-2 py-1.5 rounded-lg bg-red-950/75 hover:bg-red-700 hover:text-white border border-red-500/50 text-red-300 text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1" title="Ban @${escapeHTML(r.user || 'Hunter')}">🔨 Ban</button>` : ''}
                                 <button type="button" onclick="startTradeDM('${escapeHTML(r.user || 'Hunter')}', '${escapeHTML(carTitle)}')" class="px-2.5 py-1.5 rounded-lg bg-black/60 hover:bg-radar-green hover:text-black border border-radar-green/40 text-radar-green text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1">
                                     💬 DM
                                 </button>
@@ -2429,6 +2907,10 @@
         };
 
         window.openReportModal = function() {
+            if (currentProfile.banned) {
+                openBannedModal();
+                return;
+            }
             pendingFuzzedGPS = null;
             clearPendingPhoto();
             document.getElementById('gps-status-text').textContent = 'Optional — uses city center if off';
@@ -2471,6 +2953,11 @@
 
         document.getElementById('report-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (currentProfile.banned) {
+                closeReportModal();
+                openBannedModal();
+                return;
+            }
             const car = document.getElementById('input-car').value.trim();
             const rarity = document.getElementById('input-rarity').value;
             const storeSelect = document.getElementById('input-store-select').value;
@@ -2537,6 +3024,10 @@
         }
 
         window.openInboxModal = function() {
+            if (currentProfile.banned) {
+                openBannedModal();
+                return;
+            }
             document.getElementById('accept-dms-toggle').checked = currentProfile.acceptDMs;
             const modal = document.getElementById('inbox-modal');
             modal.classList.remove('hidden');
@@ -2587,6 +3078,10 @@
         }
 
         window.startTradeDM = function(partnerHandle, carContext) {
+            if (currentProfile.banned) {
+                openBannedModal();
+                return;
+            }
             if (!currentProfile.acceptDMs) {
                 showToast("Enable 'Allow Trade DMs' in your Inbox first.", true);
                 return;
@@ -2656,6 +3151,11 @@
 
         document.getElementById('chat-send-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (currentProfile.banned) {
+                closeInboxModal();
+                openBannedModal();
+                return;
+            }
             const input = document.getElementById('chat-message-input');
             const text = input.value.trim();
             if (!text || !activeThreadId) return;
@@ -2734,11 +3234,17 @@
 
             updateGarageFollowedShops();
             updateGarageSavedFinds();
+            renderAdminBannedList();
 
             const pillText = document.getElementById('auth-pill-text');
             const pillDot = document.getElementById('auth-pill-dot');
+            const pillAdmin = document.getElementById('auth-pill-admin');
             const garageAuthBtn = document.getElementById('garage-auth-btn');
             const demoNote = document.getElementById('signin-demo-note');
+
+            if (pillAdmin) {
+                pillAdmin.classList.toggle('hidden', !isAdminUser());
+            }
 
             if (isDemoMode) {
                 pillText.textContent = currentProfile.handle || 'HUNTER';
@@ -2907,6 +3413,7 @@
             renderFunFact();
             renderCreatorVideosUI();
             loadShopsData(false);
+            initSmartInstall();
 
             if (isDemoMode) {
                 allReports = [...DEMO_REPORTS];
@@ -2924,18 +3431,64 @@
                 db = getFirestore(app);
 
                 onAuthStateChanged(auth, async (user) => {
+                    if (userProfileUnsub) {
+                        userProfileUnsub();
+                        userProfileUnsub = null;
+                    }
+
                     currentUser = user;
                     if (user) {
-                        const userSnap = await getDoc(doc(db, 'users', user.uid));
-                        if (userSnap.exists()) {
-                            currentProfile = { ...currentProfile, ...userSnap.data(), uid: user.uid };
-                        } else {
-                            currentProfile.uid = user.uid;
-                            currentProfile.handle = (user.email || 'Hunter').split('@')[0].slice(0, 18);
-                        }
+                        currentProfile.uid = user.uid;
+                        currentProfile.handle = (user.email || 'Hunter').split('@')[0].slice(0, 18);
+
+                        // Real-time listener on user profile for instant ban lockout & admin sync
+                        userProfileUnsub = onSnapshot(doc(db, 'users', user.uid), async (userSnap) => {
+                            if (userSnap.exists()) {
+                                const data = userSnap.data();
+                                currentProfile = { ...currentProfile, ...data, uid: user.uid };
+                                if (data.banned === true) {
+                                    await signOut(auth);
+                                    closeGarageModal();
+                                    closeReportModal();
+                                    closeInboxModal();
+                                    openBannedModal();
+                                    return;
+                                }
+                            }
+                            updateGarageUI();
+                            updateVIPTabUI();
+                            renderFeed();
+                            renderShops();
+                        }, (err) => {
+                            console.warn("User profile listener error:", err);
+                        });
+                    } else {
+                        currentProfile = {
+                            uid: 'guest',
+                            handle: 'Hunter',
+                            isFounder: false,
+                            isSubscriber: false,
+                            isAdmin: false,
+                            banned: false,
+                            founderNumber: null,
+                            acceptDMs: true,
+                            blockedUsers: [],
+                            spotsCount: 0
+                        };
+                        updateGarageUI();
+                        updateVIPTabUI();
+                        renderFeed();
                     }
-                    updateGarageUI();
+                });
+
+                // Real-time listener for bannedUsers collection
+                onSnapshot(collection(db, 'bannedUsers'), (snap) => {
+                    bannedUsersList = snap.docs.map(d => ({ uid: d.id, ...d.data() }));
+                    renderAdminBannedList();
                     renderFeed();
+                    if (map) renderMapMarkers();
+                }, (err) => {
+                    console.warn("bannedUsers listener skipped:", err);
                 });
 
                 onSnapshot(doc(db, 'meta', 'founding50'), (snap) => {
@@ -2943,12 +3496,16 @@
                         foundersClaimed = snap.data().claimed;
                         updateFoundersBanner();
                     }
+                }, (err) => {
+                    console.warn("founding50 listener skipped:", err);
                 });
 
                 onSnapshot(query(collection(db, 'reports'), orderBy('timestamp', 'desc'), limit(50)), (snap) => {
                     allReports = snap.docs.map(d => ({ id: d.id, ...d.data() }));
                     renderFeed();
                     if (map) renderMapMarkers();
+                }, (err) => {
+                    console.warn("reports listener skipped:", err);
                 });
 
                 dmThreads = [...DEMO_THREADS];
