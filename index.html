@@ -553,6 +553,14 @@
                 </div>
 
                 <div class="bg-radar-card border border-radar-border rounded-2xl p-3.5 flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-radar-green/15 border border-radar-green/40 flex items-center justify-center text-base shrink-0">🎯</div>
+                    <div class="space-y-0.5 min-w-0">
+                        <h4 class="text-xs font-extrabold text-white">5-Car Wanted Garage &amp; ISO Grail Tag</h4>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">Save up to 5 wanted castings in My Garage. Your #1 ISO Grail displays right after your @username on every post so UK hunters know what to trade you.</p>
+                    </div>
+                </div>
+
+                <div class="bg-radar-card border border-radar-border rounded-2xl p-3.5 flex items-start gap-3">
                     <div class="w-9 h-9 rounded-xl bg-radar-green/15 border border-radar-green/40 flex items-center justify-center text-base shrink-0">🇬🇧</div>
                     <div class="space-y-0.5 min-w-0">
                         <h4 class="text-xs font-extrabold text-white">Support UK Community Radar</h4>
@@ -596,6 +604,11 @@
                     </div>
                     <div class="grid grid-cols-12 items-center px-3.5 py-2.5 bg-amber-500/5">
                         <div class="col-span-8 text-white font-semibold">Verified Founder / VIP Crown Badge</div>
+                        <div class="col-span-2 text-center text-slate-600 font-bold">—</div>
+                        <div class="col-span-2 text-center text-amber-400 font-black">✓</div>
+                    </div>
+                    <div class="grid grid-cols-12 items-center px-3.5 py-2.5 bg-amber-500/5">
+                        <div class="col-span-8 text-white font-semibold">5-Car Wanted Garage &amp; #1 ISO Grail Tag</div>
                         <div class="col-span-2 text-center text-slate-600 font-bold">—</div>
                         <div class="col-span-2 text-center text-amber-400 font-black">✓</div>
                     </div>
@@ -664,6 +677,7 @@
                 <ul class="space-y-2 text-xs text-slate-200">
                     <li class="flex items-start gap-2"><i class="fas fa-check-circle text-radar-green mt-0.5"></i><span><strong>Verified Founder Badge</strong> next to your handle on every UK stock report.</span></li>
                     <li class="flex items-start gap-2"><i class="fas fa-check-circle text-radar-green mt-0.5"></i><span><strong>Unlimited Trade DMs</strong> with verified UK collectors.</span></li>
+                    <li class="flex items-start gap-2"><i class="fas fa-check-circle text-radar-green mt-0.5"></i><span><strong>5-Car Wanted Garage &amp; ISO Grail</strong> showing your #1 wanted car right after your username.</span></li>
                     <li class="flex items-start gap-2"><i class="fas fa-check-circle text-radar-green mt-0.5"></i><span><strong>Priority Shop Alerts</strong> as automated UK retailer scanners expand.</span></li>
                 </ul>
 
@@ -870,7 +884,7 @@
                 <div class="flex gap-2">
                     <div class="relative flex-1">
                         <span class="absolute left-3 top-1/2 -translate-y-1/2 text-radar-green font-bold text-sm">@</span>
-                        <input type="text" id="garage-handle-input" minlength="3" maxlength="20" placeholder="Any_Deloreans" class="w-full bg-black border border-radar-border rounded-lg py-2 pl-7 pr-3 text-white text-sm focus:border-radar-green outline-none">
+                        <input type="text" id="garage-handle-input" minlength="3" maxlength="20" placeholder="Enter your handle" class="w-full bg-black border border-radar-border rounded-lg py-2 pl-7 pr-3 text-white text-sm focus:border-radar-green outline-none">
                     </div>
                     <button type="submit" class="bg-radar-green text-black px-4 py-2 rounded-lg font-extrabold text-xs uppercase tracking-wider hover:bg-green-400 transition shrink-0">
                         Save
@@ -905,6 +919,40 @@
                     </button>
                 </div>
                 <div id="garage-followed-shops" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- 🎯 5-Car Wanted Garage & #1 ISO Grail (VIP / Founding 50 Only) -->
+            <div class="bg-black/60 border border-amber-500/40 rounded-xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="text-[10px] font-bold text-amber-300 uppercase tracking-wider font-mono flex items-center gap-1.5">
+                        <span>🎯 5-Car Wanted Garage</span>
+                    </div>
+                    <span id="wanted-garage-count" class="text-[10px] font-mono font-extrabold text-radar-green">0 / 5</span>
+                </div>
+
+                <!-- VIP Active Controls -->
+                <div id="wanted-garage-vip-body" class="hidden space-y-2.5">
+                    <p class="text-[10px] text-slate-400 leading-snug">
+                        Your <strong class="text-amber-300">#1 ISO Grail</strong> displays right after your @username on every post. Tap <strong class="text-white">★ Set #1 ISO</strong> to swap your top grail anytime.
+                    </p>
+                    <form id="wanted-car-form" class="flex gap-2">
+                        <input type="text" id="wanted-car-input" maxlength="60" placeholder="e.g. Hot Wheels Skyline R34 STH" class="flex-1 bg-black border border-radar-border rounded-lg py-2 px-3 text-white text-xs placeholder-slate-500 focus:border-amber-400 outline-none">
+                        <button type="submit" id="wanted-car-add-btn" class="bg-amber-400 hover:bg-amber-300 text-black px-3.5 py-2 rounded-lg font-extrabold text-[11px] uppercase tracking-wider transition shrink-0">
+                            + Add
+                        </button>
+                    </form>
+                    <div id="wanted-garage-list" class="space-y-1.5"></div>
+                </div>
+
+                <!-- Free User Locked Prompt -->
+                <div id="wanted-garage-locked-body" class="space-y-2">
+                    <p class="text-[11px] text-slate-300 leading-relaxed">
+                        🔒 Exclusive to <strong class="text-amber-300">Founding 50</strong> &amp; <strong class="text-amber-300">Trade Pass VIP</strong> members. Showcase up to 5 wanted cars and pin your <strong class="text-radar-neon">#1 ISO Grail</strong> next to your username.
+                    </p>
+                    <button type="button" onclick="closeGarageModal(); switchTab('vip');" class="w-full py-2 rounded-lg bg-amber-500/15 hover:bg-amber-400 hover:text-black border border-amber-500/50 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider transition">
+                        👑 Unlock in VIP Trade Pass
+                    </button>
+                </div>
             </div>
 
             <!-- Saved Finds Summary -->
@@ -1406,9 +1454,9 @@
 
         let currentUser = null;
         let userProfileUnsub = null;
-        let currentProfile = {
-            uid: 'demo-user-1',
-            handle: 'Any_Deloreans',
+        const GUEST_PROFILE = {
+            uid: null,
+            handle: '',
             isFounder: false,
             isSubscriber: false,
             isAdmin: false,
@@ -1416,14 +1464,22 @@
             founderNumber: null,
             acceptDMs: true,
             blockedUsers: [],
-            spotsCount: 1
+            spotsCount: 0,
+            wantedCars: []
         };
+        let currentProfile = { ...GUEST_PROFILE };
 
         // List of banned accounts: [{ uid, handle, bannedAt }]
         let bannedUsersList = [];
 
         function isUserVIP() {
-            return Boolean(currentProfile.isFounder || currentProfile.isSubscriber);
+            return Boolean(currentProfile.isFounder || currentProfile.isSubscriber || isAdminUser());
+        }
+
+        function getPrimaryISOGrail() {
+            if (!isUserVIP()) return '';
+            const list = Array.isArray(currentProfile.wantedCars) ? currentProfile.wantedCars : [];
+            return (list[0] || '').trim();
         }
 
         function isAdminUser() {
@@ -1810,6 +1866,7 @@
                 uid: 'demo-user-1',
                 isFounder: true,
                 founderNumber: 1,
+                isoGrail: 'Hot Wheels RLC DeLorean DMC-12',
                 confirmations: 4,
                 confirmed: false,
                 location: { lat: 53.4084, lng: -2.9916 },
@@ -1826,6 +1883,7 @@
                 uid: 'demo-user-2',
                 isFounder: true,
                 founderNumber: 2,
+                isoGrail: 'Hot Wheels Nissan Skyline R34 STH',
                 confirmations: 2,
                 confirmed: false,
                 location: { lat: 53.4808, lng: -2.2426 },
@@ -2555,7 +2613,16 @@
                             <span>— ${escapeHTML(r.city || 'UK')}</span>
                         </div>
                         ${photoThumbHTML}
-                        <div class="text-[10px] text-slate-400">Spotted by @${escapeHTML(r.user || 'Hunter')} • ${formatTimeAgo(r.timestamp)}</div>
+                        <div class="text-[10px] text-slate-400 flex items-center gap-1 flex-wrap">
+                            <span>Spotted by @${escapeHTML(r.user || 'Hunter')}</span>
+                            ${(() => {
+                                const myUid = currentUser ? currentUser.uid : currentProfile.uid;
+                                const isOwnPin = (Boolean(currentUser) || isDemoMode) && ((r.uid && r.uid === myUid) || (Boolean(currentProfile.handle) && r.user === currentProfile.handle));
+                                const iso = isOwnPin ? getPrimaryISOGrail() : (r.isoGrail || '');
+                                return iso ? `<span class="px-1.5 py-0.5 rounded bg-radar-green/15 border border-radar-green/40 text-radar-neon text-[9px] font-extrabold">🎯 ISO: ${escapeHTML(iso)}</span>` : '';
+                            })()}
+                            <span>• ${formatTimeAgo(r.timestamp)}</span>
+                        </div>
                         <div class="pt-1 text-[9px] font-mono text-radar-green/80 uppercase tracking-wider">● Privacy Fuzzed Pin</div>
                     </div>
                 `;
@@ -2664,7 +2731,8 @@
                     (r.store || '').toLowerCase().includes(q) ||
                     (r.city || '').toLowerCase().includes(q) ||
                     (r.notes || r.details || '').toLowerCase().includes(q) ||
-                    (r.user || '').toLowerCase().includes(q)
+                    (r.user || '').toLowerCase().includes(q) ||
+                    (r.isoGrail || '').toLowerCase().includes(q)
                 );
             });
 
@@ -2687,12 +2755,16 @@
             list.innerHTML = filtered.map(r => {
                 const carTitle = r.car || r.grail || 'Unknown Diecast';
                 const notesText = r.notes || r.details || '';
-                const isOwner = (r.uid && r.uid === myUid) || (r.user && r.user === currentProfile.handle);
+                const isOwner = (Boolean(currentUser) || isDemoMode) && ((r.uid && r.uid === myUid) || (Boolean(currentProfile.handle) && r.user === currentProfile.handle));
                 const canDelete = isOwner || adminActive;
                 const canBan = adminActive && !isOwner;
                 const isSaved = savedFindIds.includes(r.id);
                 const founderBadge = r.isFounder
                     ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[9px] font-extrabold uppercase tracking-wider">👑 Founder${r.founderNumber ? ' #' + r.founderNumber : ''}</span>`
+                    : '';
+                const resolvedIsoGrail = isOwner ? getPrimaryISOGrail() : (r.isoGrail || '');
+                const isoGrailBadge = resolvedIsoGrail
+                    ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-radar-green/15 border border-radar-green/45 text-radar-neon text-[9px] font-extrabold tracking-wide max-w-[185px] truncate" title="#1 ISO Grail: ${escapeHTML(resolvedIsoGrail)}"><span>🎯 ISO:</span><span class="truncate">${escapeHTML(resolvedIsoGrail)}</span></span>`
                     : '';
 
                 const nearestShopUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((r.store || 'Toy Shop') + ' near me')}`;
@@ -2730,6 +2802,7 @@
                         <div class="pt-2 border-t border-radar-border/80 flex items-center justify-between gap-2 flex-wrap">
                             <div class="flex items-center gap-1.5 flex-wrap min-w-0">
                                 <span class="text-[11px] font-bold text-slate-300 truncate">@${escapeHTML(r.user || 'Hunter')}</span>
+                                ${isoGrailBadge}
                                 ${founderBadge}
                             </div>
                             <div class="flex items-center gap-1.5 flex-wrap shrink-0">
@@ -2979,6 +3052,7 @@
                 uid: currentUser ? currentUser.uid : currentProfile.uid,
                 isFounder: currentProfile.isFounder,
                 founderNumber: currentProfile.founderNumber,
+                isoGrail: getPrimaryISOGrail() || null,
                 confirmations: 1,
                 confirmed: false,
                 location,
@@ -3232,6 +3306,7 @@
                 claimBtn.classList.remove('hidden');
             }
 
+            updateGarageWantedList();
             updateGarageFollowedShops();
             updateGarageSavedFinds();
             renderAdminBannedList();
@@ -3246,12 +3321,7 @@
                 pillAdmin.classList.toggle('hidden', !isAdminUser());
             }
 
-            if (isDemoMode) {
-                pillText.textContent = currentProfile.handle || 'HUNTER';
-                pillDot.classList.remove('hidden');
-                garageAuthBtn.textContent = 'Demo Mode Active';
-                if (demoNote) demoNote.classList.remove('hidden');
-            } else if (currentUser) {
+            if (currentUser) {
                 pillText.textContent = currentProfile.handle || 'HUNTER';
                 pillDot.classList.remove('hidden');
                 garageAuthBtn.textContent = 'Sign Out';
@@ -3259,10 +3329,151 @@
             } else {
                 pillText.textContent = 'SIGN IN';
                 pillDot.classList.add('hidden');
-                garageAuthBtn.textContent = 'Sign In / Create Account';
-                if (demoNote) demoNote.classList.add('hidden');
+                garageAuthBtn.textContent = isDemoMode ? 'Demo Mode Active' : 'Sign In / Create Account';
+                if (demoNote) demoNote.classList.toggle('hidden', !isDemoMode);
             }
         }
+
+        // ============================================================
+        // 5-CAR WANTED GARAGE & #1 ISO GRAIL MANAGEMENT
+        // ============================================================
+        async function persistWantedCars() {
+            const list = Array.isArray(currentProfile.wantedCars) ? currentProfile.wantedCars.slice(0, 5) : [];
+            currentProfile.wantedCars = list;
+            const primaryIso = getPrimaryISOGrail();
+
+            try {
+                localStorage.setItem('dr_wanted_cars', JSON.stringify(list));
+            } catch {}
+
+            // Update author's reports in local state so Feed & Radar reflect #1 ISO Grail immediately
+            const myUid = currentUser ? currentUser.uid : currentProfile.uid;
+            allReports.forEach(r => {
+                const matchesUser = (r.uid && r.uid === myUid) || (Boolean(currentProfile.handle) && r.user === currentProfile.handle);
+                if (matchesUser) {
+                    r.isoGrail = primaryIso || null;
+                }
+            });
+
+            if (!isDemoMode && db && currentUser) {
+                try {
+                    await setDoc(doc(db, 'users', currentUser.uid), {
+                        wantedCars: list,
+                        isoGrail: primaryIso || ''
+                    }, { merge: true });
+                } catch (err) {
+                    console.warn("Could not sync Wanted Garage to Firestore:", err);
+                }
+            }
+
+            updateGarageWantedList();
+            renderFeed();
+            if (map) renderMapMarkers();
+        }
+
+        function updateGarageWantedList() {
+            const countEl = document.getElementById('wanted-garage-count');
+            const vipBody = document.getElementById('wanted-garage-vip-body');
+            const lockedBody = document.getElementById('wanted-garage-locked-body');
+            const listEl = document.getElementById('wanted-garage-list');
+            const inputEl = document.getElementById('wanted-car-input');
+            const addBtn = document.getElementById('wanted-car-add-btn');
+            if (!countEl || !vipBody || !lockedBody || !listEl) return;
+
+            const vip = isUserVIP();
+            vipBody.classList.toggle('hidden', !vip);
+            lockedBody.classList.toggle('hidden', vip);
+
+            const cars = Array.isArray(currentProfile.wantedCars) ? currentProfile.wantedCars : [];
+            countEl.textContent = `${cars.length} / 5`;
+
+            if (!vip) return;
+
+            const isFull = cars.length >= 5;
+            if (inputEl) {
+                inputEl.disabled = isFull;
+                inputEl.placeholder = isFull ? 'Wanted Garage full (5 / 5 cars)' : 'e.g. Hot Wheels Skyline R34 STH';
+            }
+            if (addBtn) {
+                addBtn.disabled = isFull;
+                addBtn.classList.toggle('opacity-50', isFull);
+                addBtn.classList.toggle('cursor-not-allowed', isFull);
+            }
+
+            if (cars.length === 0) {
+                listEl.innerHTML = `<p class="text-[11px] text-slate-500 font-mono py-1">No wanted cars added yet. Add your #1 ISO Grail above!</p>`;
+                return;
+            }
+
+            listEl.innerHTML = cars.map((carName, idx) => {
+                const isFirst = idx === 0;
+                return `
+                    <div class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 border ${isFirst ? 'bg-amber-500/10 border-amber-400/60' : 'bg-radar-card border-radar-border'}">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-5 h-5 rounded-full text-[10px] font-black flex items-center justify-center shrink-0 ${isFirst ? 'bg-amber-400 text-black' : 'bg-black/70 border border-radar-border text-slate-400'}">
+                                ${idx + 1}
+                            </span>
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold text-white truncate">${escapeHTML(carName)}</div>
+                                ${isFirst ? `<div class="text-[9px] font-extrabold text-radar-neon uppercase tracking-wider">🎯 #1 ISO Grail (Shown after username)</div>` : ''}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            ${!isFirst ? `<button type="button" onclick="promoteWantedCarToISO(${idx})" title="Set as #1 ISO Grail" class="px-2 py-1 rounded bg-amber-500/15 hover:bg-amber-400 hover:text-black border border-amber-500/40 text-amber-300 text-[9px] font-extrabold uppercase tracking-wider transition">★ Set #1 ISO</button>` : ''}
+                            <button type="button" onclick="removeWantedCar(${idx})" title="Remove car" class="w-6 h-6 rounded bg-black/60 hover:bg-red-950 border border-radar-border hover:border-red-500/50 text-slate-400 hover:text-red-300 text-[10px] flex items-center justify-center transition">✕</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('wanted-car-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!isUserVIP()) {
+                showToast("👑 Unlock 5-Car Wanted Garage in VIP Trade Pass!", true);
+                return;
+            }
+            const input = document.getElementById('wanted-car-input');
+            const name = input.value.trim();
+            if (!name) return;
+
+            const list = Array.isArray(currentProfile.wantedCars) ? [...currentProfile.wantedCars] : [];
+            if (list.length >= 5) {
+                showToast("Your 5-Car Wanted Garage is full (5/5).", true);
+                return;
+            }
+            if (list.some(c => c.toLowerCase() === name.toLowerCase())) {
+                showToast("That car is already in your Wanted Garage.", true);
+                return;
+            }
+
+            list.push(name);
+            currentProfile.wantedCars = list;
+            input.value = '';
+            await persistWantedCars();
+            showToast(list.length === 1 ? `🎯 Set "${name}" as your #1 ISO Grail!` : `✅ Added "${name}" to Wanted Garage (${list.length}/5)!`);
+        });
+
+        window.promoteWantedCarToISO = async function(index) {
+            if (!isUserVIP()) return;
+            const list = Array.isArray(currentProfile.wantedCars) ? [...currentProfile.wantedCars] : [];
+            if (index <= 0 || index >= list.length) return;
+            const [picked] = list.splice(index, 1);
+            list.unshift(picked);
+            currentProfile.wantedCars = list;
+            await persistWantedCars();
+            showToast(`🎯 #1 ISO Grail updated to "${picked}"!`);
+        };
+
+        window.removeWantedCar = async function(index) {
+            if (!isUserVIP()) return;
+            const list = Array.isArray(currentProfile.wantedCars) ? [...currentProfile.wantedCars] : [];
+            if (index < 0 || index >= list.length) return;
+            const [removed] = list.splice(index, 1);
+            currentProfile.wantedCars = list;
+            await persistWantedCars();
+            showToast(`Removed "${removed}" from Wanted Garage.`);
+        };
 
         window.handleAuthPillClick = function() {
             if (!isDemoMode && !currentUser) {
@@ -3416,6 +3627,10 @@
             initSmartInstall();
 
             if (isDemoMode) {
+                try {
+                    const cachedWanted = JSON.parse(localStorage.getItem('dr_wanted_cars') || '[]');
+                    if (Array.isArray(cachedWanted)) currentProfile.wantedCars = cachedWanted.slice(0, 5);
+                } catch {}
                 allReports = [...DEMO_REPORTS];
                 dmThreads = [...DEMO_THREADS];
                 updateFoundersBanner();
@@ -3440,12 +3655,23 @@
                     if (user) {
                         currentProfile.uid = user.uid;
                         currentProfile.handle = (user.email || 'Hunter').split('@')[0].slice(0, 18);
+                        try {
+                            const cachedWanted = JSON.parse(localStorage.getItem('dr_wanted_cars') || '[]');
+                            if (Array.isArray(cachedWanted) && cachedWanted.length > 0 && (!currentProfile.wantedCars || currentProfile.wantedCars.length === 0)) {
+                                currentProfile.wantedCars = cachedWanted.slice(0, 5);
+                            }
+                        } catch {}
 
                         // Real-time listener on user profile for instant ban lockout & admin sync
                         userProfileUnsub = onSnapshot(doc(db, 'users', user.uid), async (userSnap) => {
                             if (userSnap.exists()) {
                                 const data = userSnap.data();
-                                currentProfile = { ...currentProfile, ...data, uid: user.uid };
+                                currentProfile = {
+                                    ...currentProfile,
+                                    ...data,
+                                    uid: user.uid,
+                                    wantedCars: Array.isArray(data.wantedCars) ? data.wantedCars.slice(0, 5) : (currentProfile.wantedCars || [])
+                                };
                                 if (data.banned === true) {
                                     await signOut(auth);
                                     closeGarageModal();
@@ -3463,18 +3689,7 @@
                             console.warn("User profile listener error:", err);
                         });
                     } else {
-                        currentProfile = {
-                            uid: 'guest',
-                            handle: 'Hunter',
-                            isFounder: false,
-                            isSubscriber: false,
-                            isAdmin: false,
-                            banned: false,
-                            founderNumber: null,
-                            acceptDMs: true,
-                            blockedUsers: [],
-                            spotsCount: 0
-                        };
+                        currentProfile = { ...GUEST_PROFILE };
                         updateGarageUI();
                         updateVIPTabUI();
                         renderFeed();
