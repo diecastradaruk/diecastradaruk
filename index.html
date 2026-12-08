@@ -870,7 +870,7 @@
                 <div class="flex gap-2">
                     <div class="relative flex-1">
                         <span class="absolute left-3 top-1/2 -translate-y-1/2 text-radar-green font-bold text-sm">@</span>
-                        <input type="text" id="garage-handle-input" minlength="3" maxlength="20" placeholder="Any_Deloreans" class="w-full bg-black border border-radar-border rounded-lg py-2 pl-7 pr-3 text-white text-sm focus:border-radar-green outline-none">
+                        <input type="text" id="garage-handle-input" minlength="3" maxlength="20" placeholder="Enter your handle" class="w-full bg-black border border-radar-border rounded-lg py-2 pl-7 pr-3 text-white text-sm focus:border-radar-green outline-none">
                     </div>
                     <button type="submit" class="bg-radar-green text-black px-4 py-2 rounded-lg font-extrabold text-xs uppercase tracking-wider hover:bg-green-400 transition shrink-0">
                         Save
@@ -1406,9 +1406,9 @@
 
         let currentUser = null;
         let userProfileUnsub = null;
-        let currentProfile = {
-            uid: 'demo-user-1',
-            handle: 'Any_Deloreans',
+        const GUEST_PROFILE = {
+            uid: null,
+            handle: '',
             isFounder: false,
             isSubscriber: false,
             isAdmin: false,
@@ -1416,8 +1416,9 @@
             founderNumber: null,
             acceptDMs: true,
             blockedUsers: [],
-            spotsCount: 1
+            spotsCount: 0
         };
+        let currentProfile = { ...GUEST_PROFILE };
 
         // List of banned accounts: [{ uid, handle, bannedAt }]
         let bannedUsersList = [];
@@ -2687,7 +2688,7 @@
             list.innerHTML = filtered.map(r => {
                 const carTitle = r.car || r.grail || 'Unknown Diecast';
                 const notesText = r.notes || r.details || '';
-                const isOwner = (r.uid && r.uid === myUid) || (r.user && r.user === currentProfile.handle);
+                const isOwner = (Boolean(currentUser) || isDemoMode) && ((r.uid && r.uid === myUid) || (Boolean(currentProfile.handle) && r.user === currentProfile.handle));
                 const canDelete = isOwner || adminActive;
                 const canBan = adminActive && !isOwner;
                 const isSaved = savedFindIds.includes(r.id);
@@ -3246,12 +3247,7 @@
                 pillAdmin.classList.toggle('hidden', !isAdminUser());
             }
 
-            if (isDemoMode) {
-                pillText.textContent = currentProfile.handle || 'HUNTER';
-                pillDot.classList.remove('hidden');
-                garageAuthBtn.textContent = 'Demo Mode Active';
-                if (demoNote) demoNote.classList.remove('hidden');
-            } else if (currentUser) {
+            if (currentUser) {
                 pillText.textContent = currentProfile.handle || 'HUNTER';
                 pillDot.classList.remove('hidden');
                 garageAuthBtn.textContent = 'Sign Out';
@@ -3259,8 +3255,8 @@
             } else {
                 pillText.textContent = 'SIGN IN';
                 pillDot.classList.add('hidden');
-                garageAuthBtn.textContent = 'Sign In / Create Account';
-                if (demoNote) demoNote.classList.add('hidden');
+                garageAuthBtn.textContent = isDemoMode ? 'Demo Mode Active' : 'Sign In / Create Account';
+                if (demoNote) demoNote.classList.toggle('hidden', !isDemoMode);
             }
         }
 
@@ -3463,18 +3459,7 @@
                             console.warn("User profile listener error:", err);
                         });
                     } else {
-                        currentProfile = {
-                            uid: 'guest',
-                            handle: 'Hunter',
-                            isFounder: false,
-                            isSubscriber: false,
-                            isAdmin: false,
-                            banned: false,
-                            founderNumber: null,
-                            acceptDMs: true,
-                            blockedUsers: [],
-                            spotsCount: 0
-                        };
+                        currentProfile = { ...GUEST_PROFILE };
                         updateGarageUI();
                         updateVIPTabUI();
                         renderFeed();
