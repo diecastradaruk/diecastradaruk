@@ -2502,7 +2502,22 @@
             renderShops();
         };
 
-        window.toggleFollowShop = function(shopId) {
+        async function persistFollowedShops() {
+            try {
+                localStorage.setItem('dr_followed_shops', JSON.stringify(followedShops));
+            } catch {}
+            if (!isDemoMode && db && currentUser) {
+                try {
+                    await setDoc(doc(db, 'users', currentUser.uid), {
+                        followedShops: [...followedShops]
+                    }, { merge: true });
+                } catch (err) {
+                    console.warn("Could not sync followedShops to Firestore:", err);
+                }
+            }
+        }
+
+        window.toggleFollowShop = async function(shopId) {
             const idx = followedShops.indexOf(shopId);
             const shop = allShops.find(s => s.id === shopId);
             if (idx >= 0) {
@@ -2512,9 +2527,9 @@
                 followedShops.push(shopId);
                 if (shop) showToast(`🔔 Following ${shop.name}!`);
             }
-            localStorage.setItem('dr_followed_shops', JSON.stringify(followedShops));
             renderShops();
             updateGarageFollowedShops();
+            await persistFollowedShops();
         };
 
         window.toggleShopDrops = function(shopId) {
@@ -2956,7 +2971,22 @@
             renderFeed();
         };
 
-        window.toggleSaveFind = function(reportId) {
+        async function persistSavedFinds() {
+            try {
+                localStorage.setItem('dr_saved_finds', JSON.stringify(savedFindIds));
+            } catch {}
+            if (!isDemoMode && db && currentUser) {
+                try {
+                    await setDoc(doc(db, 'users', currentUser.uid), {
+                        savedFindIds: [...savedFindIds]
+                    }, { merge: true });
+                } catch (err) {
+                    console.warn("Could not sync savedFindIds to Firestore:", err);
+                }
+            }
+        }
+
+        window.toggleSaveFind = async function(reportId) {
             const idx = savedFindIds.indexOf(reportId);
             if (idx >= 0) {
                 savedFindIds.splice(idx, 1);
@@ -2965,9 +2995,70 @@
                 savedFindIds.push(reportId);
                 showToast("⭐ Saved to My Garage!");
             }
-            localStorage.setItem('dr_saved_finds', JSON.stringify(savedFindIds));
             renderFeed();
             updateGarageSavedFinds();
+            await persistSavedFinds();
+        };
+
+        window.shareStockReport = async function(reportId) {
+            const rep = allReports.find(r => r.id === reportId);
+            if (!rep) return;
+
+            const carTitle = rep.car || rep.grail || 'Diecast Find';
+            const rarityLabel = rep.rarity || 'Mainline';
+            const storeLabel = rep.store || 'UK Shop';
+            const cityLabel = rep.city || 'UK';
+            const notesSnippet = (rep.notes || rep.details || '').trim();
+            const appUrl = (window.location.origin && window.location.origin !== 'null')
+                ? `${window.location.origin}${window.location.pathname}`
+                : window.location.href;
+
+            const lines = [
+                `📡 Diecast Radar UK Sighting!`,
+                `🚗 ${carTitle} (${rarityLabel})`,
+                `🏪 ${storeLabel} — ${cityLabel}`
+            ];
+            if (notesSnippet) {
+                lines.push(`📝 "${notesSnippet.slice(0, 90)}${notesSnippet.length > 90 ? '...' : ''}"`);
+            }
+            lines.push(`Live UK stock radar: ${appUrl}`);
+            const shareText = lines.join('\n');
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: `Diecast Radar UK: ${carTitle}`,
+                        text: shareText,
+                        url: appUrl
+                    });
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(shareText);
+                    showToast("📋 Sighting copied — ready to paste in WhatsApp or Facebook!");
+                    return;
+                }
+            } catch {}
+
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = shareText;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast("📋 Sighting copied — ready to paste in WhatsApp or Facebook!");
+            } catch {
+                showToast("Could not share sighting on this browser.", true);
+            }
         };
 
         window.confirmStockReport = async function(reportId) {
@@ -3304,6 +3395,9 @@
                                 </button>
                                 ${canDelete ? `<button type="button" onclick="deleteReport('${escapeHTML(r.id)}')" class="px-2.5 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/70 border border-red-800/50 text-red-400 text-[10px] font-bold transition" title="Delete post"><i class="fas fa-trash-alt"></i></button>` : ''}
                                 ${canBan ? `<button type="button" onclick="banUser('${escapeHTML(r.uid || '')}', '${escapeHTML(r.user || 'Hunter')}')" class="px-2 py-1.5 rounded-lg bg-red-950/75 hover:bg-red-700 hover:text-white border border-red-500/50 text-red-300 text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1" title="Ban @${escapeHTML(r.user || 'Hunter')}">🔨 Ban</button>` : ''}
+                                <button type="button" onclick="shareStockReport('${escapeHTML(r.id)}')" title="Share this sighting" class="px-2.5 py-1.5 rounded-lg bg-black/60 hover:bg-radar-elevated border border-radar-border hover:border-radar-green/50 text-slate-200 text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1">
+                                    <span>📤</span><span>Share</span>
+                                </button>
                                 <button type="button" onclick="startTradeDM('${escapeHTML(r.user || 'Hunter')}', '${escapeHTML(carTitle)}', '${escapeHTML(r.uid || '')}')" class="px-2.5 py-1.5 rounded-lg bg-black/60 hover:bg-radar-green hover:text-black border border-radar-green/40 text-radar-green text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1">
                                     💬 DM
                                 </button>
@@ -3566,6 +3660,16 @@
             }
 
             currentProfile.spotsCount = (currentProfile.spotsCount || 0) + 1;
+            if (!isDemoMode && db && currentUser) {
+                try {
+                    await setDoc(doc(db, 'users', currentUser.uid), {
+                        spotsCount: increment(1),
+                        handle: currentProfile.handle || 'UK_Hunter'
+                    }, { merge: true });
+                } catch (err) {
+                    console.warn("Could not sync spotsCount to Firestore:", err);
+                }
+            }
             updateGarageUI();
 
             document.getElementById('report-form').reset();
@@ -4483,17 +4587,36 @@
 
                         startRealtimeDMListeners();
 
-                        // Real-time listener on user profile for instant ban lockout & admin sync
+                        // Real-time listener on user profile for instant ban lockout, XP, saved finds & followed shops sync
                         userProfileUnsub = onSnapshot(doc(db, 'users', user.uid), async (userSnap) => {
                             if (userSnap.exists()) {
                                 const data = userSnap.data();
                                 const prevHandle = (currentProfile.handle || '').toLowerCase();
+                                const remoteFollowed = Array.isArray(data.followedShops) ? data.followedShops : null;
+                                const remoteSaved = Array.isArray(data.savedFindIds) ? data.savedFindIds : null;
+
                                 currentProfile = {
                                     ...currentProfile,
                                     ...data,
                                     uid: user.uid,
+                                    spotsCount: typeof data.spotsCount === 'number' ? data.spotsCount : (currentProfile.spotsCount || 0),
                                     wantedCars: Array.isArray(data.wantedCars) ? data.wantedCars.slice(0, 5) : (currentProfile.wantedCars || [])
                                 };
+
+                                if (remoteFollowed) {
+                                    followedShops = Array.from(new Set(remoteFollowed));
+                                    try { localStorage.setItem('dr_followed_shops', JSON.stringify(followedShops)); } catch {}
+                                } else if (followedShops.length > 0) {
+                                    persistFollowedShops();
+                                }
+
+                                if (remoteSaved) {
+                                    savedFindIds = Array.from(new Set(remoteSaved));
+                                    try { localStorage.setItem('dr_saved_finds', JSON.stringify(savedFindIds)); } catch {}
+                                } else if (savedFindIds.length > 0) {
+                                    persistSavedFinds();
+                                }
+
                                 if ((currentProfile.handle || '').toLowerCase() !== prevHandle) {
                                     startRealtimeDMListeners();
                                 } else {
@@ -4508,6 +4631,19 @@
                                     openBannedModal();
                                     return;
                                 }
+                            } else {
+                                // First sign-in: seed Firestore profile with any local followed shops, saved finds & wanted cars
+                                const seedPayload = {
+                                    handle: currentProfile.handle || 'Hunter',
+                                    spotsCount: currentProfile.spotsCount || 0,
+                                    followedShops: [...followedShops],
+                                    savedFindIds: [...savedFindIds]
+                                };
+                                if (Array.isArray(currentProfile.wantedCars) && currentProfile.wantedCars.length > 0) {
+                                    seedPayload.wantedCars = currentProfile.wantedCars.slice(0, 5);
+                                    seedPayload.isoGrail = currentProfile.wantedCars[0];
+                                }
+                                setDoc(doc(db, 'users', user.uid), seedPayload, { merge: true }).catch(() => {});
                             }
                             updateGarageUI();
                             updateVIPTabUI();
