@@ -349,9 +349,10 @@
                 </button>
             </div>
 
-            <!-- Feed Store Filter Pills -->
+            <!-- Feed Store & Wanted / ISO Filter Pills -->
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                 <button type="button" onclick="setFeedStoreFilter('All')" data-fstore="All" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-green text-black border border-radar-green transition">All Stores</button>
+                <button type="button" onclick="setFeedStoreFilter('WantedISO')" data-fstore="WantedISO" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-radar-card text-amber-300 border border-amber-500/45 hover:border-amber-400 transition">🎯 Wanted / ISO</button>
                 <button type="button" onclick="setFeedStoreFilter('Tesco')" data-fstore="Tesco" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Tesco</button>
                 <button type="button" onclick="setFeedStoreFilter('Asda')" data-fstore="Asda" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Asda</button>
                 <button type="button" onclick="setFeedStoreFilter('Smyths')" data-fstore="Smyths" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Smyths</button>
@@ -374,10 +375,13 @@
                 </span>
             </div>
 
-            <!-- Live UK Stock Feed -->
+            <!-- 🎯 Automatic ISO Match Alerts Banner Slot (VIP / Founding 50) -->
+            <div id="iso-match-alerts-slot"></div>
+
+            <!-- Live UK Stock Feed / Wanted ISO Radar -->
             <div class="space-y-3">
                 <div class="flex items-center justify-between px-1">
-                    <h2 class="text-[11px] font-bold uppercase tracking-widest text-slate-400 font-mono">Live UK Stock Feed</h2>
+                    <h2 id="feed-section-title" class="text-[11px] font-bold uppercase tracking-widest text-slate-400 font-mono">Live UK Stock Feed</h2>
                     <span id="feed-count-label" class="text-[10px] font-mono text-radar-green">0 Signals</span>
                 </div>
                 <div id="feed-list" class="space-y-3.5"></div>
@@ -933,11 +937,23 @@
                     <div class="text-[10px] font-bold text-amber-300 uppercase tracking-wider font-mono flex items-center gap-1.5">
                         <span>🎯 5-Car Wanted Garage</span>
                     </div>
-                    <span id="wanted-garage-count" class="text-[10px] font-mono font-extrabold text-radar-green">0 / 5</span>
+                    <div class="flex items-center gap-2.5">
+                        <button type="button" onclick="closeGarageModal(); switchTab('feed'); setFeedStoreFilter('WantedISO');" class="text-[10px] font-extrabold text-radar-green hover:underline uppercase tracking-wider">
+                            UK ISO Radar ➔
+                        </button>
+                        <span id="wanted-garage-count" class="text-[10px] font-mono font-extrabold text-radar-green">0 / 5</span>
+                    </div>
                 </div>
 
                 <!-- VIP Active Controls -->
                 <div id="wanted-garage-vip-body" class="hidden space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 bg-radar-green/10 border border-radar-green/35 rounded-lg px-2.5 py-1.5">
+                        <span class="text-[10px] font-extrabold text-radar-neon uppercase tracking-wider flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-radar-neon animate-pulse"></span>
+                            <span>🔔 Auto ISO Match Alerts Active</span>
+                        </span>
+                        <span class="text-[9px] font-mono text-slate-300">Watching UK Feed</span>
+                    </div>
                     <p class="text-[10px] text-slate-400 leading-snug">
                         Your <strong class="text-amber-300">#1 ISO Grail</strong> displays right after your @username on every post. Tap <strong class="text-white">★ Set #1 ISO</strong> to swap your top grail anytime.
                     </p>
@@ -1478,6 +1494,9 @@
         // List of banned accounts: [{ uid, handle, bannedAt }]
         let bannedUsersList = [];
 
+        // UK collectors with active Wanted / ISO Garages: [{ uid, handle, isFounder, founderNumber, isSubscriber, wantedCars }]
+        let communityWantedProfiles = [];
+
         function isUserVIP() {
             return Boolean(currentProfile.isFounder || currentProfile.isSubscriber || isAdminUser());
         }
@@ -1486,6 +1505,215 @@
             if (!isUserVIP()) return '';
             const list = Array.isArray(currentProfile.wantedCars) ? currentProfile.wantedCars : [];
             return (list[0] || '').trim();
+        }
+
+        // ============================================================
+        // AUTOMATIC ISO MATCH ALERTS ENGINE (5-CAR WANTED GARAGE)
+        // ============================================================
+        const ISO_STOP_WORDS = new Set([
+            'hot', 'wheels', 'hotwheels', 'matchbox', 'mini', 'gt', 'minigt',
+            'kaido', 'house', 'tarmac', 'works', 'inno64', 'pop', 'race',
+            '164', '1:64', '143', '1:43', '118', '1:18',
+            'sth', 'th', 'super', 'treasure', 'hunt', 'chase', 'rlc',
+            'car', 'culture', 'premium', 'mainline', 'boulevard', 'team', 'transport',
+            'the', 'and', 'for', 'with', 'edition', 'series', 'pack', 'set'
+        ]);
+
+        let notifiedIsoReportIds = new Set();
+
+        function normalizeDiecastText(str) {
+            return String(str || '')
+                .toLowerCase()
+                .replace(/1\s*:\s*64/g, '164')
+                .replace(/[^a-z0-9\s]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function extractCoreDiecastTokens(str) {
+            const norm = normalizeDiecastText(str);
+            if (!norm) return [];
+            const rawTokens = norm.split(' ').filter(t => t.length >= 2);
+            const filtered = rawTokens.filter(t => !ISO_STOP_WORDS.has(t));
+            return filtered.length > 0 ? filtered : rawTokens;
+        }
+
+        function isReportOwnedByCurrentUser(r) {
+            if (!r) return false;
+            const myUid = currentUser ? currentUser.uid : currentProfile.uid;
+            const myHandleLower = (currentProfile.handle || '').trim().toLowerCase();
+            if (myUid && r.uid && r.uid === myUid) return true;
+            if (myHandleLower && r.user && r.user.trim().toLowerCase() === myHandleLower) return true;
+            return false;
+        }
+
+        function findWantedMatchForReport(report) {
+            if (!report || !isUserVIP()) return null;
+            if (isPostFromBannedUser(report) || isReportOwnedByCurrentUser(report)) return null;
+
+            const wantedList = Array.isArray(currentProfile.wantedCars) ? currentProfile.wantedCars : [];
+            if (wantedList.length === 0) return null;
+
+            const reportCarNorm = normalizeDiecastText(report.car || report.grail || '');
+            const reportFullNorm = normalizeDiecastText(`${report.car || report.grail || ''} ${report.notes || report.details || ''}`);
+            if (!reportFullNorm) return null;
+            const reportTokenSet = new Set(reportFullNorm.split(' '));
+
+            for (let i = 0; i < wantedList.length; i++) {
+                const wantedRaw = String(wantedList[i] || '').trim();
+                if (!wantedRaw) continue;
+
+                const wantedNorm = normalizeDiecastText(wantedRaw);
+                if (wantedNorm.length >= 4 && (reportCarNorm.includes(wantedNorm) || wantedNorm.includes(reportCarNorm) && reportCarNorm.length >= 5)) {
+                    return { wantedIndex: i, wantedCar: wantedRaw, isPrimaryISO: i === 0 };
+                }
+
+                const coreTokens = extractCoreDiecastTokens(wantedRaw);
+                if (coreTokens.length === 0) continue;
+
+                let matchedCount = 0;
+                coreTokens.forEach(tok => {
+                    if (reportTokenSet.has(tok)) matchedCount++;
+                });
+
+                if (coreTokens.length === 1 && matchedCount === 1 && coreTokens[0].length >= 4) {
+                    return { wantedIndex: i, wantedCar: wantedRaw, isPrimaryISO: i === 0 };
+                }
+                if (coreTokens.length === 2 && matchedCount === 2) {
+                    return { wantedIndex: i, wantedCar: wantedRaw, isPrimaryISO: i === 0 };
+                }
+                if (coreTokens.length >= 3 && matchedCount >= Math.max(2, Math.ceil(coreTokens.length * 0.65))) {
+                    return { wantedIndex: i, wantedCar: wantedRaw, isPrimaryISO: i === 0 };
+                }
+            }
+
+            return null;
+        }
+
+        function getDismissedIsoAlertStorageKey() {
+            const id = currentUser ? currentUser.uid : (currentProfile.uid || 'guest');
+            return `dr_dismissed_iso_alerts_${id}`;
+        }
+
+        function getDismissedIsoAlertIds() {
+            try {
+                const arr = JSON.parse(localStorage.getItem(getDismissedIsoAlertStorageKey()) || '[]');
+                return Array.isArray(arr) ? arr : [];
+            } catch {
+                return [];
+            }
+        }
+
+        window.dismissIsoMatchAlert = function(reportId) {
+            if (!reportId) return;
+            const dismissed = getDismissedIsoAlertIds();
+            if (!dismissed.includes(reportId)) {
+                dismissed.push(reportId);
+                try {
+                    localStorage.setItem(getDismissedIsoAlertStorageKey(), JSON.stringify(dismissed.slice(-100)));
+                } catch {}
+            }
+            renderIsoMatchAlertsBanner();
+        };
+
+        window.restoreDismissedIsoAlerts = function() {
+            try {
+                localStorage.removeItem(getDismissedIsoAlertStorageKey());
+            } catch {}
+            renderIsoMatchAlertsBanner();
+            showToast("🔔 Dismissed ISO match alerts restored.");
+        };
+
+        function getAllIsoMatchedReports() {
+            if (!isUserVIP()) return [];
+            const matches = [];
+            allReports.forEach(r => {
+                const match = findWantedMatchForReport(r);
+                if (match) {
+                    matches.push({ report: r, match });
+                }
+            });
+            return matches;
+        }
+
+        function renderIsoMatchAlertsBanner() {
+            const slot = document.getElementById('iso-match-alerts-slot');
+            if (!slot) return;
+
+            if (!isUserVIP()) {
+                slot.innerHTML = '';
+                return;
+            }
+
+            const allMatches = getAllIsoMatchedReports();
+            const dismissedSet = new Set(getDismissedIsoAlertIds());
+            const activeMatches = allMatches.filter(item => !dismissedSet.has(item.report.id));
+            const dismissedCount = allMatches.length - activeMatches.length;
+
+            if (activeMatches.length === 0) {
+                if (dismissedCount > 0) {
+                    slot.innerHTML = `
+                        <div class="flex items-center justify-between bg-radar-card/70 border border-radar-border rounded-xl px-3 py-2 text-[10px] text-slate-400">
+                            <span>🎯 ${dismissedCount} dismissed ISO match${dismissedCount === 1 ? '' : 'es'} hidden</span>
+                            <button type="button" onclick="restoreDismissedIsoAlerts()" class="text-radar-green font-extrabold hover:underline uppercase tracking-wider">Show</button>
+                        </div>
+                    `;
+                } else {
+                    slot.innerHTML = '';
+                }
+                return;
+            }
+
+            slot.innerHTML = `
+                <div class="bg-gradient-to-br from-amber-500/20 via-radar-card to-radar-green/15 border border-amber-400/70 rounded-2xl p-3.5 shadow-[0_0_24px_rgba(245,158,11,0.2)] space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                            <span class="text-[10px] font-black text-amber-300 uppercase tracking-wider">
+                                🎯 ISO MATCH ALERT (${activeMatches.length})
+                            </span>
+                        </div>
+                        <span class="text-[9px] font-mono text-radar-neon font-bold uppercase tracking-wider">5-Car Wanted Radar</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        ${activeMatches.map(({ report: r, match }) => {
+                            const carTitle = r.car || r.grail || 'Unknown Diecast';
+                            const matchLabel = match.isPrimaryISO
+                                ? `👑 Matches #1 ISO: ${match.wantedCar}`
+                                : `🎯 Matches Wanted #${match.wantedIndex + 1}: ${match.wantedCar}`;
+                            return `
+                                <div class="bg-black/65 border border-amber-500/35 rounded-xl p-2.5 space-y-2">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <div class="min-w-0 space-y-0.5">
+                                            <div class="text-[9px] font-extrabold ${match.isPrimaryISO ? 'text-amber-300' : 'text-radar-neon'} uppercase tracking-wider truncate">
+                                                ${escapeHTML(matchLabel)}
+                                            </div>
+                                            <div class="text-xs font-extrabold text-white leading-snug">
+                                                ${escapeHTML(carTitle)}
+                                            </div>
+                                            <div class="text-[10px] text-slate-300">
+                                                <strong class="text-radar-green">${escapeHTML(r.store || 'UK Shop')}</strong> · ${escapeHTML(r.city || 'UK')} · spotted by <strong>@${escapeHTML(r.user || 'Hunter')}</strong> (${formatTimeAgo(r.timestamp)})
+                                            </div>
+                                        </div>
+                                        <button type="button" onclick="dismissIsoMatchAlert('${escapeHTML(r.id)}')" title="Dismiss alert" class="w-6 h-6 rounded-lg bg-black/70 hover:bg-slate-800 border border-radar-border text-slate-400 hover:text-white text-[10px] flex items-center justify-center shrink-0 transition">
+                                            ✕
+                                        </button>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <button type="button" onclick="startTradeDM('${escapeHTML(r.user || 'Hunter')}', '${escapeHTML(carTitle)}', '${escapeHTML(r.uid || '')}')" class="flex-1 py-1.5 px-2.5 rounded-lg bg-radar-green hover:bg-green-400 text-black font-extrabold text-[10px] uppercase tracking-wider transition flex items-center justify-center gap-1">
+                                            <span>💬 DM @${escapeHTML(r.user || 'Hunter')}</span>
+                                        </button>
+                                        <button type="button" onclick="focusReportOnRadarMap('${escapeHTML(r.id)}')" class="py-1.5 px-2.5 rounded-lg bg-radar-card hover:bg-radar-elevated border border-radar-border text-slate-200 font-bold text-[10px] uppercase tracking-wider transition flex items-center gap-1">
+                                            <span>🗺️ Pin</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
         }
 
         function isAdminUser() {
@@ -1926,6 +2154,44 @@
                 confirmed: false,
                 location: { lat: 52.4862, lng: -1.8904 },
                 timestamp: new Date(Date.now() - 1000 * 60 * 220)
+            }
+        ];
+
+        const DEMO_WANTED_PROFILES = [
+            {
+                uid: 'demo-user-1',
+                handle: 'Any_Deloreans',
+                isFounder: true,
+                founderNumber: 1,
+                isSubscriber: false,
+                wantedCars: [
+                    'Hot Wheels RLC DeLorean DMC-12',
+                    'Hot Wheels Nissan Skyline GT-R (R34) STH',
+                    'Mini GT Kaido House Datsun 510 Wagon'
+                ]
+            },
+            {
+                uid: 'demo-user-2',
+                handle: 'NorthWestDiecast',
+                isFounder: true,
+                founderNumber: 2,
+                isSubscriber: false,
+                wantedCars: [
+                    'Hot Wheels Nissan Skyline R34 STH',
+                    'Hot Wheels Porsche 911 GT3 RS Rexy',
+                    'Matchbox Collectors Ford RS200'
+                ]
+            },
+            {
+                uid: 'demo-user-3',
+                handle: 'YorkshirePegs',
+                isFounder: true,
+                founderNumber: 3,
+                isSubscriber: false,
+                wantedCars: [
+                    'Hot Wheels 83 Chevy Silverado STH',
+                    'Mini GT Porsche 911 Dakar'
+                ]
             }
         ];
 
@@ -2535,6 +2801,23 @@
             }
         };
 
+        window.focusReportOnRadarMap = function(reportId) {
+            const rep = allReports.find(r => r.id === reportId);
+            if (!rep) return;
+            setRadarStoreFilter('All');
+            switchTab('radar');
+            const lat = rep.location?.lat ?? rep.lat;
+            const lng = rep.location?.lng ?? rep.lng;
+            if (lat && lng) {
+                setTimeout(() => {
+                    if (map) {
+                        map.invalidateSize();
+                        map.setView([lat, lng], 12, { animate: true });
+                    }
+                }, 220);
+            }
+        };
+
         window.setRadarStoreFilter = function(storeName) {
             activeRadarStore = storeName;
             document.querySelectorAll('.radar-store-pill').forEach(btn => {
@@ -2658,10 +2941,17 @@
         window.setFeedStoreFilter = function(storeName) {
             activeFeedStore = storeName;
             document.querySelectorAll('.feed-store-pill').forEach(btn => {
-                const isMatch = btn.dataset.fstore === activeFeedStore;
-                btn.className = isMatch
-                    ? "feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-green text-black border border-radar-green transition"
-                    : "feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition";
+                const pillVal = btn.dataset.fstore;
+                const isMatch = pillVal === activeFeedStore;
+                if (pillVal === 'WantedISO') {
+                    btn.className = isMatch
+                        ? "feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-amber-400 text-black border border-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.35)] transition"
+                        : "feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-radar-card text-amber-300 border border-amber-500/45 hover:border-amber-400 transition";
+                } else {
+                    btn.className = isMatch
+                        ? "feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-green text-black border border-radar-green transition"
+                        : "feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition";
+                }
             });
             renderFeed();
         };
@@ -2723,8 +3013,197 @@
             });
         };
 
+        function getMergedWantedCollectors() {
+            const byKey = new Map();
+            const bannedUids = new Set(bannedUsersList.map(b => b.uid).filter(Boolean));
+            const bannedHandles = new Set(bannedUsersList.map(b => (b.handle || '').toLowerCase()).filter(Boolean));
+
+            const addOrMerge = (entry) => {
+                if (!entry) return;
+                const uid = entry.uid || '';
+                const handle = (entry.handle || '').trim();
+                const handleLower = handle.toLowerCase();
+                if (!handleLower) return;
+                if ((uid && bannedUids.has(uid)) || bannedHandles.has(handleLower)) return;
+
+                const cars = Array.isArray(entry.wantedCars)
+                    ? entry.wantedCars.map(c => String(c || '').trim()).filter(Boolean).slice(0, 5)
+                    : [];
+                if (cars.length === 0) return;
+
+                const key = uid || `handle_${handleLower}`;
+                const existing = byKey.get(key);
+                if (!existing || cars.length >= existing.wantedCars.length) {
+                    byKey.set(key, {
+                        uid,
+                        handle,
+                        isFounder: Boolean(entry.isFounder),
+                        founderNumber: entry.founderNumber || null,
+                        isSubscriber: Boolean(entry.isSubscriber),
+                        wantedCars: cars
+                    });
+                }
+            };
+
+            // 1. Live profiles loaded from Firestore `users` (or Demo profiles)
+            communityWantedProfiles.forEach(p => addOrMerge(p));
+
+            // 2. Current user's live Wanted Garage (always up to date immediately)
+            if (isUserVIP() && Array.isArray(currentProfile.wantedCars) && currentProfile.wantedCars.length > 0) {
+                addOrMerge({
+                    uid: currentUser ? currentUser.uid : currentProfile.uid,
+                    handle: currentProfile.handle || 'Hunter',
+                    isFounder: currentProfile.isFounder,
+                    founderNumber: currentProfile.founderNumber,
+                    isSubscriber: currentProfile.isSubscriber,
+                    wantedCars: currentProfile.wantedCars
+                });
+            }
+
+            // 3. Fallback enrichment from stock reports' `isoGrail` (useful for logged-out visitors)
+            allReports.forEach(r => {
+                if (isPostFromBannedUser(r)) return;
+                const iso = (r.isoGrail || '').trim();
+                const rHandle = (r.user || '').trim();
+                if (!iso || !rHandle) return;
+                const rUid = r.uid || '';
+                const key = rUid || `handle_${rHandle.toLowerCase()}`;
+                if (!byKey.has(key)) {
+                    addOrMerge({
+                        uid: rUid,
+                        handle: rHandle,
+                        isFounder: r.isFounder,
+                        founderNumber: r.founderNumber,
+                        isSubscriber: false,
+                        wantedCars: [iso]
+                    });
+                }
+            });
+
+            return Array.from(byKey.values());
+        }
+
+        function renderWantedISORadar(q) {
+            const titleEl = document.getElementById('feed-section-title');
+            const countEl = document.getElementById('feed-count-label');
+            const list = document.getElementById('feed-list');
+            if (titleEl) titleEl.textContent = '🎯 UK Wanted / ISO Radar';
+
+            const collectors = getMergedWantedCollectors().filter(c => {
+                if (!q) return true;
+                const inHandle = c.handle.toLowerCase().includes(q.replace(/^@+/, ''));
+                const inCars = c.wantedCars.some(car => car.toLowerCase().includes(q));
+                return inHandle || inCars;
+            });
+
+            if (countEl) {
+                countEl.textContent = `${collectors.length} Collector${collectors.length === 1 ? '' : 's'}`;
+            }
+
+            const myUid = currentUser ? currentUser.uid : currentProfile.uid;
+            const myHandleLower = (currentProfile.handle || '').trim().toLowerCase();
+
+            const topBannerHTML = `
+                <div class="bg-gradient-to-r from-amber-500/15 via-radar-card to-radar-green/10 border border-amber-500/40 rounded-2xl p-3.5 flex items-center justify-between gap-2.5">
+                    <div class="min-w-0">
+                        <div class="text-xs font-extrabold text-amber-300">🎯 UK Collector ISO &amp; Wanted Garages</div>
+                        <p class="text-[11px] text-slate-300 leading-snug mt-0.5">
+                            Spotted one of these castings on UK pegs? Tap <strong class="text-radar-neon">💬 Offer Trade</strong> to message the collector directly.
+                        </p>
+                    </div>
+                    ${isUserVIP()
+                        ? `<button type="button" onclick="openGarageModal()" class="shrink-0 px-2.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-[10px] uppercase tracking-wider transition">✏️ My 5</button>`
+                        : `<button type="button" onclick="switchTab('vip')" class="shrink-0 px-2.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-400 hover:text-black border border-amber-500/50 text-amber-300 font-extrabold text-[10px] uppercase tracking-wider transition">👑 Join VIP</button>`
+                    }
+                </div>
+            `;
+
+            if (collectors.length === 0) {
+                list.innerHTML = topBannerHTML + `
+                    <div class="bg-radar-card border border-radar-border rounded-2xl p-8 text-center space-y-2">
+                        <div class="text-2xl">🎯</div>
+                        <p class="text-xs font-mono uppercase tracking-wider text-slate-400">
+                            ${q ? 'No matching wanted cars or collectors found.' : (!isDemoMode && !currentUser ? 'Sign in to view all UK collectors’ 5-Car Wanted Garages!' : 'No wanted cars listed yet.')}
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            const cardsHTML = collectors.map(c => {
+                const isMe = (Boolean(currentUser) || isDemoMode) && ((c.uid && c.uid === myUid) || (myHandleLower && c.handle.toLowerCase() === myHandleLower));
+                const primaryIso = c.wantedCars[0];
+                const extraCars = c.wantedCars.slice(1);
+                const primaryEbayUrl = `https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent(primaryIso)}&LH_Sold=1&LH_Complete=1`;
+
+                const founderBadge = c.isFounder
+                    ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[9px] font-extrabold uppercase tracking-wider">👑 Founder${c.founderNumber ? ' #' + c.founderNumber : ''}</span>`
+                    : (c.isSubscriber ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-radar-green/15 border border-radar-green/40 text-radar-neon text-[9px] font-extrabold uppercase tracking-wider">⚡ VIP</span>` : '');
+
+                const extraListHTML = extraCars.length > 0 ? `
+                    <div class="space-y-1.5 pt-1">
+                        <div class="text-[9px] font-mono uppercase tracking-wider text-slate-400">Also In Wanted Garage</div>
+                        ${extraCars.map((car, i) => {
+                            const ebayUrl = `https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent(car)}&LH_Sold=1&LH_Complete=1`;
+                            return `
+                                <div class="flex items-center justify-between gap-2 bg-black/50 border border-radar-border/80 rounded-lg px-2.5 py-1.5">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <span class="w-4 h-4 rounded-full bg-radar-elevated border border-radar-border text-[9px] font-black text-slate-300 flex items-center justify-center shrink-0">${i + 2}</span>
+                                        <span class="text-xs font-semibold text-slate-200 truncate">${escapeHTML(car)}</span>
+                                    </div>
+                                    <a href="${ebayUrl}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-[9px] font-mono font-bold text-amber-300 hover:underline">eBay ↗</a>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                ` : '';
+
+                return `
+                    <article class="bg-radar-card border border-radar-border rounded-2xl p-4 shadow-lg space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+                                <span class="text-xs font-extrabold text-white truncate">@${escapeHTML(c.handle)}</span>
+                                ${founderBadge}
+                                ${isMe ? `<span class="px-1.5 py-0.5 rounded bg-radar-green/15 border border-radar-green/40 text-radar-neon text-[9px] font-extrabold uppercase">YOU</span>` : ''}
+                            </div>
+                            <span class="text-[10px] font-mono font-bold text-slate-400 shrink-0">${c.wantedCars.length} / 5 Wanted</span>
+                        </div>
+
+                        <!-- #1 ISO Grail Highlight Box -->
+                        <div class="bg-amber-500/10 border border-amber-400/50 rounded-xl p-3 space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[9px] font-black text-amber-300 uppercase tracking-wider">🎯 #1 ISO GRAIL</span>
+                                <a href="${primaryEbayUrl}" target="_blank" rel="noopener noreferrer" class="text-[9px] font-extrabold text-amber-300 hover:underline uppercase tracking-wider">🏷️ eBay Value ↗</a>
+                            </div>
+                            <div class="text-sm font-extrabold text-white leading-snug">${escapeHTML(primaryIso)}</div>
+                        </div>
+
+                        ${extraListHTML}
+
+                        <div class="pt-2 border-t border-radar-border/80 flex items-center justify-end">
+                            ${isMe
+                                ? `<button type="button" onclick="openGarageModal()" class="px-3 py-1.5 rounded-lg bg-radar-green/15 hover:bg-radar-green hover:text-black border border-radar-green/45 text-radar-green text-[10px] font-extrabold uppercase tracking-wider transition">✏️ Edit Wanted Garage</button>`
+                                : `<button type="button" onclick="startTradeDM('${escapeHTML(c.handle)}', 'ISO: ${escapeHTML(primaryIso)}', '${escapeHTML(c.uid || '')}')" class="px-3 py-1.5 rounded-lg bg-radar-green hover:bg-green-400 text-black text-[10px] font-extrabold uppercase tracking-wider transition flex items-center gap-1.5 shadow-[0_0_12px_rgba(34,197,94,0.25)]">💬 Offer Trade</button>`
+                            }
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            list.innerHTML = topBannerHTML + cardsHTML;
+        }
+
         function renderFeed() {
+            renderIsoMatchAlertsBanner();
             const q = searchInput.value.trim().toLowerCase();
+            if (activeFeedStore === 'WantedISO') {
+                renderWantedISORadar(q);
+                return;
+            }
+
+            const titleEl = document.getElementById('feed-section-title');
+            if (titleEl) titleEl.textContent = 'Live UK Stock Feed';
+
             const filtered = allReports.filter(r => {
                 if (isPostFromBannedUser(r)) return false;
                 if (activeFeedStore !== 'All' && !(r.store || '').toLowerCase().includes(activeFeedStore.toLowerCase())) {
@@ -2772,6 +3251,10 @@
                 const isoGrailBadge = resolvedIsoGrail
                     ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-radar-green/15 border border-radar-green/45 text-radar-neon text-[9px] font-extrabold tracking-wide max-w-[185px] truncate" title="#1 ISO Grail: ${escapeHTML(resolvedIsoGrail)}"><span>🎯 ISO:</span><span class="truncate">${escapeHTML(resolvedIsoGrail)}</span></span>`
                     : '';
+                const wantedMatch = findWantedMatchForReport(r);
+                const isoMatchPill = wantedMatch
+                    ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/70 text-amber-300 text-[9px] font-black uppercase tracking-wider">🎯 ${wantedMatch.isPrimaryISO ? 'Matches #1 ISO' : 'Matches Wanted #' + (wantedMatch.wantedIndex + 1)}</span>`
+                    : '';
 
                 const nearestShopUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((r.store || 'Toy Shop') + ' near me')}`;
                 const ebayValueUrl = `https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent(carTitle)}&LH_Sold=1&LH_Complete=1`;
@@ -2781,10 +3264,11 @@
                     : '';
 
                 return `
-                    <article class="bg-radar-card border border-radar-border rounded-2xl p-4 shadow-lg space-y-2.5">
+                    <article class="bg-radar-card border ${wantedMatch ? 'border-amber-400/65 shadow-[0_0_20px_rgba(245,158,11,0.14)]' : 'border-radar-border'} rounded-2xl p-4 shadow-lg space-y-2.5">
                         <div class="flex items-start justify-between gap-2">
                             <div class="space-y-1.5 min-w-0">
                                 <div class="flex items-center gap-1.5 flex-wrap">
+                                    ${isoMatchPill}
                                     ${getRarityBadgeHTML(r.rarity)}
                                     <a href="${nearestShopUrl}" target="_blank" rel="noopener noreferrer" title="Find nearest ${escapeHTML(r.store)}" class="px-2 py-0.5 rounded-md bg-radar-green/15 hover:bg-radar-green hover:text-black border border-radar-green/40 text-radar-green text-[10px] font-extrabold uppercase tracking-wider transition inline-flex items-center gap-1">
                                         <span>${escapeHTML(r.store)}</span>
@@ -3965,6 +4449,7 @@
                     if (Array.isArray(cachedWanted)) currentProfile.wantedCars = cachedWanted.slice(0, 5);
                 } catch {}
                 allReports = [...DEMO_REPORTS];
+                communityWantedProfiles = [...DEMO_WANTED_PROFILES];
                 dmThreads = [];
                 syncInboxStatusBadge();
                 updateFoundersBanner();
@@ -4063,22 +4548,70 @@
                     console.warn("founding50 listener skipped:", err);
                 });
 
+                let reportsInitialLoadDone = false;
                 onSnapshot(query(collection(db, 'reports'), orderBy('timestamp', 'desc'), limit(50)), (snap) => {
                     allReports = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+                    if (!reportsInitialLoadDone) {
+                        reportsInitialLoadDone = true;
+                        allReports.forEach(r => notifiedIsoReportIds.add(r.id));
+                    } else {
+                        snap.docChanges().forEach(change => {
+                            if (change.type === 'added') {
+                                const newRep = { id: change.doc.id, ...change.doc.data() };
+                                if (!notifiedIsoReportIds.has(newRep.id)) {
+                                    notifiedIsoReportIds.add(newRep.id);
+                                    const match = findWantedMatchForReport(newRep);
+                                    if (match) {
+                                        showToast(`🎯 ISO MATCH! @${newRep.user || 'Hunter'} spotted "${newRep.car || newRep.grail}" at ${newRep.store}, ${newRep.city}!`);
+                                        playClassicSonarPing(false);
+                                    }
+                                }
+                            }
+                        });
+                    }
+
                     renderFeed();
                     if (map) renderMapMarkers();
                 }, (err) => {
                     console.warn("reports listener skipped:", err);
                 });
 
-                dmThreads = [...DEMO_THREADS];
+                // Real-time listener for UK collectors' 5-Car Wanted Garages
+                onSnapshot(collection(db, 'users'), (snap) => {
+                    communityWantedProfiles = snap.docs
+                        .map(d => ({ uid: d.id, ...d.data() }))
+                        .filter(u => !u.banned && (
+                            (Array.isArray(u.wantedCars) && u.wantedCars.length > 0) ||
+                            (typeof u.isoGrail === 'string' && u.isoGrail.trim().length > 0)
+                        ))
+                        .map(u => ({
+                            uid: u.uid,
+                            handle: u.handle || 'Hunter',
+                            isFounder: Boolean(u.isFounder),
+                            founderNumber: u.founderNumber || null,
+                            isSubscriber: Boolean(u.isSubscriber),
+                            wantedCars: (Array.isArray(u.wantedCars) && u.wantedCars.length > 0)
+                                ? u.wantedCars.slice(0, 5)
+                                : [u.isoGrail.trim()]
+                        }));
+                    if (activeFeedStore === 'WantedISO') {
+                        renderFeed();
+                    }
+                }, (err) => {
+                    console.warn("users wanted listener skipped:", err);
+                });
+
+                dmThreads = [];
+                syncInboxStatusBadge();
                 updateFoundersBanner();
                 updateUnreadBadge();
                 updateGarageUI();
             } catch (err) {
                 console.error("Firebase init failed, falling back to Demo Mode:", err);
                 allReports = [...DEMO_REPORTS];
-                dmThreads = [...DEMO_THREADS];
+                communityWantedProfiles = [...DEMO_WANTED_PROFILES];
+                dmThreads = [];
                 renderFeed();
             }
         }
