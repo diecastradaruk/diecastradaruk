@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T07:29:02.360Z",
+  "lastUpdated": "2026-12-09T13:14:58.031Z",
   "shops": [
     {
       "id": "modelmatic",
@@ -28,8 +28,8 @@
         0,
         0,
         0,
-        0,
-        37,
+        16,
+        21,
         46,
         0,
         0,
@@ -38,8 +38,8 @@
         0,
         4,
         0,
-        0,
-        39,
+        10,
+        29,
         0,
         0,
         0,
@@ -102,9 +102,9 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 673,
-      "new7d": 1,
-      "arrivals30dTotal": 14,
+      "inStock": 647,
+      "new7d": 5,
+      "arrivals30dTotal": 18,
       "dailyArrivals": [
         0,
         0,
@@ -113,15 +113,15 @@
         0,
         0,
         0,
+        2,
         0,
-        1,
         0,
         3,
         0,
         0,
         0,
         0,
-        9,
+        8,
         0,
         0,
         0,
@@ -135,9 +135,16 @@
         0,
         0,
         0,
-        0
+        4
       ],
       "latestDrops": [
+        {
+          "title": "Bburago 1:18 Ferrari Race & Play F40 B18-16023",
+          "price": "£39.99",
+          "url": "https://www.jadlamracingmodels.com/products/bburago-1-18-ferrari-race-play-f40-b18-16023",
+          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/b18-16023_7-b78a8486.jpg?v=1796749754",
+          "createdAt": "2026-12-08T17:17:49+00:00"
+        },
         {
           "title": "Hot Wheels Team Transport Wave 978M - Porsche 911 Rexy, Cayenne & F-150 Raptor",
           "price": "£69.95",
@@ -164,13 +171,6 @@
           "price": "£12.99",
           "url": "https://www.jadlamracingmodels.com/products/oxford-diecast-76dis006-land-rover-discovery-4-west-midlands-police-oo-gauge",
           "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/od76dis006_27f5011a-e07d-4c28-8cd6-78061d98b655.jpg?v=1758886198",
-          "createdAt": "2026-11-25T06:37:11+00:00"
-        },
-        {
-          "title": "Oxford Diecast 76CUS003  Ford Transit Custom RAC OO Gauge",
-          "price": "£11.99",
-          "url": "https://www.jadlamracingmodels.com/products/oxford-diecast-76cus003-ford-transit-custom-rac-oo-gauge",
-          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/od76cus003_f5936f9b-2348-4dd7-9d24-f0e26d94cc05.jpg?v=1759141966",
           "createdAt": "2026-11-25T06:37:11+00:00"
         }
       ]
@@ -240,7 +240,7 @@
       ],
       "status": "live",
       "tracked": 624,
-      "inStock": 326,
+      "inStock": 323,
       "new7d": 7,
       "arrivals30dTotal": 30,
       "dailyArrivals": [
@@ -258,10 +258,10 @@
         0,
         0,
         0,
-        0,
         2,
         0,
-        21,
+        6,
+        15,
         0,
         0,
         0,
@@ -327,23 +327,22 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 851,
-      "new7d": 10,
-      "arrivals30dTotal": 143,
+      "inStock": 853,
+      "new7d": 12,
+      "arrivals30dTotal": 146,
       "dailyArrivals": [
         0,
+        6,
+        4,
         0,
-        8,
-        2,
-        18,
-        5,
-        17,
-        2,
-        13,
-        36,
-        15,
+        23,
+        11,
         7,
-        0,
+        1,
+        49,
+        10,
+        7,
+        5,
         0,
         0,
         1,
@@ -351,18 +350,40 @@
         3,
         0,
         0,
+        0,
         1,
         0,
-        4,
-        1,
+        5,
+        0,
         1,
         8,
         0,
         0,
         0,
-        0
+        3
       ],
       "latestDrops": [
+        {
+          "title": "SOLIDO 1:18 Scale - 2024 BMW M4 Competition w/Performance Parts, Alpine White - S1814502",
+          "price": "£54.95",
+          "url": "https://superfastdiecast.co.uk/products/solido-1-18-scale-2024-bmw-m4-competition-w-performance-parts-alpine-white-s1814502",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/s-l1600_c8e4e3bb-de5c-4f94-bfaf-c2a747550a67.webp?v=1796817889",
+          "createdAt": "2026-12-09T12:09:26+00:00"
+        },
+        {
+          "title": "NoRev 1:43 Scale Diecast, 1973 Volkswagen Beetle No53 Herbie, White- 841110",
+          "price": "£18.95",
+          "url": "https://superfastdiecast.co.uk/products/norev-1-43-scale-diecast-1973-volkswagen-beetle-no53-herbie-white-841110",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/s-l1600_05e082c1-e2cd-4fd8-bfda-bebf2c54ac5b.webp?v=1796816590",
+          "createdAt": "2026-12-09T11:44:33+00:00"
+        },
+        {
+          "title": "CULT 1:18 Scale 1980-1984 SAAB 900 Turbo, Black - CML099-3",
+          "price": "£184.95",
+          "url": "https://superfastdiecast.co.uk/products/cult-1-18-scale-1980-1984-saab-900-turbo-black-cml099-3",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/culcml099-3.png?v=1796805988",
+          "createdAt": "2026-12-09T08:47:04+00:00"
+        },
         {
           "title": "WERK 83 1:18 - Ford Capri RS 3100 #4 Sieger ETCC Zandvoort 1974 Stommelen/Mass - W1801102",
           "price": "£79.95",
@@ -376,27 +397,6 @@
           "url": "https://superfastdiecast.co.uk/products/werk-83-1-18-porsche-911-gt1-25-pre-qualifying-24h-le-mans-1997-dalmas-boutsen-stuck-w18012006",
           "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/ixow18012006.png?v=1796411315",
           "createdAt": "2026-12-04T19:09:48+00:00"
-        },
-        {
-          "title": "WERK 83 1:18 - Zakspeed Ford Capri Turbo Gr.5 1978 #52 DRM Hans Heyer - W1804003",
-          "price": "£79.95",
-          "url": "https://superfastdiecast.co.uk/products/werk-83-1-18-zakspeed-ford-capri-turbo-gr-5-1978-52-drm-hans-heyer-w1804003",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/werk83_1_18_zakspeed_ford_capri_turbo_gr5_no52_drm.webp?v=1796411065",
-          "createdAt": "2026-12-04T19:06:55+00:00"
-        },
-        {
-          "title": "WERK 83 1:18 - WERK 83 1:18 - Ford Capri Turbo Gr. 5 #7 Zakspeed Jorg van Ommen DRM 1983 - W1804012",
-          "price": "£79.95",
-          "url": "https://superfastdiecast.co.uk/products/werk-83-1-18-werk-83-1-18-ford-capri-turbo-gr-5-7-zakspeed-jorg-van-ommen-drm-1983-w1804012",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/ixow1804012.png?v=1796410428",
-          "createdAt": "2026-12-04T18:54:41+00:00"
-        },
-        {
-          "title": "WERK 83 1:18 - Ford Capri RS 3100 #2 Winner DRM Nurburgring 1974 Rolf Stommelen - W1801103",
-          "price": "£79.95",
-          "url": "https://superfastdiecast.co.uk/products/werk-83-1-18-ford-capri-rs-3100-2-winner-drm-nurburgring-1974-rolf-stommelen-w1801103",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/ixow1801103.png?v=1796410028",
-          "createdAt": "2026-12-04T18:47:55+00:00"
         }
       ]
     }
