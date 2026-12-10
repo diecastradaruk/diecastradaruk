@@ -564,8 +564,8 @@
  <div class="bg-radar-card border border-radar-border rounded-2xl p-3.5 flex items-start gap-3">
  <div class="w-9 h-9 rounded-xl bg-radar-green/15 border border-radar-green/40 flex items-center justify-center text-base shrink-0">🎯</div>
  <div class="space-y-0.5 min-w-0">
- <h4 class="text-xs font-extrabold text-white">5-Car Wanted Garage &amp; ISO Grail Tag</h4>
- <p class="text-[11px] text-slate-300 leading-relaxed">Save up to 5 wanted castings in My Garage. Your #1 ISO Grail displays right after your @username on every post so UK hunters know what to trade you.</p>
+ <h4 class="text-xs font-extrabold text-white">5-Car Wanted Garage &amp; Auto ISO Alerts</h4>
+ <p class="text-[11px] text-slate-300 leading-relaxed">Free members get 1 Wanted Car slot. VIP upgrades your garage to 5 slots plus instant Auto ISO Match Alerts whenever your grails are spotted in the UK.</p>
  </div>
  </div>
 
@@ -617,7 +617,12 @@
  <div class="col-span-2 text-center text-amber-400 font-black">✓</div>
  </div>
  <div class="grid grid-cols-12 items-center px-3.5 py-2.5 bg-amber-500/5">
- <div class="col-span-8 text-white font-semibold">5-Car Wanted Garage &amp; #1 ISO Grail Tag</div>
+ <div class="col-span-8 text-white font-semibold">Wanted Garage Slots &amp; #1 ISO Grail Tag</div>
+ <div class="col-span-2 text-center text-slate-300 font-extrabold">1 Car</div>
+ <div class="col-span-2 text-center text-amber-400 font-black">5 Cars</div>
+ </div>
+ <div class="grid grid-cols-12 items-center px-3.5 py-2.5 bg-amber-500/5">
+ <div class="col-span-8 text-white font-semibold">Automatic ISO Match Alerts &amp; Pings</div>
  <div class="col-span-2 text-center text-slate-600 font-bold">—</div>
  <div class="col-span-2 text-center text-amber-400 font-black">✓</div>
  </div>
@@ -984,31 +989,42 @@
  </div>
 
 
- <!-- 🎯 5-Car Wanted Garage & #1 ISO Grail (VIP / Founding 50 Only) -->
+ <!-- 🎯 Wanted Garage & #1 ISO Grail (1 Free / 5 VIP) -->
  <div class="bg-black/60 border border-amber-500/40 rounded-xl p-3.5 space-y-2.5">
  <div class="flex items-center justify-between gap-2">
  <div class="text-[10px] font-bold text-amber-300 uppercase tracking-wider font-mono flex items-center gap-1.5">
- <span>🎯 5-Car Wanted Garage</span>
+ <span id="wanted-garage-title">🎯 Wanted Garage (1 Free / 5 VIP)</span>
  </div>
  <div class="flex items-center gap-2.5">
  <button type="button" onclick="closeGarageModal(); switchTab('feed'); setFeedStoreFilter('WantedISO');" class="text-[10px] font-extrabold text-radar-green hover:underline uppercase tracking-wider">
  UK ISO Radar ➔
  </button>
- <span id="wanted-garage-count" class="text-[10px] font-mono font-extrabold text-radar-green">0 / 5</span>
+ <span id="wanted-garage-count" class="text-[10px] font-mono font-extrabold text-radar-green">0 / 1</span>
  </div>
  </div>
 
- <!-- VIP Active Controls -->
- <div id="wanted-garage-vip-body" class="hidden space-y-2.5">
- <div class="flex items-center justify-between gap-2 bg-radar-green/10 border border-radar-green/35 rounded-lg px-2.5 py-1.5">
+ <div id="wanted-garage-body" class="space-y-2.5">
+ <!-- VIP Auto ISO Alerts Banner -->
+ <div id="wanted-garage-vip-alerts-pill" class="hidden flex items-center justify-between gap-2 bg-radar-green/10 border border-radar-green/35 rounded-lg px-2.5 py-1.5">
  <span class="text-[10px] font-extrabold text-radar-neon uppercase tracking-wider flex items-center gap-1.5">
  <span class="w-1.5 h-1.5 rounded-full bg-radar-neon animate-pulse"></span>
  <span>🔔 Auto ISO Match Alerts Active</span>
  </span>
- <span class="text-[9px] font-mono text-slate-300">Watching UK Feed</span>
+ <span class="text-[9px] font-mono text-slate-300">5-Car VIP Garage</span>
  </div>
+
+ <!-- Free Tier 1-Car Upsell Note -->
+ <div id="wanted-garage-free-note" class="bg-amber-500/10 border border-amber-500/35 rounded-lg p-2.5 space-y-1.5">
+ <p class="text-[10px] text-slate-200 leading-snug">
+ Free members get <strong class="text-white">1 Wanted Car</strong> slot (shown as your <strong class="text-radar-neon">#1 ISO Grail</strong>). Upgrade to <strong class="text-amber-300">VIP Trade Pass</strong> for <strong class="text-amber-300">5 slots</strong>, Auto ISO Match Alerts &amp; Trade DMs!
+ </p>
+ <button type="button" onclick="closeGarageModal(); switchTab('vip');" class="w-full py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-400 hover:text-black border border-amber-500/50 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider transition">
+ 👑 Expand to 5 Cars &amp; Unlock DMs
+ </button>
+ </div>
+
  <p class="text-[10px] text-slate-400 leading-snug">
- Your <strong class="text-amber-300">#1 ISO Grail</strong> displays right after your @username on every post. Tap <strong class="text-white">★ Set #1 ISO</strong> to swap your top grail anytime.
+ Your <strong class="text-amber-300">#1 ISO Grail</strong> displays right after your @username on every post.
  </p>
  <form id="wanted-car-form" class="flex gap-2">
  <input type="text" id="wanted-car-input" maxlength="60" placeholder="e.g. Hot Wheels Skyline R34 STH" class="flex-1 bg-black border border-radar-border rounded-lg py-2 px-3 text-white text-xs placeholder-slate-500 focus:border-amber-400 outline-none">
@@ -1017,16 +1033,6 @@
  </button>
  </form>
  <div id="wanted-garage-list" class="space-y-1.5"></div>
- </div>
-
- <!-- Free User Locked Prompt -->
- <div id="wanted-garage-locked-body" class="space-y-2">
- <p class="text-[11px] text-slate-300 leading-relaxed">
- 🔒 Exclusive to <strong class="text-amber-300">Founding 50</strong> &amp; <strong class="text-amber-300">Trade Pass VIP</strong> members. Showcase up to 5 wanted cars and pin your <strong class="text-radar-neon">#1 ISO Grail</strong> next to your username.
- </p>
- <button type="button" onclick="closeGarageModal(); switchTab('vip');" class="w-full py-2 rounded-lg bg-amber-500/15 hover:bg-amber-400 hover:text-black border border-amber-500/50 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider transition">
- 👑 Unlock in VIP Trade Pass
- </button>
  </div>
  </div>
 
@@ -1554,9 +1560,13 @@
  return Boolean(currentProfile.isFounder || currentProfile.isSubscriber || isAdminUser());
  }
 
+ function getMaxWantedCars() {
+ return isUserVIP() ? 5 : 1;
+ }
+
  function getPrimaryISOGrail() {
- if (!isUserVIP()) return '';
- const list = Array.isArray(currentProfile.wantedCars) ? currentProfile.wantedCars : [];
+ const maxSlots = getMaxWantedCars();
+ const list = Array.isArray(currentProfile.wantedCars) ? currentProfile.wantedCars.slice(0, maxSlots) : [];
  return (list[0] || '').trim();
  }
 
@@ -3192,15 +3202,16 @@
  // 1. Live profiles loaded from Firestore `users` (or Demo profiles)
  communityWantedProfiles.forEach(p => addOrMerge(p));
 
- // 2. Current user's live Wanted Garage (always up to date immediately)
- if (isUserVIP() && Array.isArray(currentProfile.wantedCars) && currentProfile.wantedCars.length > 0) {
+ // 2. Current user's live Wanted Garage (1 slot Free, 5 slots VIP)
+ const myAllowedWanted = Array.isArray(currentProfile.wantedCars) ? currentProfile.wantedCars.slice(0, getMaxWantedCars()) : [];
+ if (myAllowedWanted.length > 0) {
  addOrMerge({
  uid: currentUser ? currentUser.uid : currentProfile.uid,
  handle: currentProfile.handle || 'Hunter',
  isFounder: currentProfile.isFounder,
  founderNumber: currentProfile.founderNumber,
  isSubscriber: currentProfile.isSubscriber,
- wantedCars: currentProfile.wantedCars
+ wantedCars: myAllowedWanted
  });
  }
 
@@ -3255,10 +3266,7 @@
  Spotted one of these castings on UK pegs? Tap <strong class="text-radar-neon">💬 Offer Trade</strong> to message the collector directly.
  </p>
  </div>
- ${isUserVIP()
- ? `<button type="button" onclick="openGarageModal()" class="shrink-0 px-2.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-[10px] uppercase tracking-wider transition">✏️ My 5</button>`
- : `<button type="button" onclick="switchTab('vip')" class="shrink-0 px-2.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-400 hover:text-black border border-amber-500/50 text-amber-300 font-extrabold text-[10px] uppercase tracking-wider transition">👑 Join VIP</button>`
- }
+ <button type="button" onclick="openGarageModal()" class="shrink-0 px-2.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-[10px] uppercase tracking-wider transition">✏️ My ${getMaxWantedCars()}</button>
  </div>
  `;
 
@@ -4614,10 +4622,11 @@
  }
 
  // ============================================================
- // 5-CAR WANTED GARAGE & #1 ISO GRAIL MANAGEMENT
+ // WANTED GARAGE (1 FREE / 5 VIP) & #1 ISO GRAIL MANAGEMENT
  // ============================================================
  async function persistWantedCars() {
- const list = Array.isArray(currentProfile.wantedCars) ? currentProfile.wantedCars.slice(0, 5) : [];
+ const maxSlots = getMaxWantedCars();
+ const list = Array.isArray(currentProfile.wantedCars) ? currentProfile.wantedCars.slice(0, maxSlots) : [];
  currentProfile.wantedCars = list;
  const primaryIso = getPrimaryISOGrail();
 
@@ -4651,27 +4660,34 @@
  }
 
  function updateGarageWantedList() {
+ const titleEl = document.getElementById('wanted-garage-title');
  const countEl = document.getElementById('wanted-garage-count');
- const vipBody = document.getElementById('wanted-garage-vip-body');
- const lockedBody = document.getElementById('wanted-garage-locked-body');
+ const vipAlertsPill = document.getElementById('wanted-garage-vip-alerts-pill');
+ const freeNote = document.getElementById('wanted-garage-free-note');
  const listEl = document.getElementById('wanted-garage-list');
  const inputEl = document.getElementById('wanted-car-input');
  const addBtn = document.getElementById('wanted-car-add-btn');
- if (!countEl || !vipBody || !lockedBody || !listEl) return;
+ if (!countEl || !listEl) return;
 
  const vip = isUserVIP();
- vipBody.classList.toggle('hidden', !vip);
- lockedBody.classList.toggle('hidden', vip);
+ const maxSlots = getMaxWantedCars();
 
- const cars = Array.isArray(currentProfile.wantedCars) ? currentProfile.wantedCars : [];
- countEl.textContent = `${cars.length} / 5`;
+ if (titleEl) {
+ titleEl.textContent = vip ? '🎯 5-Car Wanted Garage' : '🎯 Wanted Garage (1 Free / 5 VIP)';
+ }
+ if (vipAlertsPill) vipAlertsPill.classList.toggle('hidden', !vip);
+ if (freeNote) freeNote.classList.toggle('hidden', vip);
 
- if (!vip) return;
+ const rawCars = Array.isArray(currentProfile.wantedCars) ? currentProfile.wantedCars : [];
+ const cars = rawCars.slice(0, maxSlots);
+ countEl.textContent = `${cars.length} / ${maxSlots}`;
 
- const isFull = cars.length >= 5;
+ const isFull = cars.length >= maxSlots;
  if (inputEl) {
  inputEl.disabled = isFull;
- inputEl.placeholder = isFull ? 'Wanted Garage full (5 / 5 cars)' : 'e.g. Hot Wheels Skyline R34 STH';
+ inputEl.placeholder = isFull
+ ? (vip ? 'Wanted Garage full (5 / 5 cars)' : 'Free slot full (1/1) — Upgrade to VIP for 5')
+ : 'e.g. Hot Wheels Skyline R34 STH';
  }
  if (addBtn) {
  addBtn.disabled = isFull;
@@ -4708,17 +4724,20 @@
 
  document.getElementById('wanted-car-form').addEventListener('submit', async (e) => {
  e.preventDefault();
- if (!isUserVIP()) {
- showToast("👑 Unlock 5-Car Wanted Garage in VIP Trade Pass!", true);
- return;
- }
  const input = document.getElementById('wanted-car-input');
  const name = input.value.trim();
  if (!name) return;
 
- const list = Array.isArray(currentProfile.wantedCars) ? [...currentProfile.wantedCars] : [];
- if (list.length >= 5) {
+ const vip = isUserVIP();
+ const maxSlots = getMaxWantedCars();
+ const list = Array.isArray(currentProfile.wantedCars) ? [...currentProfile.wantedCars].slice(0, maxSlots) : [];
+
+ if (list.length >= maxSlots) {
+ if (!vip) {
+ showToast("🔒 Free members get 1 Wanted Car. Upgrade to VIP for 5 slots!", true);
+ } else {
  showToast("Your 5-Car Wanted Garage is full (5/5).", true);
+ }
  return;
  }
  if (list.some(c => c.toLowerCase() === name.toLowerCase())) {
@@ -4730,12 +4749,12 @@
  currentProfile.wantedCars = list;
  input.value = '';
  await persistWantedCars();
- showToast(list.length === 1 ? `🎯 Set "${name}" as your #1 ISO Grail!` : `✅ Added "${name}" to Wanted Garage (${list.length}/5)!`);
+ showToast(list.length === 1 ? `🎯 Set "${name}" as your #1 ISO Grail!` : `✅ Added "${name}" to Wanted Garage (${list.length}/${maxSlots})!`);
  });
 
  window.promoteWantedCarToISO = async function(index) {
- if (!isUserVIP()) return;
- const list = Array.isArray(currentProfile.wantedCars) ? [...currentProfile.wantedCars] : [];
+ const maxSlots = getMaxWantedCars();
+ const list = Array.isArray(currentProfile.wantedCars) ? [...currentProfile.wantedCars].slice(0, maxSlots) : [];
  if (index <= 0 || index >= list.length) return;
  const [picked] = list.splice(index, 1);
  list.unshift(picked);
@@ -4745,8 +4764,8 @@
  };
 
  window.removeWantedCar = async function(index) {
- if (!isUserVIP()) return;
- const list = Array.isArray(currentProfile.wantedCars) ? [...currentProfile.wantedCars] : [];
+ const maxSlots = getMaxWantedCars();
+ const list = Array.isArray(currentProfile.wantedCars) ? [...currentProfile.wantedCars].slice(0, maxSlots) : [];
  if (index < 0 || index >= list.length) return;
  const [removed] = list.splice(index, 1);
  currentProfile.wantedCars = list;
