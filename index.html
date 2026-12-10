@@ -703,7 +703,7 @@
  <div id="report-modal" class="fixed inset-0 bg-black/90 z-[100] hidden items-end sm:items-center justify-center backdrop-blur-sm">
  <div class="bg-radar-card w-full max-w-md rounded-t-2xl sm:rounded-2xl border border-radar-border p-5 max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl">
  <div class="flex justify-between items-center mb-4 border-b border-radar-border pb-3">
- <h2 class="text-base font-extrabold text-white uppercase tracking-wider">
+ <h2 id="report-modal-title" class="text-base font-extrabold text-white uppercase tracking-wider">
  <i class="fas fa-satellite-dish text-radar-green mr-2"></i> Log Stock Find
  </h2>
  <button type="button" onclick="closeReportModal()" class="text-slate-400 hover:text-white bg-black/60 border border-radar-border rounded-full w-8 h-8 flex items-center justify-center transition">
@@ -798,7 +798,7 @@
 
  <div class="flex gap-2.5 pt-2">
  <button type="button" onclick="closeReportModal()" class="flex-1 bg-black border border-radar-border text-slate-300 py-3 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-slate-800 transition">Cancel</button>
- <button type="submit" class="flex-1 bg-radar-green text-black py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider hover:bg-green-400 transition shadow-[0_0_16px_rgba(34,197,94,0.35)]">
+ <button id="report-submit-btn" type="submit" class="flex-1 bg-radar-green text-black py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider hover:bg-green-400 transition shadow-[0_0_16px_rgba(34,197,94,0.35)]">
  Transmit Intel
  </button>
  </div>
@@ -3458,6 +3458,7 @@
  <button type="button" onclick="startTradeDM('${escapeHTML(r.user || 'Hunter')}', '${escapeHTML(carTitle)}', '${escapeHTML(r.uid || '')}')" class="px-2.5 py-1.5 rounded-lg bg-black/60 hover:bg-radar-green hover:text-black border border-radar-green/40 text-radar-green text-[10px] font-extrabold uppercase tracking-wider transition inline-flex items-center gap-1">
  💬 DM
  </button>
+ ${canDelete ? `<button type="button" onclick="editReport('${escapeHTML(r.id)}')" class="px-2 py-1.5 rounded-lg bg-sky-950/60 hover:bg-sky-900/70 border border-sky-700/50 text-sky-300 text-[10px] font-extrabold uppercase tracking-wider transition inline-flex items-center gap-1" title="Edit post"><i class="fas fa-pen"></i><span>Edit</span></button>` : ''}
  ${canDelete ? `<button type="button" onclick="deleteReport('${escapeHTML(r.id)}')" class="px-2 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/70 border border-red-800/50 text-red-400 text-[10px] font-bold transition inline-flex items-center justify-center" title="Delete post"><i class="fas fa-trash-alt"></i></button>` : ''}
  ${canBan ? `<button type="button" onclick="banUser('${escapeHTML(r.uid || '')}', '${escapeHTML(r.user || 'Hunter')}')" class="px-2 py-1.5 rounded-lg bg-red-950/75 hover:bg-red-700 hover:text-white border border-red-500/50 text-red-300 text-[10px] font-extrabold uppercase tracking-wider transition inline-flex items-center gap-1" title="Ban @${escapeHTML(r.user || 'Hunter')}">🔨 Ban</button>` : ''}
  </div>
@@ -3622,11 +3623,18 @@
  m.classList.remove('flex');
  };
 
+ let editingReportId = null;
+
  window.openReportModal = function() {
  if (currentProfile.banned) {
  openBannedModal();
  return;
  }
+ editingReportId = null;
+ document.getElementById('report-form').reset();
+ document.getElementById('custom-store-wrap').classList.add('hidden');
+ document.getElementById('report-modal-title').innerHTML = '<i class="fas fa-satellite-dish text-radar-green mr-2"></i> Log Stock Find';
+ document.getElementById('report-submit-btn').textContent = 'Transmit Intel';
  pendingFuzzedGPS = null;
  clearPendingPhoto();
  document.getElementById('gps-status-text').textContent = 'Optional — uses city center if off';
@@ -3635,7 +3643,64 @@
  modal.classList.add('flex');
  };
 
+ window.editReport = function(reportId) {
+ if (currentProfile.banned) {
+ openBannedModal();
+ return;
+ }
+ const rep = allReports.find(r => r.id === reportId);
+ if (!rep) return;
+
+ const myUid = currentUser ? currentUser.uid : currentProfile.uid;
+ const isOwner = (Boolean(currentUser) || isDemoMode) && ((rep.uid && rep.uid === myUid) || (Boolean(currentProfile.handle) && rep.user === currentProfile.handle));
+ if (!isOwner && !isAdminUser()) {
+ showToast("You can only edit your own stock finds.", true);
+ return;
+ }
+
+ editingReportId = reportId;
+ document.getElementById('report-modal-title').innerHTML = '<i class="fas fa-pen text-radar-green mr-2"></i> Edit Stock Find';
+ document.getElementById('report-submit-btn').textContent = 'Save Changes';
+
+ document.getElementById('input-car').value = rep.car || rep.grail || '';
+
+ const raritySel = document.getElementById('input-rarity');
+ const validRarities = Array.from(raritySel.options).map(o => o.value);
+ raritySel.value = validRarities.includes(rep.rarity) ? rep.rarity : 'Mainline';
+
+ const storeSel = document.getElementById('input-store-select');
+ const knownStores = ['Tesco', 'Asda', 'Smyths', 'B&M', 'Entertainer', 'Aldi'];
+ if (knownStores.includes(rep.store)) {
+ storeSel.value = rep.store;
+ document.getElementById('custom-store-wrap').classList.add('hidden');
+ document.getElementById('input-store-custom').value = '';
+ } else {
+ storeSel.value = 'Other';
+ document.getElementById('custom-store-wrap').classList.remove('hidden');
+ document.getElementById('input-store-custom').value = rep.store || '';
+ }
+
+ document.getElementById('input-city').value = rep.city || '';
+ document.getElementById('input-details').value = rep.notes || rep.details || '';
+
+ pendingFuzzedGPS = rep.location || null;
+ document.getElementById('gps-status-text').textContent = rep.location ? 'Keeping existing pin (or tap Use GPS)' : 'Optional — uses city center if off';
+
+ clearPendingPhoto();
+ if (rep.photo) {
+ pendingPhotoDataUrl = rep.photo;
+ document.getElementById('photo-preview-img').src = rep.photo;
+ document.getElementById('photo-preview-wrap').classList.remove('hidden');
+ document.getElementById('photo-status-text').textContent = '✅ Existing photo kept';
+ }
+
+ const modal = document.getElementById('report-modal');
+ modal.classList.remove('hidden');
+ modal.classList.add('flex');
+ };
+
  window.closeReportModal = function() {
+ editingReportId = null;
  const modal = document.getElementById('report-modal');
  modal.classList.add('hidden');
  modal.classList.remove('flex');
@@ -3682,6 +3747,48 @@
  const city = document.getElementById('input-city').value.trim();
  const notes = document.getElementById('input-details').value.trim();
  const location = pendingFuzzedGPS || getApproxUKCoords(city);
+
+ if (editingReportId) {
+ const targetId = editingReportId;
+ const updatedFields = {
+ car,
+ grail: car,
+ rarity,
+ store,
+ city,
+ notes,
+ photo: pendingPhotoDataUrl || null,
+ location
+ };
+
+ if (!isDemoMode && db) {
+ try {
+ await updateDoc(doc(db, 'reports', targetId), {
+ ...updatedFields,
+ editedAt: serverTimestamp()
+ });
+ } catch (err) {
+ console.error("Error updating report:", err);
+ showToast("Error updating post in Firebase.", true);
+ return;
+ }
+ } else {
+ const idx = allReports.findIndex(r => r.id === targetId);
+ if (idx !== -1) {
+ allReports[idx] = { ...allReports[idx], ...updatedFields };
+ }
+ renderFeed();
+ if (map) renderMapMarkers();
+ }
+
+ document.getElementById('report-form').reset();
+ document.getElementById('custom-store-wrap').classList.add('hidden');
+ pendingFuzzedGPS = null;
+ clearPendingPhoto();
+ closeReportModal();
+ showToast("✏️ Stock post updated!");
+ return;
+ }
 
  const newReport = {
  car,
