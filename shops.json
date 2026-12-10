@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-10T07:33:01.709Z",
+  "lastUpdated": "2026-12-10T13:24:45.718Z",
   "shops": [
     {
       "id": "modelmatic",
@@ -27,8 +27,8 @@
         0,
         0,
         0,
-        0,
-        37,
+        16,
+        21,
         46,
         0,
         0,
@@ -37,8 +37,8 @@
         0,
         4,
         0,
-        0,
-        39,
+        10,
+        29,
         0,
         0,
         0,
@@ -102,11 +102,10 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 668,
-      "new7d": 5,
-      "arrivals30dTotal": 18,
+      "inStock": 665,
+      "new7d": 7,
+      "arrivals30dTotal": 19,
       "dailyArrivals": [
-        0,
         0,
         0,
         0,
@@ -115,12 +114,13 @@
         0,
         2,
         0,
+        0,
         3,
         0,
         0,
         0,
         0,
-        8,
+        7,
         0,
         0,
         0,
@@ -133,11 +133,25 @@
         1,
         0,
         0,
-        0,
-        4,
+        1,
+        5,
         0
       ],
       "latestDrops": [
+        {
+          "title": "Hot Wheels Pop Culture HW Custom GMC Panel Van 4LB Mattel JJT84",
+          "price": "£8.99",
+          "url": "https://www.jadlamracingmodels.com/products/hot-wheels-pop-culture-hw-custom-gmc-panel-van-4lb-mattel-jjt84",
+          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/hxd63-978a-jrp33_80567-c71e5922.jpg?v=1796749631",
+          "createdAt": "2026-12-08T17:17:37+00:00"
+        },
+        {
+          "title": "Herpa Snapfit Airbus A380 British Airways G-XLEL (1:250)",
+          "price": "£27.49",
+          "url": "https://www.jadlamracingmodels.com/products/herpa-snapfit-airbus-a380-british-airways-g-xlel-1-250",
+          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/ha615075_1-f8e8ec38.jpg?v=1796662234",
+          "createdAt": "2026-12-07T16:52:39+00:00"
+        },
         {
           "title": "Hot Wheels Team Transport Wave 978M - Porsche 911 Rexy, Cayenne & F-150 Raptor",
           "price": "£69.95",
@@ -153,25 +167,11 @@
           "createdAt": "2026-11-25T06:37:14+00:00"
         },
         {
-          "title": "Oxford Diecast Ford Transit MkV Network Rail Speed Camera Van OO Gauge 76FT026",
-          "price": "£11.99",
-          "url": "https://www.jadlamracingmodels.com/products/oxford-diecast-ford-transit-mkv-network-rail-speed-camera-van-oo-gauge-76ft026",
-          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/od76ft026_1.jpg?v=1758886198",
-          "createdAt": "2026-11-25T06:37:14+00:00"
-        },
-        {
           "title": "Oxford Diecast 76DIS006 Land Rover Discovery 4 West Midlands Police OO Gauge",
           "price": "£12.99",
           "url": "https://www.jadlamracingmodels.com/products/oxford-diecast-76dis006-land-rover-discovery-4-west-midlands-police-oo-gauge",
           "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/od76dis006_27f5011a-e07d-4c28-8cd6-78061d98b655.jpg?v=1758886198",
           "createdAt": "2026-11-25T06:37:11+00:00"
-        },
-        {
-          "title": "Oxford Diecast 76105007 Ford Anglia Light Blue/Ermine White OO Gauge",
-          "price": "£10.99",
-          "url": "https://www.jadlamracingmodels.com/products/oxford-diecast-76105007-ford-anglia-light-blue-ermine-white-oo-gauge",
-          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/od76105007_f856eb7a-28e7-4a39-8a68-a9c2448baa73.jpg?v=1758883668",
-          "createdAt": "2026-11-25T06:37:10+00:00"
         }
       ]
     },
@@ -240,7 +240,7 @@
       ],
       "status": "live",
       "tracked": 624,
-      "inStock": 323,
+      "inStock": 324,
       "new7d": 7,
       "arrivals30dTotal": 30,
       "dailyArrivals": [
@@ -257,10 +257,10 @@
         0,
         0,
         0,
-        0,
         2,
         0,
-        21,
+        6,
+        15,
         0,
         0,
         0,
@@ -327,22 +327,21 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 853,
-      "new7d": 12,
-      "arrivals30dTotal": 146,
+      "inStock": 854,
+      "new7d": 16,
+      "arrivals30dTotal": 150,
       "dailyArrivals": [
+        6,
+        4,
         0,
-        8,
-        2,
-        18,
-        5,
-        17,
-        2,
-        13,
-        36,
-        15,
+        23,
+        12,
+        6,
+        1,
+        49,
+        10,
         7,
-        0,
+        5,
         0,
         0,
         1,
@@ -350,53 +349,54 @@
         3,
         0,
         0,
+        0,
         1,
         0,
-        4,
-        1,
+        5,
+        0,
         1,
         8,
         0,
         0,
         0,
-        0,
-        3
+        3,
+        4
       ],
       "latestDrops": [
+        {
+          "title": "Norev 1:12 Scale Diecast - 1987 Ferrari F40, Red - 127902",
+          "price": "£164.95",
+          "url": "https://superfastdiecast.co.uk/products/norev-1-12-scale-diecast-1987-ferrari-f40-red-127902",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/norev-127902-scaled_1.jpg?v=1796904760",
+          "createdAt": "2026-12-10T12:13:52+00:00"
+        },
+        {
+          "title": "Whitebox 1:24 Scale Diecast Model Car - 1992 Ford Escort RS Cosworth, Mallard Green - WB124130",
+          "price": "£39.95",
+          "url": "https://superfastdiecast.co.uk/products/whitebox-1-24-scale-diecast-model-car-1992-ford-escort-rs-cosworth-mallard-green-wb124130",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/ford-escort-rs-1-24-whitebox_jpg.webp?v=1796904189",
+          "createdAt": "2026-12-10T12:05:02+00:00"
+        },
+        {
+          "title": "Norev 1:18 Scale Diecast - 1989 VW Volkswagen Golf Mk2 GTi,  Diamond Silver - 188584",
+          "price": "£79.95",
+          "url": "https://superfastdiecast.co.uk/products/norev-1-18-scale-diecast-1989-vw-volkswagen-golf-mk2-gti-diamond-silver-188584",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/s-l1600_1177d11d-c4d1-4847-ab01-b411d6a58660.webp?v=1796899029",
+          "createdAt": "2026-12-10T10:39:54+00:00"
+        },
+        {
+          "title": "NoRev 1:18 Scale Diecast, 1994 Peugeot 306 Cabriolet, Diablo Red - 184930",
+          "price": "£72.95",
+          "url": "https://superfastdiecast.co.uk/products/norev-1-18-scale-diecast-1994-peugeot-306-cabriolet-diablo-red-184930",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/s-l1600_35d890e7-cef3-46d1-9e47-26e9c3555cf8.webp?v=1796898360",
+          "createdAt": "2026-12-10T10:27:32+00:00"
+        },
         {
           "title": "SOLIDO 1:18 Scale - 2024 BMW M4 Competition w/Performance Parts, Alpine White - S1814502",
           "price": "£54.95",
           "url": "https://superfastdiecast.co.uk/products/solido-1-18-scale-2024-bmw-m4-competition-w-performance-parts-alpine-white-s1814502",
           "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/s-l1600_c8e4e3bb-de5c-4f94-bfaf-c2a747550a67.webp?v=1796817889",
           "createdAt": "2026-12-09T12:09:26+00:00"
-        },
-        {
-          "title": "NoRev 1:43 Scale Diecast, 1973 Volkswagen Beetle No53 Herbie, White- 841110",
-          "price": "£18.95",
-          "url": "https://superfastdiecast.co.uk/products/norev-1-43-scale-diecast-1973-volkswagen-beetle-no53-herbie-white-841110",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/s-l1600_05e082c1-e2cd-4fd8-bfda-bebf2c54ac5b.webp?v=1796816590",
-          "createdAt": "2026-12-09T11:44:33+00:00"
-        },
-        {
-          "title": "CULT 1:18 Scale 1980-1984 SAAB 900 Turbo, Black - CML099-3",
-          "price": "£184.95",
-          "url": "https://superfastdiecast.co.uk/products/cult-1-18-scale-1980-1984-saab-900-turbo-black-cml099-3",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/culcml099-3.png?v=1796805988",
-          "createdAt": "2026-12-09T08:47:04+00:00"
-        },
-        {
-          "title": "WERK 83 1:18 - Ford Capri RS 3100 #4 Sieger ETCC Zandvoort 1974 Stommelen/Mass - W1801102",
-          "price": "£79.95",
-          "url": "https://superfastdiecast.co.uk/products/werk-83-1-18-ford-capri-rs-3100-4-sieger-etcc-zandvoort-1974-stommelen-mass-w1801102",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/ixow1801102.png?v=1796411991",
-          "createdAt": "2026-12-04T19:20:49+00:00"
-        },
-        {
-          "title": "WERK 83 1:18 - Porsche 911 GT1 #25 Pre Qualifying 24h Le Mans 1997 Dalmas/Boutsen/Stuck - W18012006",
-          "price": "£69.95",
-          "url": "https://superfastdiecast.co.uk/products/werk-83-1-18-porsche-911-gt1-25-pre-qualifying-24h-le-mans-1997-dalmas-boutsen-stuck-w18012006",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/ixow18012006.png?v=1796411315",
-          "createdAt": "2026-12-04T19:09:48+00:00"
         }
       ]
     }
