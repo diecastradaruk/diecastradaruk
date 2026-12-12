@@ -3518,74 +3518,83 @@
  return new Date(0);
  }
 
- async function resolveChannelIdFromHandle(handleUrl) {
- if (!handleUrl) return '';
- const targets = [handleUrl];
- const allOriginsUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(handleUrl)}`;
- targets.push(allOriginsUrl);
-
- for (const url of targets) {
+ const CHANNEL_ID_CACHE_KEY = 'dr_yt_channel_ids_v1';
+ let cachedChannelIds = {};
  try {
- const res = await fetch(url, { cache: 'no-store' });
- if (!res.ok) continue;
- const html = await res.text();
+ cachedChannelIds = JSON.parse(localStorage.getItem(CHANNEL_ID_CACHE_KEY) || '{}') || {};
+ } catch {
+ cachedChannelIds = {};
+ }
+
+ function saveCachedChannelId(handle, cid) {
+ if (!handle || !cid) return;
+ cachedChannelIds[handle] = cid;
+ try {
+ localStorage.setItem(CHANNEL_ID_CACHE_KEY, JSON.stringify(cachedChannelIds));
+ } catch {}
+ }
+
+ async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+ const controller = new AbortController();
+ const timer = setTimeout(() => controller.abort(), timeoutMs);
+ try {
+ return await fetch(url, { ...options, signal: controller.signal });
+ } finally {
+ clearTimeout(timer);
+ }
+ }
+
+ async function resolveChannelIdFromHandle(creator) {
+ if (!creator) return '';
+ if (creator.channelId && creator.channelId.trim().startsWith('UC')) {
+ return creator.channelId.trim();
+ }
+ if (cachedChannelIds[creator.handle] && cachedChannelIds[creator.handle].startsWith('UC')) {
+ return cachedChannelIds[creator.handle];
+ }
+ const handleUrl = creator.channelUrl;
+ if (!handleUrl) return '';
+
+ const proxyUrls = [
+ `https://api.allorigins.win/raw?url=${encodeURIComponent(handleUrl)}`,
+ `https://corsproxy.io/?${encodeURIComponent(handleUrl)}`,
+ `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(handleUrl)}`
+ ];
+
  const patterns = [
  /"channelId"\s*:\s*"(UC[A-Za-z0-9_-]{22})"/,
  /"externalId"\s*:\s*"(UC[A-Za-z0-9_-]{22})"/,
+ /"browseId"\s*:\s*"(UC[A-Za-z0-9_-]{22})"/,
  /channel_id=(UC[A-Za-z0-9_-]{22})/
  ];
+
+ for (const url of proxyUrls) {
+ try {
+ const res = await fetchWithTimeout(url, {}, 7500);
+ if (!res.ok) continue;
+ const html = await res.text();
  for (const pat of patterns) {
  const m = html.match(pat);
- if (m && m[1]) return m[1];
+ if (m && m[1]) {
+ saveCachedChannelId(creator.handle, m[1]);
+ return m[1];
+ }
  }
  } catch {}
  }
  return '';
  }
 
- async function fetchChannelVideos(creator) {
+ function parseAtomEntries(xmlText, creator) {
  const items = [];
- const cid = (creator.channelId || '').trim();
- if (!cid.startsWith('UC')) return items;
-
- const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${cid}`;
- try {
- const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}&t=${Date.now()}`, { cache: 'no-store' });
- if (res.ok) {
- const data = await res.json();
- if (data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
- data.items.slice(0, 3).forEach(item => {
- const ytId = extractYouTubeId(item.link) || extractYouTubeId(item.guid);
- if (!ytId) return;
- items.push({
- id: 'rss-' + ytId,
- title: item.title || `${creator.name} Upload`,
- youtubeId: ytId,
- creator: creator.name,
- handle: creator.handle,
- likes: 0,
- liked: false,
- timestamp: parseYouTubeDate(item.pubDate)
- });
- });
- }
- }
- } catch (err) {
- console.warn(`rss2json skipped for ${creator.name}:`, err);
- }
-
- if (items.length === 0) {
- try {
- const xmlRes = await fetch(`${feedUrl}&t=${Date.now()}`, { cache: 'no-store' });
- if (xmlRes.ok) {
- const xmlText = await xmlRes.text();
+ if (!xmlText || !xmlText.includes('<entry')) return items;
  const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
  const entries = Array.from(doc.querySelectorAll('entry')).slice(0, 3);
  entries.forEach(entry => {
- const vidEl = entry.getElementsByTagName('yt:videoId')[0];
+ const vidEl = entry.getElementsByTagName('yt:videoId')[0] || entry.getElementsByTagName('videoId')[0];
  const linkEl = entry.querySelector('link');
  const titleEl = entry.querySelector('title');
- const pubEl = entry.querySelector('published');
+ const pubEl = entry.querySelector('published') || entry.querySelector('updated');
  const ytId = (vidEl && vidEl.textContent.trim()) || extractYouTubeId(linkEl && linkEl.getAttribute('href'));
  if (!ytId) return;
  items.push({
@@ -3599,33 +3608,76 @@
  timestamp: parseYouTubeDate(pubEl && pubEl.textContent.trim())
  });
  });
- }
- } catch (xmlErr) {
- console.warn(`Direct YouTube RSS skipped for ${creator.name}:`, xmlErr);
- }
+ return items;
  }
 
- return items;
+ async function fetchChannelVideos(creator) {
+ const cid = (creator.channelId || '').trim();
+ if (!cid.startsWith('UC')) return [];
+
+ const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${cid}`;
+
+ // 1. rss2json (omit custom cache-bust param inside rss_url so rss2json returns clean cached/fresh items reliably)
+ try {
+ const res = await fetchWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`, {}, 7500);
+ if (res.ok) {
+ const data = await res.json();
+ if (data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
+ const parsed = [];
+ data.items.slice(0, 3).forEach(item => {
+ const ytId = extractYouTubeId(item.link) || extractYouTubeId(item.guid);
+ if (!ytId) return;
+ parsed.push({
+ id: 'rss-' + ytId,
+ title: item.title || `${creator.name} Upload`,
+ youtubeId: ytId,
+ creator: creator.name,
+ handle: creator.handle,
+ likes: 0,
+ liked: false,
+ timestamp: parseYouTubeDate(item.pubDate)
+ });
+ });
+ if (parsed.length > 0) return parsed;
+ }
+ }
+ } catch {}
+
+ // 2. CORS proxy XML fallbacks for YouTube's official Atom feed
+ const xmlProxies = [
+ `https://api.allorigins.win/raw?url=${encodeURIComponent(feedUrl)}`,
+ `https://corsproxy.io/?${encodeURIComponent(feedUrl)}`,
+ `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(feedUrl)}`
+ ];
+
+ for (const proxyUrl of xmlProxies) {
+ try {
+ const xmlRes = await fetchWithTimeout(proxyUrl, {}, 7500);
+ if (!xmlRes.ok) continue;
+ const xmlText = await xmlRes.text();
+ const parsed = parseAtomEntries(xmlText, creator);
+ if (parsed.length > 0) return parsed;
+ } catch {}
+ }
+
+ return [];
  }
 
  async function loadCreatorRssFeeds() {
+ const countEl = document.getElementById('videos-count-label');
+ if (countEl) countEl.textContent = 'Scanning YouTube...';
+
  const results = await Promise.all(CREATOR_CHANNELS.map(async (creator) => {
- let items = await fetchChannelVideos(creator);
- if (items.length === 0 && creator.channelUrl) {
- const resolvedId = await resolveChannelIdFromHandle(creator.channelUrl);
- if (resolvedId) {
- creator.channelId = resolvedId;
- items = await fetchChannelVideos(creator);
- }
- }
- return items;
+ const resolvedId = await resolveChannelIdFromHandle(creator);
+ if (resolvedId) creator.channelId = resolvedId;
+ return await fetchChannelVideos(creator);
  }));
 
  const fetched = results.flat().sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime());
  if (fetched.length > 0) {
  rssCreatorVideos = fetched;
- renderCreatorVideosUI();
  }
+ renderCreatorVideosUI();
  }
 
  function renderCreatorVideosUI() {
@@ -5228,4 +5280,4 @@
  initApp();
  </script>
 </body>
-</html>s
+</html>
