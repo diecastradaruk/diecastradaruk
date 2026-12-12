@@ -3505,21 +3505,34 @@
  renderCreatorVideosUI();
  };
 
+ function parseYouTubeDate(rawDate) {
+ if (!rawDate) return new Date(0);
+ if (rawDate instanceof Date) return Number.isNaN(rawDate.getTime()) ? new Date(0) : rawDate;
+ if (typeof rawDate === 'string') {
+ const normalized = rawDate.trim().replace(' ', 'T');
+ const parsed = new Date(normalized);
+ if (!Number.isNaN(parsed.getTime())) return parsed;
+ const fallback = new Date(rawDate);
+ if (!Number.isNaN(fallback.getTime())) return fallback;
+ }
+ return new Date(0);
+ }
+
  async function loadCreatorRssFeeds() {
  const configured = CREATOR_CHANNELS.filter(c => c.channelId && c.channelId.trim().startsWith('UC'));
  if (configured.length === 0) return;
 
  const results = await Promise.all(configured.map(async (creator) => {
  const items = [];
+ const cid = creator.channelId.trim();
+ const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${cid}`;
  try {
- const rssUrl = encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?channel_id=${creator.channelId.trim()}`);
- const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
- if (!res.ok) return items;
+ const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}&t=${Date.now()}`, { cache: 'no-store' });
+ if (res.ok) {
  const data = await res.json();
- if (data.status !== 'ok' || !Array.isArray(data.items)) return items;
-
+ if (data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
  data.items.slice(0, 3).forEach(item => {
- const ytId = extractYouTubeId(item.link);
+ const ytId = extractYouTubeId(item.link) || extractYouTubeId(item.guid);
  if (!ytId) return;
  items.push({
  id: 'rss-' + ytId,
@@ -3529,16 +3542,50 @@
  handle: creator.handle,
  likes: 0,
  liked: false,
- timestamp: item.pubDate ? new Date(item.pubDate) : new Date()
+ timestamp: parseYouTubeDate(item.pubDate)
  });
  });
+ }
+ }
  } catch (err) {
- console.warn(`RSS feed skipped for ${creator.name}:`, err);
+ console.warn(`rss2json skipped for ${creator.name}:`, err);
+ }
+
+ // Fallback to direct YouTube Atom feed if rss2json misses recent uploads or fails
+ if (items.length === 0) {
+ try {
+ const xmlRes = await fetch(`${feedUrl}&t=${Date.now()}`, { cache: 'no-store' });
+ if (xmlRes.ok) {
+ const xmlText = await xmlRes.text();
+ const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+ const entries = Array.from(doc.querySelectorAll('entry')).slice(0, 3);
+ entries.forEach(entry => {
+ const vidEl = entry.getElementsByTagName('yt:videoId')[0];
+ const linkEl = entry.querySelector('link');
+ const titleEl = entry.querySelector('title');
+ const pubEl = entry.querySelector('published');
+ const ytId = (vidEl && vidEl.textContent.trim()) || extractYouTubeId(linkEl && linkEl.getAttribute('href'));
+ if (!ytId) return;
+ items.push({
+ id: 'rss-' + ytId,
+ title: (titleEl && titleEl.textContent.trim()) || `${creator.name} Upload`,
+ youtubeId: ytId,
+ creator: creator.name,
+ handle: creator.handle,
+ likes: 0,
+ liked: false,
+ timestamp: parseYouTubeDate(pubEl && pubEl.textContent.trim())
+ });
+ });
+ }
+ } catch (xmlErr) {
+ console.warn(`Direct YouTube RSS skipped for ${creator.name}:`, xmlErr);
+ }
  }
  return items;
  }));
 
- const fetched = results.flat().sort((a, b) => b.timestamp - a.timestamp);
+ const fetched = results.flat().sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime());
  if (fetched.length > 0) {
  rssCreatorVideos = fetched;
  renderCreatorVideosUI();
@@ -3546,9 +3593,9 @@
  }
 
  function renderCreatorVideosUI() {
- const filteredRss = rssCreatorVideos.filter(v =>
- activeVideoCreator === 'All' || v.creator === activeVideoCreator
- );
+ const filteredRss = rssCreatorVideos
+ .filter(v => activeVideoCreator === 'All' || v.creator === activeVideoCreator)
+ .sort((a, b) => parseYouTubeDate(b.timestamp).getTime() - parseYouTubeDate(a.timestamp).getTime());
  const visibleCreators = CREATOR_CHANNELS.filter(c =>
  activeVideoCreator === 'All' || c.name === activeVideoCreator
  );
