@@ -3518,13 +3518,36 @@
  return new Date(0);
  }
 
- async function loadCreatorRssFeeds() {
- const configured = CREATOR_CHANNELS.filter(c => c.channelId && c.channelId.trim().startsWith('UC'));
- if (configured.length === 0) return;
+ async function resolveChannelIdFromHandle(handleUrl) {
+ if (!handleUrl) return '';
+ const targets = [handleUrl];
+ const allOriginsUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(handleUrl)}`;
+ targets.push(allOriginsUrl);
 
- const results = await Promise.all(configured.map(async (creator) => {
+ for (const url of targets) {
+ try {
+ const res = await fetch(url, { cache: 'no-store' });
+ if (!res.ok) continue;
+ const html = await res.text();
+ const patterns = [
+ /"channelId"\s*:\s*"(UC[A-Za-z0-9_-]{22})"/,
+ /"externalId"\s*:\s*"(UC[A-Za-z0-9_-]{22})"/,
+ /channel_id=(UC[A-Za-z0-9_-]{22})/
+ ];
+ for (const pat of patterns) {
+ const m = html.match(pat);
+ if (m && m[1]) return m[1];
+ }
+ } catch {}
+ }
+ return '';
+ }
+
+ async function fetchChannelVideos(creator) {
  const items = [];
- const cid = creator.channelId.trim();
+ const cid = (creator.channelId || '').trim();
+ if (!cid.startsWith('UC')) return items;
+
  const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${cid}`;
  try {
  const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}&t=${Date.now()}`, { cache: 'no-store' });
@@ -3551,7 +3574,6 @@
  console.warn(`rss2json skipped for ${creator.name}:`, err);
  }
 
- // Fallback to direct YouTube Atom feed if rss2json misses recent uploads or fails
  if (items.length === 0) {
  try {
  const xmlRes = await fetch(`${feedUrl}&t=${Date.now()}`, { cache: 'no-store' });
@@ -3580,6 +3602,20 @@
  }
  } catch (xmlErr) {
  console.warn(`Direct YouTube RSS skipped for ${creator.name}:`, xmlErr);
+ }
+ }
+
+ return items;
+ }
+
+ async function loadCreatorRssFeeds() {
+ const results = await Promise.all(CREATOR_CHANNELS.map(async (creator) => {
+ let items = await fetchChannelVideos(creator);
+ if (items.length === 0 && creator.channelUrl) {
+ const resolvedId = await resolveChannelIdFromHandle(creator.channelUrl);
+ if (resolvedId) {
+ creator.channelId = resolvedId;
+ items = await fetchChannelVideos(creator);
  }
  }
  return items;
