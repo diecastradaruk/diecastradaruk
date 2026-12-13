@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+</html><!DOCTYPE html>
 <html lang="en">
 <head>
  <meta charset="UTF-8">
@@ -244,7 +244,7 @@
  <main class="max-w-md mx-auto w-full px-3.5 pt-3.5 pb-24 space-y-4">
 
  <!-- ====================================== -->
- <!-- TOP PROMO CARDS (ABOVE TABS) -->
+ <!-- TOP PROMO CARDS (ABOVE FUN FACT & TABS) -->
  <!-- ====================================== -->
  <div class="space-y-3">
  <!-- Card 1: Founding Hunter / Trade Pass (£1.49/mo future fee) -->
@@ -307,6 +307,21 @@
  </div>
 
  <!-- ====================================== -->
+ <!-- 🔥 DIECAST FUN FACT OF THE DAY (SWAPPED ABOVE TABS) -->
+ <!-- ====================================== -->
+ <div class="bg-radar-card border border-radar-border rounded-2xl p-3.5 shadow-lg space-y-2">
+ <div class="flex items-center justify-between gap-2">
+ <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-radar-green/15 border border-radar-green/40 text-radar-neon text-[10px] font-black uppercase tracking-wider">
+ 🔥 DIECAST FUN FACT OF THE DAY
+ </span>
+ <button type="button" onclick="cycleFunFact()" class="text-[10px] font-bold text-slate-400 hover:text-radar-green bg-black/50 border border-radar-border hover:border-radar-green/50 px-2.5 py-1 rounded-lg transition shrink-0">
+ Next Fact ↻
+ </button>
+ </div>
+ <p id="daily-fun-fact-text" class="text-xs text-slate-200 leading-relaxed font-medium"></p>
+ </div>
+
+ <!-- ====================================== -->
  <!-- 5-TAB NAVIGATION BAR -->
  <!-- 📡 FEED | 🗺️ RADAR | 🏪 SHOPS | 🎬 VIDEOS | 👑 VIP -->
  <!-- ====================================== -->
@@ -332,19 +347,6 @@
  <!-- TAB 1: 📡 FEED (MAP-FREE COMMUNITY FEED)-->
  <!-- ====================================== -->
  <section id="tab-panel-feed" class="space-y-4">
- <!-- 🔥 DIECAST FUN FACT OF THE DAY (22 Real Facts, Daily Rotation) -->
- <div class="bg-radar-card border border-radar-border rounded-2xl p-3.5 shadow-lg space-y-2">
- <div class="flex items-center justify-between gap-2">
- <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-radar-green/15 border border-radar-green/40 text-radar-neon text-[10px] font-black uppercase tracking-wider">
- 🔥 DIECAST FUN FACT OF THE DAY
- </span>
- <button type="button" onclick="cycleFunFact()" class="text-[10px] font-bold text-slate-400 hover:text-radar-green bg-black/50 border border-radar-border hover:border-radar-green/50 px-2.5 py-1 rounded-lg transition shrink-0">
- Next Fact ↻
- </button>
- </div>
- <p id="daily-fun-fact-text" class="text-xs text-slate-200 leading-relaxed font-medium"></p>
- </div>
-
  <!-- Search Bar -->
  <div class="relative">
  <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
