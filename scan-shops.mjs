@@ -48,6 +48,26 @@ const SHOPS = [
     color: '#ef4444',
     shipping: 'UK Diecast & Resin',
     tags: ['1:64', '1:43', '1:18']
+  },
+  {
+    id: 'phillipshobbies',
+    name: 'Phillips Hobbies',
+    url: 'https://www.phillipshobbies.co.uk',
+    collection: 'diecast-models',
+    badge: 'PH',
+    color: '#06b6d4',
+    shipping: 'UK Hobby & Diecast Shop',
+    tags: ['Diecast', 'Oxford', 'Corgi']
+  },
+  {
+    id: 'rmtoys',
+    name: 'R.M. Toys Ltd',
+    url: 'https://www.rmtoys.co.uk',
+    collection: 'model-cars',
+    badge: 'RM',
+    color: '#ec4899',
+    shipping: 'UK Diecast & Model Cars',
+    tags: ['Diecast', '1:43', 'Corgi']
   }
 ];
 
