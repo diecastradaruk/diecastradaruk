@@ -901,97 +901,6 @@
  </button>
  </div>
 
- <!-- Hunter Handle Editor -->
- <form id="handle-form" class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2.5">
- <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono">Hunter Handle</label>
- <div class="flex gap-2">
- <div class="relative flex-1">
- <span class="absolute left-3 top-1/2 -translate-y-1/2 text-radar-green font-bold text-sm">@</span>
- <input type="text" id="garage-handle-input" minlength="3" maxlength="20" placeholder="Enter your handle" class="w-full bg-black border border-radar-border rounded-lg py-2 pl-7 pr-3 text-white text-sm focus:border-radar-green outline-none">
- </div>
- <button type="submit" class="bg-radar-green text-black px-4 py-2 rounded-lg font-extrabold text-xs uppercase tracking-wider hover:bg-green-400 transition shrink-0">
- Save
- </button>
- </div>
- </form>
-
- <!-- Hunter Rank Progress -->
- <div class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2">
- <div class="flex items-center justify-between">
- <div>
- <div class="text-[10px] text-slate-400 uppercase tracking-wider font-mono">Hunter Rank</div>
- <div id="garage-rank-label" class="text-sm font-extrabold text-white mt-0.5">🔰 ROOKIE SPOTTER</div>
- </div>
- <div class="text-right">
- <div id="garage-xp-count" class="text-lg font-extrabold text-radar-green font-mono leading-none">50 XP</div>
- <div id="garage-spots-count" class="text-[10px] text-slate-400 uppercase mt-0.5">1 Stock Spot</div>
- </div>
- </div>
- <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
- <div id="garage-rank-bar" class="bg-radar-green h-2 rounded-full transition-all duration-300" style="width: 33%;"></div>
- </div>
- <div id="garage-rank-next" class="text-[10px] text-slate-400 font-mono text-right">Next rank: 2 more spots</div>
- </div>
-
- <!-- Followed UK Shops Summary -->
- <div class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2.5">
- <div class="flex items-center justify-between">
- <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono">🏪 Followed UK Shops</div>
- <button type="button" onclick="closeGarageModal(); switchTab('shops'); setShopsFilter('Following');" class="text-[10px] font-extrabold text-radar-green hover:underline uppercase tracking-wider">
- View All ➔
- </button>
- </div>
- <div id="garage-followed-shops" class="flex flex-wrap gap-1.5"></div>
- </div>
-
- <!-- 📍 FREE MEMBER SEARCH RADIUS & PROXIMITY ALERTS -->
- <div class="bg-black/60 border border-radar-green/35 rounded-xl p-3.5 space-y-3">
- <div class="flex items-center justify-between gap-2">
- <div>
- <div class="text-[10px] font-bold text-radar-green uppercase tracking-wider font-mono">📍 Search Radius &amp; Alerts (Free)</div>
- <p class="text-[10px] text-slate-400 mt-0.5">Saved on this device using GPS &amp; straight-line miles.</p>
- </div>
- <button id="member-gps-btn" type="button" onclick="requestMemberRadiusGPS()" class="px-2.5 py-1.5 rounded-lg bg-radar-green/15 hover:bg-radar-green/25 border border-radar-green/45 text-radar-neon text-[10px] font-extrabold uppercase tracking-wider transition shrink-0">
- Use GPS
- </button>
- </div>
-
- <div class="flex items-center justify-between gap-2">
- <label for="member-radius-select" class="text-[11px] font-bold text-slate-300">Show finds within:</label>
- <select id="member-radius-select" onchange="saveMemberRadiusMiles(this.value)" class="bg-radar-card border border-radar-border text-white text-xs font-bold rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-radar-green">
- <option value="0">Any distance (All UK)</option>
- <option value="5">5 miles</option>
- <option value="10">10 miles</option>
- <option value="15">15 miles</option>
- <option value="25">25 miles</option>
- <option value="50">50 miles</option>
- </select>
- </div>
- <div id="member-radius-status" class="text-[10px] text-slate-400 font-mono">Saved locally • All UK</div>
-
- <div class="pt-2.5 border-t border-radar-border/80 space-y-2.5">
- <div class="flex items-center justify-between gap-2">
- <div class="text-[11px] font-extrabold text-white">🔔 Nearby Intel Alerts</div>
- <button id="enable-proximity-alerts-btn" type="button" onclick="enableMemberProximityAlerts()" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/45 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider transition shrink-0">
- Enable Alerts
- </button>
- </div>
- <div class="flex items-center justify-between gap-2">
- <label for="member-alert-radius-select" class="text-[11px] font-bold text-slate-300">Alert me within:</label>
- <select id="member-alert-radius-select" onchange="saveMemberAlertRadiusMiles(this.value)" class="bg-radar-card border border-radar-border text-white text-xs font-bold rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amber-400">
- <option value="0">Off (No proximity alerts)</option>
- <option value="5">5 miles</option>
- <option value="10">10 miles</option>
- <option value="15">15 miles</option>
- <option value="25">25 miles</option>
- <option value="50">50 miles</option>
- </select>
- </div>
- <div id="member-alert-status" class="text-[10px] text-slate-400 font-mono">Alerts off • Saved locally</div>
- </div>
- </div>
-
-
  <!-- 🎯 Wanted Garage & #1 ISO Grail (1 Free / 5 VIP) -->
  <div class="bg-black/60 border border-amber-500/40 rounded-xl p-3.5 space-y-2.5">
  <div class="flex items-center justify-between gap-2">
@@ -1039,24 +948,41 @@
  </div>
  </div>
 
+ <!-- Hunter Rank Progress -->
+ <div class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2">
+ <div class="flex items-center justify-between">
+ <div>
+ <div class="text-[10px] text-slate-400 uppercase tracking-wider font-mono">Hunter Rank</div>
+ <div id="garage-rank-label" class="text-sm font-extrabold text-white mt-0.5">🔰 ROOKIE SPOTTER</div>
+ </div>
+ <div class="text-right">
+ <div id="garage-xp-count" class="text-lg font-extrabold text-radar-green font-mono leading-none">50 XP</div>
+ <div id="garage-spots-count" class="text-[10px] text-slate-400 uppercase mt-0.5">1 Stock Spot</div>
+ </div>
+ </div>
+ <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+ <div id="garage-rank-bar" class="bg-radar-green h-2 rounded-full transition-all duration-300" style="width: 33%;"></div>
+ </div>
+ <div id="garage-rank-next" class="text-[10px] text-slate-400 font-mono text-right">Next rank: 2 more spots</div>
+ </div>
+
+ <!-- Followed UK Shops Summary -->
+ <div class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2.5">
+ <div class="flex items-center justify-between">
+ <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono">🏪 Followed UK Shops</div>
+ <button type="button" onclick="closeGarageModal(); switchTab('shops'); setShopsFilter('Following');" class="text-[10px] font-extrabold text-radar-green hover:underline uppercase tracking-wider">
+ View All ➔
+ </button>
+ </div>
+ <div id="garage-followed-shops" class="flex flex-wrap gap-1.5"></div>
+ </div>
+
+
+
  <!-- Saved Finds Summary -->
  <div class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2">
  <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono">⭐ Saved Finds</div>
  <div id="garage-saved-finds" class="space-y-1.5"></div>
- </div>
-
- <!-- Founding Hunter Pass Status & Claim (£1.49/mo future fee) -->
- <div class="bg-black/60 border border-amber-500/35 rounded-xl p-3.5 space-y-2">
- <div class="flex items-center justify-between gap-2">
- <div>
- <div class="text-[10px] text-amber-300 uppercase tracking-wider font-mono">Founding Hunter Pass</div>
- <div id="garage-founder-status" class="text-sm font-extrabold text-white mt-0.5">Standard Member</div>
- </div>
- <button id="garage-claim-founder-btn" type="button" onclick="claimFoundingHunterPass()" class="bg-amber-400 text-black text-[10px] font-extrabold uppercase tracking-wider px-3 py-2 rounded-lg hover:bg-amber-300 transition shrink-0">
- 👑 Claim Spot
- </button>
- </div>
- <p class="text-[10px] text-slate-400 leading-snug">First 50 UK collectors get Trade Pass <strong class="text-amber-300">Free For Life</strong>. After 50 spots are claimed, Trade Pass is <strong class="text-amber-300">£1.49/mo</strong>.</p>
  </div>
 
  <!-- 🛡️ FOUNDER ADMIN PANEL (Visible ONLY to Founder Admin) -->
@@ -1078,23 +1004,100 @@
  <div id="admin-banned-list" class="space-y-1.5"></div>
  </div>
 
- <!-- Audio Settings + Test Sonar Ping -->
- <div class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2.5">
+ <!-- Permanent Install App Button (Hidden only if already in standalone mode) -->
+ <button id="garage-install-btn" type="button" onclick="closeGarageModal(); handleInstallAppClick();" class="w-full py-2.5 rounded-xl bg-radar-green/15 hover:bg-radar-green hover:text-black border border-radar-green/50 text-radar-green font-extrabold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2">
+ <span>📲</span><span>Install App</span>
+ </button>
+ </div>
+ </div>
+
+ <div id="wanted-garage-body" class="space-y-2.5">
+ <!-- VIP Auto ISO Alerts Banner -->
+ <div id="wanted-garage-vip-alerts-pill" class="hidden flex items-center justify-between gap-2 bg-radar-green/10 border border-radar-green/35 rounded-lg px-2.5 py-1.5">
+ <span class="text-[10px] font-extrabold text-radar-neon uppercase tracking-wider flex items-center gap-1.5">
+ <span class="w-1.5 h-1.5 rounded-full bg-radar-neon animate-pulse"></span>
+ <span>🔔 Auto ISO Match Alerts Active</span>
+ </span>
+ <span class="text-[9px] font-mono text-slate-300">5-Car VIP Garage</span>
+ </div>
+
+ <!-- Free Tier 1-Car Upsell Note -->
+ <div id="wanted-garage-free-note" class="bg-amber-500/10 border border-amber-500/35 rounded-lg p-2.5 space-y-1.5">
+ <p class="text-[10px] text-slate-200 leading-snug">
+ Free members get <strong class="text-white">1 Wanted Car</strong> slot (shown as your <strong class="text-radar-neon">#1 ISO Grail</strong>). Upgrade to <strong class="text-amber-300">VIP Trade Pass</strong> for <strong class="text-amber-300">5 slots</strong>, Auto ISO Match Alerts &amp; Trade DMs!
+ </p>
+ <button type="button" onclick="closeGarageModal(); switchTab('vip');" class="w-full py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-400 hover:text-black border border-amber-500/50 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider transition">
+ 👑 Expand to 5 Cars &amp; Unlock DMs
+ </button>
+ </div>
+
+ <p class="text-[10px] text-slate-400 leading-snug">
+ Your <strong class="text-amber-300">#1 ISO Grail</strong> displays right after your @username on every post.
+ </p>
+ <form id="wanted-car-form" class="flex gap-2">
+ <input type="text" id="wanted-car-input" maxlength="60" placeholder="e.g. Hot Wheels Skyline R34 STH" class="flex-1 bg-black border border-radar-border rounded-lg py-2 px-3 text-white text-xs placeholder-slate-500 focus:border-amber-400 outline-none">
+ <button type="submit" id="wanted-car-add-btn" class="bg-amber-400 hover:bg-amber-300 text-black px-3.5 py-2 rounded-lg font-extrabold text-[11px] uppercase tracking-wider transition shrink-0">
+ + Add
+ </button>
+ </form>
+ <div id="wanted-garage-list" class="space-y-1.5"></div>
+ </div>
+ </div>
+
+ <!-- Hunter Rank Progress -->
+ <div class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2">
  <div class="flex items-center justify-between">
  <div>
- <div class="text-xs font-bold text-white flex items-center gap-1.5">
- <span id="garage-sound-emoji">🔊</span> Classic Sonar Ping
+ <div class="text-[10px] text-slate-400 uppercase tracking-wider font-mono">Hunter Rank</div>
+ <div id="garage-rank-label" class="text-sm font-extrabold text-white mt-0.5">🔰 ROOKIE SPOTTER</div>
  </div>
- <p class="text-[10px] text-slate-400 mt-0.5">Play sonar ping on Tap to Scan launch.</p>
+ <div class="text-right">
+ <div id="garage-xp-count" class="text-lg font-extrabold text-radar-green font-mono leading-none">50 XP</div>
+ <div id="garage-spots-count" class="text-[10px] text-slate-400 uppercase mt-0.5">1 Stock Spot</div>
  </div>
- <label class="relative inline-flex items-center cursor-pointer">
- <input type="checkbox" id="garage-sound-toggle" class="sr-only peer" checked>
- <div class="w-11 h-6 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-radar-green"></div>
- </label>
  </div>
- <button type="button" onclick="testSonarPing()" class="w-full py-2 rounded-lg bg-radar-green/10 hover:bg-radar-green/20 border border-radar-green/35 text-radar-green text-xs font-bold uppercase tracking-wider transition">
- 📡 Test Ping
+ <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+ <div id="garage-rank-bar" class="bg-radar-green h-2 rounded-full transition-all duration-300" style="width: 33%;"></div>
+ </div>
+ <div id="garage-rank-next" class="text-[10px] text-slate-400 font-mono text-right">Next rank: 2 more spots</div>
+ </div>
+
+ <!-- Followed UK Shops Summary -->
+ <div class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2.5">
+ <div class="flex items-center justify-between">
+ <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono">🏪 Followed UK Shops</div>
+ <button type="button" onclick="closeGarageModal(); switchTab('shops'); setShopsFilter('Following');" class="text-[10px] font-extrabold text-radar-green hover:underline uppercase tracking-wider">
+ View All ➔
  </button>
+ </div>
+ <div id="garage-followed-shops" class="flex flex-wrap gap-1.5"></div>
+ </div>
+
+
+
+ <!-- Saved Finds Summary -->
+ <div class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2">
+ <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono">⭐ Saved Finds</div>
+ <div id="garage-saved-finds" class="space-y-1.5"></div>
+ </div>
+
+ <!-- 🛡️ FOUNDER ADMIN PANEL (Visible ONLY to Founder Admin) -->
+ <div id="garage-admin-panel" class="hidden bg-gradient-to-br from-red-950/60 via-black/80 to-amber-950/40 border border-red-500/50 rounded-xl p-3.5 space-y-2.5">
+ <div class="flex items-center justify-between gap-2">
+ <div class="text-xs font-black text-white flex items-center gap-1.5 uppercase tracking-wider">
+ <span>🛡️</span><span>Founder Admin</span>
+ </div>
+ <span class="px-2 py-0.5 rounded-full bg-red-500/20 border border-red-400/60 text-amber-300 text-[9px] font-black uppercase tracking-wider">
+ FOUNDER ADMIN ACTIVE
+ </span>
+ </div>
+ <p class="text-[10px] text-slate-300 leading-snug">
+ You can delete any post or ban spam accounts directly from the Feed. Manage banned hunters below:
+ </p>
+ <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono pt-1">
+ Banned Accounts (<span id="admin-banned-count">0</span>)
+ </div>
+ <div id="admin-banned-list" class="space-y-1.5"></div>
  </div>
 
  <!-- Permanent Install App Button (Hidden only if already in standalone mode) -->
@@ -1588,7 +1591,8 @@
  showToast("📡 Classic Sonar Ping played!");
  };
 
- document.getElementById('garage-sound-toggle').addEventListener('change', (e) => {
+ const garageSoundToggleEl = document.getElementById('garage-sound-toggle');
+ if (garageSoundToggleEl) garageSoundToggleEl.addEventListener('change', (e) => {
  soundMuted = !e.target.checked;
  localStorage.setItem('dr_sound_muted', String(soundMuted));
  syncSoundUI();
@@ -4768,7 +4772,7 @@
  function updateGarageUI() {
  const spots = currentProfile.spotsCount || 0;
  const xp = spots * 50;
- document.getElementById('garage-handle-input').value = currentProfile.handle || '';
+ const gHandleEl = document.getElementById('garage-handle-input'); if (gHandleEl) gHandleEl.value = currentProfile.handle || '';
  document.getElementById('garage-xp-count').textContent = `${xp} XP`;
  document.getElementById('garage-spots-count').textContent = `${spots} Stock Spot${spots === 1 ? '' : 's'}`;
 
@@ -4791,6 +4795,7 @@
 
  const founderStatus = document.getElementById('garage-founder-status');
  const claimBtn = document.getElementById('garage-claim-founder-btn');
+ if (founderStatus && claimBtn) {
  if (currentProfile.isFounder) {
  founderStatus.textContent = `👑 Founding Hunter #${currentProfile.founderNumber} (Free For Life)`;
  founderStatus.className = "text-xs font-extrabold text-amber-400 mt-0.5";
@@ -4799,6 +4804,7 @@
  founderStatus.textContent = "Standard Member";
  founderStatus.className = "text-sm font-extrabold text-white mt-0.5";
  claimBtn.classList.remove('hidden');
+ }
  }
 
  updateGarageWantedList();
@@ -4821,17 +4827,17 @@
  if (currentUser) {
  pillText.textContent = currentProfile.handle || 'HUNTER';
  pillDot.classList.remove('hidden');
- garageAuthBtn.textContent = 'Sign Out';
+ if (garageAuthBtn) garageAuthBtn.textContent = 'Sign Out';
  if (demoNote) demoNote.classList.add('hidden');
  } else if (isDemoMode && currentProfile.handle) {
  pillText.textContent = currentProfile.handle;
  pillDot.classList.remove('hidden');
- garageAuthBtn.textContent = 'Demo Mode Active';
+ if (garageAuthBtn) garageAuthBtn.textContent = 'Demo Mode Active';
  if (demoNote) demoNote.classList.remove('hidden');
  } else {
  pillText.textContent = 'SIGN IN';
  pillDot.classList.add('hidden');
- garageAuthBtn.textContent = isDemoMode ? 'Demo Mode Active' : 'Sign In / Create Account';
+ if (garageAuthBtn) garageAuthBtn.textContent = isDemoMode ? 'Demo Mode Active' : 'Sign In / Create Account';
  if (demoNote) demoNote.classList.toggle('hidden', !isDemoMode);
  }
  }
@@ -5113,9 +5119,13 @@
  modal.classList.remove('flex');
  };
 
- document.getElementById('handle-form').addEventListener('submit', async (e) => {
+ const garageHandleForm = document.getElementById('handle-form');
+ if (garageHandleForm) {
+ garageHandleForm.addEventListener('submit', async (e) => {
  e.preventDefault();
- const val = document.getElementById('garage-handle-input').value.trim().replace(/^@+/, '');
+ const inputEl = document.getElementById('garage-handle-input');
+ if (!inputEl) return;
+ const val = inputEl.value.trim().replace(/^@+/, '');
  if (val.length < 3) {
  showToast("Handle must be at least 3 characters.", true);
  return;
@@ -5128,6 +5138,7 @@
  updateGarageUI();
  showToast(`✅ Handle saved as @${val}`);
  });
+ }
 
  window.claimFoundingHunterPass = async function() {
  if (currentProfile.isFounder) {
