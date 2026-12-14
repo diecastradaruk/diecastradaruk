@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-14T03:00:21.140Z",
+  "lastUpdated": "2026-12-14T20:20:43.602Z",
   "shops": [
     {
       "id": "modelmatic",
@@ -15,11 +15,10 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 818,
-      "new7d": 13,
-      "arrivals30dTotal": 156,
+      "inStock": 821,
+      "new7d": 18,
+      "arrivals30dTotal": 161,
       "dailyArrivals": [
-        0,
         0,
         0,
         0,
@@ -40,51 +39,52 @@
         0,
         0,
         2,
-        15,
-        0,
+        14,
+        1,
         0,
         1,
         0,
         0,
         0,
         0,
-        12
+        0,
+        17
       ],
       "latestDrops": [
         {
-          "title": "[Pre-Order] Kimera EVO37 (Red)",
-          "price": "£20.00",
-          "url": "https://modelmatic.uk/products/kimera-evo37-red",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_26d58c05-9e76-428a-9462-132fdcaeab77.jpg?v=1797200362",
-          "createdAt": "2026-12-13T22:53:21+00:00"
+          "title": "[Pre-Order] #918 - Land Rover Defender 110 Crew Cab / James Bond \"Skyfall\"",
+          "price": "£23.00",
+          "url": "https://modelmatic.uk/products/918-land-rover-defender-110-crew-cab-james-bond-skyfall",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/2be7110cc7b37b0056ef3d1b6bbc742020260506055117865.jpg?v=1797236519",
+          "createdAt": "2026-12-14T08:26:24+00:00"
         },
         {
-          "title": "[Pre-Order] Porsche 928 GTS (Rubystone Red)",
-          "price": "£19.00",
-          "url": "https://modelmatic.uk/products/porsche-928-gts-rubystone-red",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_8f36ef35-96d4-4b0c-937c-7c5c006e8d13.jpg?v=1797200184",
-          "createdAt": "2026-12-13T22:53:20+00:00"
+          "title": "[Pre-Order] #917 - Aston Martin DBS / James Bond \"Casino Royale\"",
+          "price": "£23.00",
+          "url": "https://modelmatic.uk/products/917-aston-martin-dbs-james-bond-casino-royale",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/556c96c907b3cfa2afe13181aef45a9d20260506054713945.jpg?v=1797236480",
+          "createdAt": "2026-12-14T08:26:23+00:00"
         },
         {
-          "title": "[Pre-Order] Nissan S-Cargo (Red)",
-          "price": "£19.00",
-          "url": "https://modelmatic.uk/products/nissan-s-cargo-red",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_6ebdadbc-7f5d-4f19-b50b-af168a5de9ee.jpg?v=1797200092",
-          "createdAt": "2026-12-13T22:53:20+00:00"
+          "title": "[Pre-Order] #292 - Volkswagen T1 Street Battle Spec V1",
+          "price": "£29.00",
+          "url": "https://modelmatic.uk/products/292-volkswagen-t1-street-battle-spec-v1",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/KHMG292.jpg?v=1797236114",
+          "createdAt": "2026-12-14T08:26:22+00:00"
         },
         {
-          "title": "[Pre-Order] Saab 900 Turbo Convertible (Green)",
-          "price": "£19.00",
-          "url": "https://modelmatic.uk/products/saab-900-turbo-convertible-green",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_7c424f6d-3507-4712-8462-1edba1c661bb.jpg?v=1797199971",
-          "createdAt": "2026-12-13T22:53:19+00:00"
+          "title": "[Pre-Order] #273 - Nissan Skyline GT-R (R32) KAIDO WORKS V1",
+          "price": "£29.00",
+          "url": "https://modelmatic.uk/products/273-nissan-skyline-gt-r-r32-kaido-works-v1",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/KHMG273.jpg?v=1797236037",
+          "createdAt": "2026-12-14T08:26:21+00:00"
         },
         {
-          "title": "[Pre-Order] Toyota GR Corolla (Blue)",
-          "price": "£19.00",
-          "url": "https://modelmatic.uk/products/toyota-gr-corolla-blue",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_1e515a0a-73c8-48cf-8ae4-117f29da9125.jpg?v=1797199772",
-          "createdAt": "2026-12-13T22:53:18+00:00"
+          "title": "[Pre-Order] #268 - Toyota AE86 Sprinter Trueno Kaido Racing Dev V1",
+          "price": "£29.00",
+          "url": "https://modelmatic.uk/products/268-toyota-ae86-sprinter-trueno-kaido-racing-dev-v1",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/KHMG268.jpg?v=1797235961",
+          "createdAt": "2026-12-14T08:26:20+00:00"
         }
       ]
     },
@@ -102,11 +102,10 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 650,
+      "inStock": 661,
       "new7d": 10,
       "arrivals30dTotal": 27,
       "dailyArrivals": [
-        0,
         0,
         0,
         2,
@@ -116,8 +115,8 @@
         0,
         0,
         0,
-        3,
-        8,
+        0,
+        10,
         0,
         0,
         0,
@@ -125,12 +124,13 @@
         0,
         0,
         0,
-        0,
-        1,
         0,
         0,
         1,
-        9,
+        0,
+        1,
+        10,
+        0,
         0,
         0,
         0,
@@ -239,12 +239,11 @@
         "1:64"
       ],
       "status": "live",
-      "tracked": 624,
-      "inStock": 312,
+      "tracked": 612,
+      "inStock": 310,
       "new7d": 0,
       "arrivals30dTotal": 30,
       "dailyArrivals": [
-        0,
         0,
         0,
         0,
@@ -265,6 +264,7 @@
         0,
         0,
         7,
+        0,
         0,
         0,
         0,
@@ -327,15 +327,14 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 846,
+      "inStock": 845,
       "new7d": 19,
-      "arrivals30dTotal": 134,
+      "arrivals30dTotal": 129,
       "dailyArrivals": [
-        5,
         17,
         2,
-        13,
-        36,
+        2,
+        47,
         15,
         7,
         0,
@@ -350,17 +349,18 @@
         0,
         4,
         1,
-        1,
-        8,
+        0,
+        9,
         0,
         0,
         0,
         0,
         3,
-        9,
-        1,
-        2,
-        4
+        4,
+        5,
+        3,
+        4,
+        0
       ],
       "latestDrops": [
         {
@@ -397,6 +397,180 @@
           "url": "https://superfastdiecast.co.uk/products/mitica-1-18-diecast-1999-iveco-fiat-daily-65c15-recovery-truck-white-208001-d",
           "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/1000198038.png?v=1797091846",
           "createdAt": "2026-12-12T11:17:27+00:00"
+        }
+      ]
+    },
+    {
+      "id": "phillipshobbies",
+      "name": "Phillips Hobbies",
+      "url": "https://www.phillipshobbies.co.uk",
+      "badge": "PH",
+      "color": "#06b6d4",
+      "shipping": "UK Hobby & Diecast Shop",
+      "tags": [
+        "Diecast",
+        "Oxford",
+        "Corgi"
+      ],
+      "status": "live",
+      "tracked": 1000,
+      "inStock": 285,
+      "new7d": 0,
+      "arrivals30dTotal": 1,
+      "dailyArrivals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "latestDrops": [
+        {
+          "title": "Oxford Diecast 76DR001 Duple Roadmaster Belle Vue Coaches - 1:76 Scale Model",
+          "price": "£13.99",
+          "url": "https://www.phillipshobbies.co.uk/products/76dr001",
+          "image": "https://cdn.shopify.com/s/files/1/0271/5464/5130/products/oxford-diecast-76dr001-duple-roadmaster-belle-vue-coaches-176-scale-model-6138638.png?v=1795236549",
+          "createdAt": "2026-11-20T15:07:37+00:00"
+        },
+        {
+          "title": "Pop Race Aston Martin Aramco AMR23 #18 - 1:64 Scale",
+          "price": "£19.99",
+          "url": "https://www.phillipshobbies.co.uk/products/pop-race-aston-martin-aramco-amr23-18-1-64-scale",
+          "image": "https://cdn.shopify.com/s/files/1/0271/5464/5130/files/pop-race-aston-martin-aramco-amr23-18-164-scale-4816252.jpg?v=1784214734",
+          "createdAt": "2026-07-15T14:45:00+01:00"
+        },
+        {
+          "title": "Pop Race Aston Martin Aramco AMR23 - 1:64 Scale",
+          "price": "£19.99",
+          "url": "https://www.phillipshobbies.co.uk/products/pop-race-aston-martin-aramco-amr23-1-64-scale",
+          "image": "https://cdn.shopify.com/s/files/1/0271/5464/5130/files/pop-race-aston-martin-aramco-amr23-164-scale-5650709.jpg?v=1784214733",
+          "createdAt": "2026-07-15T14:24:20+01:00"
+        },
+        {
+          "title": "Pop Race Yangwang U9 Silver - 1:64 Scale",
+          "price": "£19.99",
+          "url": "https://www.phillipshobbies.co.uk/products/pop-race-yangwang-u9-silver-1-64-scale",
+          "image": "https://cdn.shopify.com/s/files/1/0271/5464/5130/files/pop-race-yangwang-u9-silver-164-scale-6406126.jpg?v=1784214735",
+          "createdAt": "2026-07-15T14:19:44+01:00"
+        },
+        {
+          "title": "Pop Race Honda NSX GT3 EVO22 White - 1:64 Scale",
+          "price": "£19.99",
+          "url": "https://www.phillipshobbies.co.uk/products/pop-race-honda-nsx-gt3-evo22-1-64-scale",
+          "image": "https://cdn.shopify.com/s/files/1/0271/5464/5130/files/pop-race-honda-nsx-gt3-evo22-white-164-scale-4697081.jpg?v=1784214737",
+          "createdAt": "2026-07-15T14:07:50+01:00"
+        }
+      ]
+    },
+    {
+      "id": "rmtoys",
+      "name": "R.M. Toys Ltd",
+      "url": "https://www.rmtoys.co.uk",
+      "badge": "RM",
+      "color": "#ec4899",
+      "shipping": "UK Diecast & Model Cars",
+      "tags": [
+        "Diecast",
+        "1:43",
+        "Corgi"
+      ],
+      "status": "live",
+      "tracked": 1000,
+      "inStock": 996,
+      "new7d": 58,
+      "arrivals30dTotal": 340,
+      "dailyArrivals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        198,
+        25,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        56,
+        0,
+        0,
+        0,
+        0,
+        38,
+        14,
+        1,
+        3,
+        0,
+        0,
+        2
+      ],
+      "latestDrops": [
+        {
+          "title": "KK Scale 1/12 Scale KKDC120065 - 1968 Fiat 500 F Custom - Blue",
+          "price": "£145.00",
+          "url": "https://www.rmtoys.co.uk/products/kk-scale-112-scale-kkdc120065-1968-fiat-500-f-custom-blue",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/0itkmguqikk_52374bb6-6403-4b2c-9c74-2f2300667d59.jpg?v=1797246506",
+          "createdAt": "2026-12-14T11:08:24+00:00"
+        },
+        {
+          "title": "Model Car Group 1/18 Scale MCG18535 - Ford Granada MK II 2.8 Ghia Lt. Met. Green",
+          "price": "£113.00",
+          "url": "https://www.rmtoys.co.uk/products/model-car-group-118-scale-mcg18535-ford-granada-mk-ii-28-ghia-lt-met-green",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/zme44w4zcii.jpg?v=1762507112",
+          "createdAt": "2026-12-10T15:10:02+00:00"
+        },
+        {
+          "title": "Rastar 1/24 Scale Model Car 56200 - Porsche 911 Carrera S - Black",
+          "price": "£57.00",
+          "url": "https://www.rmtoys.co.uk/products/rastar-1-24-scale-model-car-56200-porsche-911-carrera-s-black",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/51xrzptkxut.jpg?v=1796818597",
+          "createdAt": "2026-12-09T12:16:34+00:00"
+        },
+        {
+          "title": "Model Car Group 1/18 Scale MCG18353 - Ford Sierra RS Cosworth 4x4 - White",
+          "price": "£138.00",
+          "url": "https://www.rmtoys.co.uk/products/model-car-group-118-scale-mcg18353-ford-sierra-rs-cosworth-4x4-white",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/mnhqgv0vapi.jpg?v=1744366575",
+          "createdAt": "2026-12-09T10:39:01+00:00"
+        },
+        {
+          "title": "Sun Star 1/18 Scale Diecast 4964R - 1984 Ford Escort MK3 RS Turbo - Black",
+          "price": "£138.00",
+          "url": "https://www.rmtoys.co.uk/products/sunstar-1-18-scale-diecast-4964r-1984-ford-escort-mk3-rs-turbo-black",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/2mru4lx4psn.jpg?v=1687184812",
+          "createdAt": "2026-12-09T10:38:56+00:00"
         }
       ]
     }
