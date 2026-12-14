@@ -228,8 +228,8 @@
  <span>🏠</span>
  </button>
 
- <!-- Widened Sign In / Handle Pill -->
- <button id="auth-pill-btn" type="button" onclick="handleAuthPillClick()" class="bg-radar-green/15 text-radar-green border border-radar-green/40 px-2.5 py-1.5 rounded-full text-[10px] font-extrabold tracking-wider hover:bg-radar-green/25 transition flex items-center gap-1 max-w-[125px]">
+ <!-- Widened Sign In / Hunter Account Pill -->
+ <button id="auth-pill-btn" type="button" onclick="handleAuthPillClick()" class="bg-radar-green/15 text-radar-green border border-radar-green/40 px-2.5 py-1.5 rounded-full text-[10px] font-extrabold tracking-wider hover:bg-radar-green/25 transition flex items-center gap-1 max-w-[125px]" title="Hunter Account">
  <span id="auth-pill-dot" class="hidden w-1.5 h-1.5 rounded-full bg-radar-green shrink-0"></span>
  <span id="auth-pill-admin" class="hidden text-[10px] shrink-0" title="Founder Admin">🛡️</span>
  <span id="auth-pill-text" class="truncate">SIGN IN</span>
@@ -307,7 +307,7 @@
  </div>
 
  <!-- ====================================== -->
- <!-- 🔥 DIECAST FUN FACT OF THE DAY (SWAPPED ABOVE TABS) -->
+ <!-- 🔥 DIECAST FUN FACT OF THE DAY (ABOVE TABS) -->
  <!-- ====================================== -->
  <div class="bg-radar-card border border-radar-border rounded-2xl p-3.5 shadow-lg space-y-2">
  <div class="flex items-center justify-between gap-2">
@@ -479,7 +479,7 @@
  </section>
 
  <!-- ====================================== -->
- <!-- TAB 4: 🎬 VIDEOS (4 CREATORS) -->
+ <!-- TAB 4: 🎬 VIDEOS (5 CREATORS) -->
  <!-- ====================================== -->
  <section id="tab-panel-videos" class="hidden space-y-4">
  <!-- Creator Filter Pills -->
@@ -1110,6 +1110,70 @@
  </div>
 
  <!-- ========================================== -->
+ <!-- 7B. HUNTER ACCOUNT MODAL (USERNAME PILL) -->
+ <!-- ========================================== -->
+ <div id="account-modal" onclick="closeAccountModal()" class="fixed inset-0 bg-black/90 z-[118] hidden items-center justify-center backdrop-blur-sm p-4">
+ <div onclick="event.stopPropagation()" class="bg-radar-card w-full max-w-sm rounded-2xl border border-radar-green/50 p-5 shadow-2xl space-y-4">
+ <div class="flex justify-between items-center border-b border-radar-border pb-3">
+ <h2 class="text-base font-extrabold text-white uppercase tracking-wider flex items-center gap-2">
+ <i class="fas fa-id-badge text-radar-green"></i>
+ <span>Hunter Account</span>
+ </h2>
+ <button type="button" onclick="closeAccountModal()" class="text-slate-400 hover:text-white bg-black/60 border border-radar-border rounded-full w-8 h-8 flex items-center justify-center transition">
+ <i class="fas fa-times"></i>
+ </button>
+ </div>
+
+ <!-- Account Identity Summary -->
+ <div class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2">
+ <div class="flex items-center justify-between gap-2">
+ <div class="min-w-0">
+ <div class="text-[10px] text-slate-400 uppercase tracking-wider font-mono">Collector Handle</div>
+ <div id="account-modal-handle" class="text-base font-black text-radar-neon truncate mt-0.5">@Hunter</div>
+ </div>
+ <span id="account-modal-tier-pill" class="shrink-0 px-2.5 py-1 rounded-full bg-radar-green/15 border border-radar-green/40 text-radar-green text-[9px] font-black uppercase tracking-wider">
+ FREE HUNTER
+ </span>
+ </div>
+ <div class="pt-2 border-t border-radar-border/70">
+ <div class="text-[10px] text-slate-400 uppercase tracking-wider font-mono">Signed-In Email</div>
+ <div id="account-modal-email" class="text-xs font-semibold text-slate-200 truncate mt-0.5">hunter@diecastradar.uk</div>
+ </div>
+ </div>
+
+ <!-- Quick Handle Edit Form -->
+ <form id="account-handle-form" class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2">
+ <label for="account-handle-input" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono">Update @Handle</label>
+ <div class="flex gap-2">
+ <div class="relative flex-1">
+ <span class="absolute left-3 top-1/2 -translate-y-1/2 text-radar-green font-bold text-sm">@</span>
+ <input type="text" id="account-handle-input" minlength="3" maxlength="20" placeholder="Enter handle" class="w-full bg-black border border-radar-border rounded-lg py-2 pl-7 pr-3 text-white text-sm focus:border-radar-green outline-none">
+ </div>
+ <button type="submit" class="bg-radar-green text-black px-3.5 py-2 rounded-lg font-extrabold text-xs uppercase tracking-wider hover:bg-green-400 transition shrink-0">
+ Save
+ </button>
+ </div>
+ </form>
+
+ <!-- Quick Shortcuts -->
+ <div class="grid grid-cols-2 gap-2">
+ <button type="button" onclick="closeAccountModal(); openGarageModal();" class="py-2.5 px-3 rounded-xl bg-black/70 hover:bg-radar-elevated border border-radar-border hover:border-radar-green/50 text-white font-extrabold text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5">
+ <span>🏠</span><span>My Garage</span>
+ </button>
+ <button type="button" onclick="closeAccountModal(); switchTab('vip');" class="py-2.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-400 hover:text-black border border-amber-500/45 text-amber-300 font-extrabold text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5">
+ <span>👑</span><span>VIP Pass</span>
+ </button>
+ </div>
+
+ <!-- Sign Out Button -->
+ <button id="account-signout-btn" type="button" onclick="signOutFromAccountModal()" class="w-full py-2.5 rounded-xl bg-red-950/70 hover:bg-red-900/80 border border-red-700/60 text-red-200 font-extrabold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2">
+ <i class="fas fa-sign-out-alt"></i>
+ <span>Sign Out</span>
+ </button>
+ </div>
+ </div>
+
+ <!-- ========================================== -->
  <!-- 8. SIGN-IN / CREATE ACCOUNT MODAL -->
  <!-- ========================================== -->
  <div id="signin-modal" class="fixed inset-0 bg-black/90 z-[120] hidden items-center justify-center backdrop-blur-sm p-4">
@@ -1291,7 +1355,7 @@
  };
 
  // ============================================================
- // CREATORS-ONLY HUB CONFIG (4 CREATORS)
+ // CREATORS-ONLY HUB CONFIG (5 CREATORS)
  // ============================================================
  const CREATOR_CHANNELS = [
  {
@@ -2530,6 +2594,7 @@
  closeTradePassModal();
  closeInboxModal();
  closeGarageModal();
+ closeAccountModal();
  closeSignInModal();
  closePhotoLightbox();
  closeInstallModal();
@@ -3488,7 +3553,7 @@
  }
 
  // ============================================================
- // 8. VIDEOS TAB: CREATORS-ONLY HUB (4 CREATORS)
+ // 8. VIDEOS TAB: CREATORS-ONLY HUB (5 CREATORS)
  // ============================================================
  function extractYouTubeId(url) {
  if (!url) return null;
@@ -3619,7 +3684,7 @@
 
  const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${cid}`;
 
- // 1. rss2json (omit custom cache-bust param inside rss_url so rss2json returns clean cached/fresh items reliably)
+ // 1. rss2json
  try {
  const res = await fetchWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`, {}, 7500);
  if (res.ok) {
@@ -3764,7 +3829,7 @@
  };
 
  // ============================================================
- // 9. MODALS: TRADE PASS, LOG FIND, INBOX, GARAGE, SIGN IN
+ // 9. MODALS: TRADE PASS, LOG FIND, INBOX, GARAGE, ACCOUNT, SIGN IN
  // ============================================================
  window.openTradePassModal = function() {
  const m = document.getElementById('tradepass-modal');
@@ -4216,10 +4281,10 @@
  dmUnsubscribers.push(unsub);
  };
 
- // 1. Listen by Firebase Auth UID (works across all devices regardless of handle changes)
+ // 1. Listen by Firebase Auth UID
  attachQuery(query(collection(db, 'dms'), where('participants', 'array-contains', currentUser.uid)));
 
- // 2. Also listen by lowercase @handle (catches legacy posts without a sender UID)
+ // 2. Also listen by lowercase @handle
  const handleLower = (currentProfile.handle || '').trim().toLowerCase();
  if (handleLower) {
  attachQuery(query(collection(db, 'dms'), where('participants', 'array-contains', handleLower)));
@@ -4338,7 +4403,6 @@
  );
 
  if (!thread) {
- // Only Founding 50 members or active Trade Pass subscribers can start a NEW conversation
  if (!isUserVIP()) {
  showToast("🔒 Starting new Trade DMs requires VIP Trade Pass — claim a Founding 50 spot!", true);
  switchTab('vip');
@@ -4442,7 +4506,6 @@
  ...(thread.partnerUid ? [thread.partnerUid] : [])
  ].filter(Boolean)));
 
- // Optimistic instant render while Firestore syncs across devices
  optimisticDmMessages.push({
  id: 'opt-' + clientMsgId,
  clientMsgId,
@@ -4743,6 +4806,7 @@
  updateGarageFollowedShops();
  updateGarageSavedFinds();
  renderAdminBannedList();
+ updateAccountModalUI();
 
  const pillText = document.getElementById('auth-pill-text');
  const pillDot = document.getElementById('auth-pill-dot');
@@ -4759,6 +4823,11 @@
  pillDot.classList.remove('hidden');
  garageAuthBtn.textContent = 'Sign Out';
  if (demoNote) demoNote.classList.add('hidden');
+ } else if (isDemoMode && currentProfile.handle) {
+ pillText.textContent = currentProfile.handle;
+ pillDot.classList.remove('hidden');
+ garageAuthBtn.textContent = 'Demo Mode Active';
+ if (demoNote) demoNote.classList.remove('hidden');
  } else {
  pillText.textContent = 'SIGN IN';
  pillDot.classList.add('hidden');
@@ -4780,7 +4849,6 @@
  localStorage.setItem('dr_wanted_cars', JSON.stringify(list));
  } catch {}
 
- // Update author's reports in local state so Feed & Radar reflect #1 ISO Grail immediately
  const myUid = currentUser ? currentUser.uid : currentProfile.uid;
  allReports.forEach(r => {
  const matchesUser = (r.uid && r.uid === myUid) || (Boolean(currentProfile.handle) && r.user === currentProfile.handle);
@@ -4919,11 +4987,104 @@
  showToast(`Removed "${removed}" from Wanted Garage.`);
  };
 
+ // ============================================================
+ // HUNTER ACCOUNT MODAL (OPENED BY USERNAME PILL)
+ // ============================================================
+ function updateAccountModalUI() {
+ const handleEl = document.getElementById('account-modal-handle');
+ const emailEl = document.getElementById('account-modal-email');
+ const tierEl = document.getElementById('account-modal-tier-pill');
+ const inputEl = document.getElementById('account-handle-input');
+ const signOutBtn = document.getElementById('account-signout-btn');
+ if (!handleEl || !emailEl || !tierEl) return;
+
+ const displayHandle = currentProfile.handle || 'Hunter';
+ handleEl.textContent = `@${displayHandle}`;
+ if (inputEl) inputEl.value = currentProfile.handle || '';
+
+ if (currentUser && currentUser.email) {
+ emailEl.textContent = currentUser.email;
+ } else if (isDemoMode) {
+ emailEl.textContent = 'Demo Mode (Local Preview)';
+ } else {
+ emailEl.textContent = 'Not signed in';
+ }
+
+ if (isAdminUser()) {
+ tierEl.textContent = '🛡️ FOUNDER ADMIN';
+ tierEl.className = 'shrink-0 px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 text-[9px] font-black uppercase tracking-wider';
+ } else if (currentProfile.isFounder) {
+ tierEl.textContent = `👑 FOUNDER #${currentProfile.founderNumber || ''}`;
+ tierEl.className = 'shrink-0 px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 text-[9px] font-black uppercase tracking-wider';
+ } else if (currentProfile.isSubscriber) {
+ tierEl.textContent = '⚡ VIP TRADE PASS';
+ tierEl.className = 'shrink-0 px-2.5 py-1 rounded-full bg-radar-green/15 border border-radar-green text-radar-neon text-[9px] font-black uppercase tracking-wider';
+ } else {
+ tierEl.textContent = '🔓 FREE HUNTER';
+ tierEl.className = 'shrink-0 px-2.5 py-1 rounded-full bg-radar-green/15 border border-radar-green/40 text-radar-green text-[9px] font-black uppercase tracking-wider';
+ }
+
+ if (signOutBtn) {
+ signOutBtn.innerHTML = isDemoMode
+ ? '<i class="fas fa-info-circle"></i><span>Demo Mode Active</span>'
+ : '<i class="fas fa-sign-out-alt"></i><span>Sign Out</span>';
+ }
+ }
+
+ window.openAccountModal = function() {
+ updateAccountModalUI();
+ const modal = document.getElementById('account-modal');
+ if (modal) {
+ modal.classList.remove('hidden');
+ modal.classList.add('flex');
+ }
+ };
+
+ window.closeAccountModal = function() {
+ const modal = document.getElementById('account-modal');
+ if (modal) {
+ modal.classList.add('hidden');
+ modal.classList.remove('flex');
+ }
+ };
+
+ window.signOutFromAccountModal = async function() {
+ if (isDemoMode) {
+ closeAccountModal();
+ openSignInModal();
+ return;
+ }
+ if (currentUser) {
+ await signOut(auth);
+ closeAccountModal();
+ showToast("Signed out.");
+ } else {
+ closeAccountModal();
+ openSignInModal();
+ }
+ };
+
+ document.getElementById('account-handle-form').addEventListener('submit', async (e) => {
+ e.preventDefault();
+ const val = document.getElementById('account-handle-input').value.trim().replace(/^@+/, '');
+ if (val.length < 3) {
+ showToast("Handle must be at least 3 characters.", true);
+ return;
+ }
+ currentProfile.handle = val;
+ if (!isDemoMode && db && currentUser) {
+ await setDoc(doc(db, 'users', currentUser.uid), { handle: val }, { merge: true });
+ startRealtimeDMListeners();
+ }
+ updateGarageUI();
+ showToast(`✅ Handle saved as @${val}`);
+ });
+
  window.handleAuthPillClick = function() {
  if (!isDemoMode && !currentUser) {
  openSignInModal();
  } else {
- openGarageModal();
+ openAccountModal();
  }
  };
 
@@ -5112,7 +5273,6 @@
 
  startRealtimeDMListeners();
 
- // Real-time listener on user profile for instant ban lockout, XP, saved finds & followed shops sync
  userProfileUnsub = onSnapshot(doc(db, 'users', user.uid), async (userSnap) => {
  if (userSnap.exists()) {
  const data = userSnap.data();
@@ -5151,13 +5311,13 @@
  stopRealtimeDMListeners();
  await signOut(auth);
  closeGarageModal();
+ closeAccountModal();
  closeReportModal();
  closeInboxModal();
  openBannedModal();
  return;
  }
  } else {
- // First sign-in: seed Firestore profile with any local followed shops, saved finds & wanted cars
  const seedPayload = {
  handle: currentProfile.handle || 'Hunter',
  spotsCount: currentProfile.spotsCount || 0,
@@ -5190,7 +5350,6 @@
  }
  });
 
- // Real-time listener for bannedUsers collection
  onSnapshot(collection(db, 'bannedUsers'), (snap) => {
  bannedUsersList = snap.docs.map(d => ({ uid: d.id, ...d.data() }));
  renderAdminBannedList();
@@ -5240,7 +5399,6 @@
  console.warn("reports listener skipped:", err);
  });
 
- // Real-time listener for UK collectors' 5-Car Wanted Garages
  onSnapshot(collection(db, 'users'), (snap) => {
  communityWantedProfiles = snap.docs
  .map(d => ({ uid: d.id, ...d.data() }))
