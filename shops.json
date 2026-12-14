@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-13T07:14:48.711Z",
+  "lastUpdated": "2026-12-14T03:00:21.140Z",
   "shops": [
     {
       "id": "modelmatic",
@@ -15,11 +15,10 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 821,
-      "new7d": 1,
-      "arrivals30dTotal": 150,
+      "inStock": 818,
+      "new7d": 13,
+      "arrivals30dTotal": 156,
       "dailyArrivals": [
-        6,
         0,
         0,
         0,
@@ -48,43 +47,44 @@
         0,
         0,
         0,
-        0
+        0,
+        12
       ],
       "latestDrops": [
         {
-          "title": "[Green Machine] Bigfoot #1 / 1974 Ford F-250 Monster Truck",
+          "title": "[Pre-Order] Kimera EVO37 (Red)",
           "price": "£20.00",
-          "url": "https://modelmatic.uk/products/green-machine-bigfoot-1-1974-ford-f-250-monster-truck",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/IMG_9586.jpg?v=1710945203",
-          "createdAt": "2026-12-08T17:05:35+00:00"
+          "url": "https://modelmatic.uk/products/kimera-evo37-red",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_26d58c05-9e76-428a-9462-132fdcaeab77.jpg?v=1797200362",
+          "createdAt": "2026-12-13T22:53:21+00:00"
         },
         {
-          "title": "[Pre-Order] 1:64 Diorama Kit - Airtime!",
-          "price": "£33.00",
-          "url": "https://modelmatic.uk/products/1-64-diorama-kit-airtime",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_59006d47-e58a-4861-a9be-3d31c7b527d3.jpg?v=1796505360",
-          "createdAt": "2026-12-05T21:22:09+00:00"
+          "title": "[Pre-Order] Porsche 928 GTS (Rubystone Red)",
+          "price": "£19.00",
+          "url": "https://modelmatic.uk/products/porsche-928-gts-rubystone-red",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_8f36ef35-96d4-4b0c-937c-7c5c006e8d13.jpg?v=1797200184",
+          "createdAt": "2026-12-13T22:53:20+00:00"
         },
         {
-          "title": "Lancia LC2 No.5 7th Le Mans 24H 1985 H. Pescarolo - M. Baldi",
-          "price": "£29.00",
-          "url": "https://modelmatic.uk/products/lancia-lc2-no-5-7th-le-mans-24h-1985-h-pescarolo-m-baldi",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_645833f0-8961-47de-b7a8-eae45b5152c5.jpg?v=1796499803",
-          "createdAt": "2026-12-05T19:45:50+00:00"
+          "title": "[Pre-Order] Nissan S-Cargo (Red)",
+          "price": "£19.00",
+          "url": "https://modelmatic.uk/products/nissan-s-cargo-red",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_6ebdadbc-7f5d-4f19-b50b-af168a5de9ee.jpg?v=1797200092",
+          "createdAt": "2026-12-13T22:53:20+00:00"
         },
         {
-          "title": "Lancia LC2 No.4 6th Le Mans 24H 1985 B. Wollek - A. Nannini - L. Cesario",
-          "price": "£29.00",
-          "url": "https://modelmatic.uk/products/lancia-lc2-no-4-6th-le-mans-24h-1985-b-wollek-a-nannini-l-cesario",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_ee6c43a6-e71e-45cb-90f2-321f821cacf3.jpg?v=1796499542",
-          "createdAt": "2026-12-05T19:45:49+00:00"
+          "title": "[Pre-Order] Saab 900 Turbo Convertible (Green)",
+          "price": "£19.00",
+          "url": "https://modelmatic.uk/products/saab-900-turbo-convertible-green",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_7c424f6d-3507-4712-8462-1edba1c661bb.jpg?v=1797199971",
+          "createdAt": "2026-12-13T22:53:19+00:00"
         },
         {
-          "title": "Nissan Nismo R34 GT-R Z-Tune (Silver)",
-          "price": "£23.00",
-          "url": "https://modelmatic.uk/products/nissan-nismo-r34-gt-r-z-tune-silver",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_d73fb25b-a0aa-4cdc-9a12-93b152125613.jpg?v=1796493891",
-          "createdAt": "2026-12-05T19:45:48+00:00"
+          "title": "[Pre-Order] Toyota GR Corolla (Blue)",
+          "price": "£19.00",
+          "url": "https://modelmatic.uk/products/toyota-gr-corolla-blue",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_1e515a0a-73c8-48cf-8ae4-117f29da9125.jpg?v=1797199772",
+          "createdAt": "2026-12-13T22:53:18+00:00"
         }
       ]
     },
@@ -102,11 +102,10 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 653,
+      "inStock": 650,
       "new7d": 10,
-      "arrivals30dTotal": 25,
+      "arrivals30dTotal": 27,
       "dailyArrivals": [
-        0,
         0,
         0,
         0,
@@ -117,8 +116,8 @@
         0,
         0,
         0,
-        9,
-        0,
+        3,
+        8,
         0,
         0,
         0,
@@ -132,6 +131,7 @@
         0,
         1,
         9,
+        0,
         0,
         0,
         0,
@@ -254,7 +254,6 @@
         0,
         0,
         0,
-        0,
         2,
         0,
         21,
@@ -266,6 +265,7 @@
         0,
         0,
         7,
+        0,
         0,
         0,
         0,
@@ -327,11 +327,10 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 848,
-      "new7d": 15,
-      "arrivals30dTotal": 148,
+      "inStock": 846,
+      "new7d": 19,
+      "arrivals30dTotal": 134,
       "dailyArrivals": [
-        18,
         5,
         17,
         2,
@@ -360,43 +359,44 @@
         3,
         9,
         1,
-        2
+        2,
+        4
       ],
       "latestDrops": [
+        {
+          "title": "NoRev 1:43 Scale Diecast, 1978 Porsche 911 Turbo Jet Car, Pink - 750075",
+          "price": "£17.95",
+          "url": "https://superfastdiecast.co.uk/products/norev-1-43-scale-diecast-1978-porsche-911-turbo-jet-car-pink-750075",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/s-l1600_79245f3d-09fc-4bc5-b249-2b52bdc9b2fa.webp?v=1797173237",
+          "createdAt": "2026-12-13T14:48:02+00:00"
+        },
+        {
+          "title": "MITICA 1:18 Diecast - 1999 Iveco Fiat Daily 65C15 FERRARI ASSISTANCE Recovery Truck – Red - 208005-D",
+          "price": "£139.95",
+          "url": "https://superfastdiecast.co.uk/products/mitica-1-18-diecast-1999-iveco-fiat-daily-65c15-ferrari-assistance-recovery-truck-red-208005-d",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/1000198039.png?v=1797156296",
+          "createdAt": "2026-12-13T10:03:30+00:00"
+        },
+        {
+          "title": "MITICA 1:18 Diecast - 1999 Iveco Fiat Daily 65C15 EUROP ASSISTANCE Recovery Truck – Yellow - 208004-D",
+          "price": "£139.95",
+          "url": "https://superfastdiecast.co.uk/products/mitica-1-18-diecast-1999-iveco-fiat-daily-65c15-europ-assistance-recovery-truck-yellow-208004-d",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/1000198042.jpg?v=1797155973",
+          "createdAt": "2026-12-13T09:58:45+00:00"
+        },
+        {
+          "title": "MITICA 1:18 Diecast - 1999 Iveco Fiat Daily 65C15 ADAC Recovery Truck – Yellow - 208003-D",
+          "price": "£139.95",
+          "url": "https://superfastdiecast.co.uk/products/mitica-1-18-diecast-1999-iveco-fiat-daily-65c15-adac-recovery-truck-yellow-208003-d",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/1000198041.jpg?v=1797154959",
+          "createdAt": "2026-12-13T09:41:13+00:00"
+        },
         {
           "title": "MITICA 1:18 Diecast - 1999 Iveco Fiat Daily 65C15 Recovery Truck – White - 208001-D",
           "price": "£139.95",
           "url": "https://superfastdiecast.co.uk/products/mitica-1-18-diecast-1999-iveco-fiat-daily-65c15-recovery-truck-white-208001-d",
           "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/1000198038.png?v=1797091846",
           "createdAt": "2026-12-12T11:17:27+00:00"
-        },
-        {
-          "title": "MITICA 1:18 Diecast - 1999 Iveco Fiat Daily 65C15 ACI Recovery Truck – Orange - 208002-D",
-          "price": "£139.95",
-          "url": "https://superfastdiecast.co.uk/products/mitica-1-18-diecast-1999-iveco-fiat-daily-65c15-aci-recovery-truck-orange-208002-d",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/1000198037.png?v=1797070700",
-          "createdAt": "2026-12-12T10:16:02+00:00"
-        },
-        {
-          "title": "NoRev 1:43 Scale Diecast - 1983 GMC Vandura A-Team Jet Car, Black/Silver/Red - 649350",
-          "price": "£21.95",
-          "url": "https://superfastdiecast.co.uk/products/norev-1-43-scale-diecast-gmc-vandura-a-team-jet-car-black-silver-red-649350",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/s-l1600_f162d607-d8e5-4217-9729-c3c1ab2a7079.webp?v=1797024809",
-          "createdAt": "2026-12-11T21:34:43+00:00"
-        },
-        {
-          "title": "IXO 1:18 Diecast - Rover Vitesse 3500 V8, 24h Spa, 1984, #28, J-L.Schlesser/M.Duez, Blue/Green - IXO18RMC258B.22",
-          "price": "£74.95",
-          "url": "https://superfastdiecast.co.uk/products/ixo-1-18-diecast-rover-vitesse-3500-v8-24h-spa-1984-28-j-l-schlesser-m-duez-blue-green-ixo18rmc258b-22",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/7421c2407a8d4df68c821884932dc2e9_1200x720_3883cefd-5a4d-4373-aff8-ddefb7717d24.png?v=1796942216",
-          "createdAt": "2026-12-10T22:39:31+00:00"
-        },
-        {
-          "title": "IXO 1:18 Diecast - Rover Vitesse 3500 V8, 500 km Donington, 1985, #7, J.Allam/P-A.Thibaut, Red/White - IXO18RMC257C.22",
-          "price": "£74.95",
-          "url": "https://superfastdiecast.co.uk/products/ixo-1-18-diecast-rover-vitesse-3500-v8-500-km-donington-1985-7-j-allam-p-a-thibaut-red-white-ixo18rmc257c-22",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/b925203425ef4d76afc24bab25671e7f_1199x720_13bfe836-5145-4b66-bf48-f7cdd6337cf4.png?v=1796941814",
-          "createdAt": "2026-12-10T22:30:37+00:00"
         }
       ]
     }
