@@ -360,6 +360,7 @@
  <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
  <button type="button" onclick="setFeedStoreFilter('All')" data-fstore="All" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-green text-black border border-radar-green transition">All Stores</button>
  <button type="button" onclick="setFeedStoreFilter('WantedISO')" data-fstore="WantedISO" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-radar-card text-amber-300 border border-amber-500/45 hover:border-amber-400 transition">🎯 Wanted / ISO</button>
+ <button type="button" onclick="setFeedStoreFilter('WhatnotLive')" data-fstore="WhatnotLive" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-radar-card text-radar-whatnot border border-radar-whatnot/50 hover:border-radar-whatnot transition">⚡ Whatnot Live</button>
  <button type="button" onclick="setFeedStoreFilter('Tesco')" data-fstore="Tesco" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Tesco</button>
  <button type="button" onclick="setFeedStoreFilter('Asda')" data-fstore="Asda" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Asda</button>
  <button type="button" onclick="setFeedStoreFilter('Smyths')" data-fstore="Smyths" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Smyths</button>
@@ -381,6 +382,9 @@
  LIVE
  </span>
  </div>
+
+ <!-- ⚡ Upcoming Whatnot Live Shows Spotlight Banner -->
+ <div id="whatnot-upcoming-banner-slot"></div>
 
  <!-- 🎯 Automatic ISO Match Alerts Banner Slot (VIP / Founding 50) -->
  <div id="iso-match-alerts-slot"></div>
@@ -720,6 +724,18 @@
  </div>
 
  <form id="report-form" class="space-y-3.5">
+ <!-- Post Mode Toggle: Stock Find vs Upcoming Whatnot Live Show -->
+ <div class="grid grid-cols-2 gap-1.5 bg-black/70 border border-radar-border p-1 rounded-xl">
+ <button type="button" id="mode-btn-stock" onclick="setReportPostType('stock')" class="py-2 px-2.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-radar-green text-black shadow transition flex items-center justify-center gap-1.5">
+ <span>📡</span><span>Stock Find</span>
+ </button>
+ <button type="button" id="mode-btn-whatnot" onclick="setReportPostType('whatnot')" class="py-2 px-2.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider text-radar-whatnot hover:bg-radar-whatnot/10 transition flex items-center justify-center gap-1.5">
+ <span>⚡</span><span>Whatnot Show</span>
+ </button>
+ </div>
+
+ <!-- STOCK FIND FIELDS -->
+ <div id="stock-fields-wrap" class="space-y-3.5">
  <div>
  <label class="block text-[11px] font-bold text-slate-400 mb-1 uppercase tracking-wider">Car / Series</label>
  <input type="text" id="input-car" required placeholder="e.g. Hot Wheels Nissan Skyline GT-R (R32)" class="w-full bg-black border border-radar-border rounded-xl py-2.5 px-3 text-white text-sm focus:border-radar-green outline-none">
@@ -758,6 +774,31 @@
  <label class="block text-[11px] font-bold text-slate-400 mb-1 uppercase tracking-wider">UK City / Town</label>
  <input type="text" id="input-city" required placeholder="e.g. Liverpool, Manchester, Leeds, London" class="w-full bg-black border border-radar-border rounded-xl py-2.5 px-3 text-white text-sm focus:border-radar-green outline-none">
  </div>
+ </div>
+
+ <!-- WHATNOT UPCOMING SHOW FIELDS -->
+ <div id="whatnot-fields-wrap" class="hidden space-y-3.5">
+ <div>
+ <label class="block text-[11px] font-bold text-radar-whatnot mb-1 uppercase tracking-wider">Show Title / Theme</label>
+ <input type="text" id="input-wn-title" placeholder="e.g. £1 Start Hot Wheels STH &amp; JDM Clearout!" class="w-full bg-black border border-radar-whatnot/50 rounded-xl py-2.5 px-3 text-white text-sm focus:border-radar-whatnot outline-none">
+ </div>
+
+ <div class="grid grid-cols-2 gap-2.5">
+ <div>
+ <label class="block text-[11px] font-bold text-slate-400 mb-1 uppercase tracking-wider">Whatnot @Username</label>
+ <input type="text" id="input-wn-handle" placeholder="@any_deloreans" class="w-full bg-black border border-radar-border rounded-xl py-2.5 px-3 text-white text-sm focus:border-radar-whatnot outline-none">
+ </div>
+ <div>
+ <label class="block text-[11px] font-bold text-slate-400 mb-1 uppercase tracking-wider">Go-Live Date &amp; Time (UK)</label>
+ <input type="datetime-local" id="input-wn-datetime" class="w-full bg-black border border-radar-border rounded-xl py-2.5 px-2.5 text-white text-xs focus:border-radar-whatnot outline-none">
+ </div>
+ </div>
+
+ <div>
+ <label class="block text-[11px] font-bold text-slate-400 mb-1 uppercase tracking-wider">Show Link (Optional)</label>
+ <input type="url" id="input-wn-url" placeholder="https://www.whatnot.com/live/..." class="w-full bg-black border border-radar-border rounded-xl py-2.5 px-3 text-white text-sm focus:border-radar-whatnot outline-none">
+ </div>
+ </div>
 
  <!-- Find Photo (Optional: Take a Picture or Pick from Gallery) -->
  <div class="bg-black/50 border border-radar-border rounded-xl p-3 space-y-2.5">
@@ -792,7 +833,7 @@
  </div>
 
  <!-- Optional Privacy-Fuzzed GPS -->
- <div class="bg-black/50 border border-radar-border rounded-xl p-3 flex items-center justify-between gap-2">
+ <div id="report-gps-wrap" class="bg-black/50 border border-radar-border rounded-xl p-3 flex items-center justify-between gap-2">
  <div class="min-w-0">
  <div class="text-xs font-bold text-white flex items-center gap-1.5">
  <i class="fas fa-location-crosshairs text-radar-green"></i> Privacy-Fuzzed GPS
@@ -1776,8 +1817,24 @@
  const parsed = new Date(ts).getTime();
  return Number.isNaN(parsed) ? Date.now() : parsed;
  }
+ function getWhatnotShowMs(r) {
+ if (!r || !r.showTime) return null;
+ const ts = r.showTime;
+ const ms = typeof ts.toMillis === 'function'
+ ? ts.toMillis()
+ : (typeof ts.toDate === 'function' ? ts.toDate().getTime() : new Date(ts).getTime());
+ return Number.isNaN(ms) ? null : ms;
+ }
+
  function isReportExpired(r) {
  if (!r) return false;
+ if (r.postType === 'whatnot') {
+ const showMs = getWhatnotShowMs(r);
+ if (showMs !== null) {
+ // Keep Whatnot show visible up to 2 hours after scheduled start time
+ return Date.now() > (showMs + 2 * 60 * 60 * 1000);
+ }
+ }
  if (r.expireAt) {
  const expMs = typeof r.expireAt.toMillis === 'function'
  ? r.expireAt.toMillis()
@@ -2944,7 +3001,7 @@
 
  let count = 0;
  allReports.forEach(r => {
- if (isPostFromBannedUser(r) || isReportExpired(r)) return;
+ if (isPostFromBannedUser(r) || isReportExpired(r) || r.postType === 'whatnot') return;
  const lat = r.location?.lat ?? r.lat;
  const lng = r.location?.lng ?? r.lng;
  if (!lat || !lng) return;
@@ -3024,6 +3081,10 @@
  btn.className = isMatch
  ? "feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-amber-400 text-black border border-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.35)] transition"
  : "feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-radar-card text-amber-300 border border-amber-500/45 hover:border-amber-400 transition";
+ } else if (pillVal === 'WhatnotLive') {
+ btn.className = isMatch
+ ? "feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-radar-whatnot text-black border border-radar-whatnot shadow-[0_0_12px_rgba(255,216,0,0.35)] transition"
+ : "feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-radar-card text-radar-whatnot border border-radar-whatnot/50 hover:border-radar-whatnot transition";
  } else {
  btn.className = isMatch
  ? "feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-green text-black border border-radar-green transition"
@@ -3075,7 +3136,15 @@
  ? `${window.location.origin}${window.location.pathname}`
  : window.location.href;
 
- const lines = [
+ const lines = rep.postType === 'whatnot'
+ ? [
+ `⚡ Upcoming Whatnot Diecast Live Show!`,
+ `🎬 ${carTitle}`,
+ `🗓️ ${formatWhatnotShowSchedule(getWhatnotShowMs(rep)).label}`,
+ `👤 Host: @${(rep.whatnotHandle || rep.user || 'Seller').replace(/^@+/, '')}`,
+ `🔗 ${buildWhatnotWatchUrl(rep)}`
+ ]
+ : [
  `📡 Diecast Radar UK Sighting!`,
  `🚗 ${carTitle} (${rarityLabel})`,
  `🏪 ${storeLabel} — ${cityLabel}`
@@ -3344,7 +3413,82 @@
  list.innerHTML = topBannerHTML + cardsHTML;
  }
 
+ function formatWhatnotShowSchedule(showMs) {
+ if (!showMs) return { label: 'Upcoming Show', countdown: 'SCHEDULED', isLiveNow: false };
+ const dt = new Date(showMs);
+ const diffMs = showMs - Date.now();
+ const dayStr = dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+ const timeStr = dt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+ const label = `${dayStr} at ${timeStr} UK`;
+
+ if (diffMs <= 0) {
+ return { label, countdown: '🔴 LIVE NOW', isLiveNow: true };
+ }
+ const mins = Math.round(diffMs / 60000);
+ if (mins < 60) {
+ return { label, countdown: `Starts in ${mins}m`, isLiveNow: false };
+ }
+ const hrs = Math.floor(mins / 60);
+ const remMins = mins % 60;
+ if (hrs < 24) {
+ return { label, countdown: `Starts in ${hrs}h${remMins ? ' ' + remMins + 'm' : ''}`, isLiveNow: false };
+ }
+ const days = Math.floor(hrs / 24);
+ return { label, countdown: `In ${days}d ${hrs % 24}h`, isLiveNow: false };
+ }
+
+ function buildWhatnotWatchUrl(r) {
+ const rawUrl = (r.showUrl || '').trim();
+ if (rawUrl && /^https?:\/\//i.test(rawUrl)) return rawUrl;
+ const cleanHandle = (r.whatnotHandle || r.user || '').replace(/^@+/, '').trim();
+ return cleanHandle ? `https://www.whatnot.com/user/${encodeURIComponent(cleanHandle)}` : 'https://www.whatnot.com';
+ }
+
+ function renderWhatnotUpcomingBanner() {
+ const slot = document.getElementById('whatnot-upcoming-banner-slot');
+ if (!slot) return;
+
+ const upcoming = allReports
+ .filter(r => r.postType === 'whatnot' && !isPostFromBannedUser(r) && !isReportExpired(r))
+ .sort((a, b) => (getWhatnotShowMs(a) || 0) - (getWhatnotShowMs(b) || 0));
+
+ if (upcoming.length === 0 || activeFeedStore === 'WhatnotLive' || activeFeedStore === 'WantedISO') {
+ slot.innerHTML = '';
+ return;
+ }
+
+ const nextShow = upcoming[0];
+ const showMs = getWhatnotShowMs(nextShow);
+ const sched = formatWhatnotShowSchedule(showMs);
+ const cleanWn = (nextShow.whatnotHandle || nextShow.user || 'Seller').replace(/^@+/, '');
+ const watchUrl = buildWhatnotWatchUrl(nextShow);
+
+ slot.innerHTML = `
+ <div class="bg-[#12150e] border border-radar-whatnot/65 rounded-2xl p-3.5 shadow-[0_0_20px_rgba(255,216,0,0.12)] space-y-2">
+ <div class="flex items-center justify-between gap-2">
+ <div class="flex items-center gap-1.5">
+ <span class="px-2 py-0.5 rounded bg-radar-whatnot text-black text-[9px] font-black uppercase tracking-wider">⚡ UPCOMING WHATNOT SHOW</span>
+ <span class="text-[10px] font-mono font-extrabold ${sched.isLiveNow ? 'text-red-400 animate-pulse' : 'text-radar-whatnot'}">${escapeHTML(sched.countdown)}</span>
+ </div>
+ ${upcoming.length > 1 ? `<button type="button" onclick="setFeedStoreFilter('WhatnotLive')" class="text-[10px] font-extrabold text-radar-whatnot hover:underline uppercase tracking-wider shrink-0">All (${upcoming.length}) ➔</button>` : ''}
+ </div>
+ <div class="flex items-center justify-between gap-2.5">
+ <div class="min-w-0">
+ <div class="text-xs font-extrabold text-white truncate">${escapeHTML(nextShow.car || 'Diecast Live Show')}</div>
+ <div class="text-[10px] text-slate-300 truncate mt-0.5">
+ <strong class="text-radar-whatnot">@${escapeHTML(cleanWn)}</strong> · ${escapeHTML(sched.label)}
+ </div>
+ </div>
+ <a href="${escapeHTML(watchUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-2 rounded-xl bg-radar-whatnot hover:brightness-110 text-black font-black text-[10px] uppercase tracking-wider transition">
+ Watch ↗
+ </a>
+ </div>
+ </div>
+ `;
+ }
+
  function renderFeed() {
+ renderWhatnotUpcomingBanner();
  renderIsoMatchAlertsBanner();
  const q = searchInput.value.trim().toLowerCase();
  if (activeFeedStore === 'WantedISO') {
@@ -3353,12 +3497,17 @@
  }
 
  const titleEl = document.getElementById('feed-section-title');
- if (titleEl) titleEl.textContent = 'Live UK Stock Feed';
+ if (titleEl) {
+ titleEl.textContent = activeFeedStore === 'WhatnotLive' ? '⚡ Upcoming Whatnot Shows' : 'Live UK Stock Feed';
+ }
 
  const filtered = allReports.filter(r => {
  if (isPostFromBannedUser(r) || isReportExpired(r)) return false;
- if (activeFeedStore !== 'All' && !(r.store || '').toLowerCase().includes(activeFeedStore.toLowerCase())) {
- return false;
+ if (activeFeedStore === 'WhatnotLive') {
+ if (r.postType !== 'whatnot') return false;
+ } else if (activeFeedStore !== 'All') {
+ if (r.postType === 'whatnot') return false;
+ if (!(r.store || '').toLowerCase().includes(activeFeedStore.toLowerCase())) return false;
  }
  if (!q) return true;
  return (
@@ -3368,15 +3517,21 @@
  (r.city || '').toLowerCase().includes(q) ||
  (r.notes || r.details || '').toLowerCase().includes(q) ||
  (r.user || '').toLowerCase().includes(q) ||
+ (r.whatnotHandle || '').toLowerCase().includes(q) ||
  (r.isoGrail || '').toLowerCase().includes(q)
  );
  }).filter(r => {
+ if (r.postType === 'whatnot') return true;
  if (memberRadiusMiles <= 0 || !memberCoords) return true;
  const coords = getReportLatLng(r);
  if (!coords) return false;
  const dist = calcDistanceMiles(memberCoords.lat, memberCoords.lng, coords.lat, coords.lng);
  return dist !== null && dist <= memberRadiusMiles;
  });
+
+ if (activeFeedStore === 'WhatnotLive') {
+ filtered.sort((a, b) => (getWhatnotShowMs(a) || 0) - (getWhatnotShowMs(b) || 0));
+ }
 
  document.getElementById('feed-count-label').textContent = `${filtered.length} Signal${filtered.length === 1 ? '' : 's'}`;
  const list = document.getElementById('feed-list');
@@ -3396,6 +3551,64 @@
 
  list.innerHTML = filtered.map(r => {
  const carTitle = r.car || r.grail || 'Unknown Diecast';
+
+
+
+ if (r.postType === 'whatnot') {
+ const showMs = getWhatnotShowMs(r);
+ const sched = formatWhatnotShowSchedule(showMs);
+ const cleanWnHandle = (r.whatnotHandle || r.user || 'Seller').replace(/^@+/, '');
+ const watchUrl = buildWhatnotWatchUrl(r);
+ return `
+ <article class="bg-[#111510] border ${sched.isLiveNow ? 'border-red-500/75 shadow-[0_0_20px_rgba(239,68,68,0.18)]' : 'border-radar-whatnot/65 shadow-[0_0_18px_rgba(255,216,0,0.12)]'} rounded-2xl p-4 space-y-2.5">
+ <div class="flex items-start justify-between gap-2">
+ <div class="space-y-1.5 min-w-0">
+ <div class="flex items-center gap-1.5 flex-wrap">
+ <span class="px-2 py-0.5 rounded-md bg-radar-whatnot text-black text-[10px] font-black uppercase tracking-wider">⚡ WHATNOT LIVE</span>
+ <span class="px-2 py-0.5 rounded-md ${sched.isLiveNow ? 'bg-red-500/20 border border-red-400 text-red-300 animate-pulse' : 'bg-radar-whatnot/15 border border-radar-whatnot/45 text-radar-whatnot'} text-[10px] font-extrabold uppercase tracking-wider">
+ ${escapeHTML(sched.countdown)}
+ </span>
+ </div>
+ <h3 class="text-sm font-extrabold text-white leading-snug">${escapeHTML(carTitle)}</h3>
+ <div class="text-xs font-bold text-radar-whatnot flex items-center gap-1.5 flex-wrap">
+ <span>🗓️ ${escapeHTML(sched.label)}</span>
+ <span class="text-slate-400">·</span>
+ <span class="text-white">Host: @${escapeHTML(cleanWnHandle)}</span>
+ </div>
+ </div>
+ <div class="flex items-center gap-1.5 shrink-0">
+ <button type="button" onclick="toggleSaveFind('${escapeHTML(r.id)}')" class="text-xs ${isSaved ? 'text-amber-400' : 'text-slate-500 hover:text-amber-300'} transition" title="Bookmark Show">
+ <i class="fa${isSaved ? 's' : 'r'} fa-star"></i>
+ </button>
+ </div>
+ </div>
+
+ ${photoHTML}
+ ${notesText ? `<p class="text-xs text-slate-300 leading-relaxed">${escapeHTML(notesText)}</p>` : ''}
+
+ <div class="pt-2.5 border-t border-radar-border/80 space-y-2">
+ <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+ <span class="text-[11px] font-bold text-slate-300 truncate">Posted by @${escapeHTML(r.user || 'Hunter')}</span>
+ ${founderBadge}
+ </div>
+ <div class="flex items-center gap-1.5 flex-wrap w-full">
+ <a href="${escapeHTML(watchUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-radar-whatnot hover:brightness-110 text-black text-[10px] font-black uppercase tracking-wider transition inline-flex items-center gap-1 shadow-[0_0_12px_rgba(255,216,0,0.25)]">
+ <span>⚡ Open Whatnot Show ↗</span>
+ </a>
+ <button type="button" onclick="confirmStockReport('${escapeHTML(r.id)}')" class="px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wider transition inline-flex items-center gap-1 ${r.confirmed ? 'bg-radar-whatnot text-black border border-radar-whatnot' : 'bg-black/60 border border-radar-border text-slate-300 hover:border-radar-whatnot/60'}">
+ <span>🔔</span><span>Bookmark (${r.confirmations || 0})</span>
+ </button>
+ <button type="button" onclick="shareStockReport('${escapeHTML(r.id)}')" title="Share show time" class="px-2 py-1.5 rounded-lg bg-black/60 hover:bg-radar-elevated border border-radar-border hover:border-radar-whatnot/50 text-slate-200 text-[10px] font-extrabold uppercase tracking-wider transition inline-flex items-center gap-1">
+ <span>📤</span><span>Share</span>
+ </button>
+ ${canDelete ? `<button type="button" onclick="editReport('${escapeHTML(r.id)}')" class="px-2 py-1.5 rounded-lg bg-sky-950/60 hover:bg-sky-900/70 border border-sky-700/50 text-sky-300 text-[10px] font-extrabold uppercase tracking-wider transition inline-flex items-center gap-1" title="Edit show"><i class="fas fa-pen"></i><span>Edit</span></button>` : ''}
+ ${canDelete ? `<button type="button" onclick="deleteReport('${escapeHTML(r.id)}')" class="px-2 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/70 border border-red-800/50 text-red-400 text-[10px] font-bold transition inline-flex items-center justify-center" title="Delete show"><i class="fas fa-trash-alt"></i></button>` : ''}
+ ${canBan ? `<button type="button" onclick="banUser('${escapeHTML(r.uid || '')}', '${escapeHTML(r.user || 'Hunter')}')" class="px-2 py-1.5 rounded-lg bg-red-950/75 hover:bg-red-700 hover:text-white border border-red-500/50 text-red-300 text-[10px] font-extrabold uppercase tracking-wider transition inline-flex items-center gap-1" title="Ban @${escapeHTML(r.user || 'Hunter')}">🔨 Ban</button>` : ''}
+ </div>
+ </div>
+ </article>
+ `;
+ }
  const notesText = r.notes || r.details || '';
  const isOwner = (Boolean(currentUser) || isDemoMode) && ((r.uid && r.uid === myUid) || (Boolean(currentProfile.handle) && r.user === currentProfile.handle));
  const canDelete = isOwner || adminActive;
@@ -3766,8 +3979,67 @@
  };
 
  let editingReportId = null;
+ let activeReportPostType = 'stock';
 
- window.openReportModal = function() {
+ function toDatetimeLocalValue(ms) {
+ const d = new Date(ms);
+ const pad = n => String(n).padStart(2, '0');
+ return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+ }
+
+ window.setReportPostType = function(type) {
+ activeReportPostType = type === 'whatnot' ? 'whatnot' : 'stock';
+ const isWn = activeReportPostType === 'whatnot';
+
+ document.getElementById('stock-fields-wrap').classList.toggle('hidden', isWn);
+ document.getElementById('whatnot-fields-wrap').classList.toggle('hidden', !isWn);
+ document.getElementById('report-gps-wrap').classList.toggle('hidden', isWn);
+
+ document.getElementById('input-car').required = !isWn;
+ document.getElementById('input-city').required = !isWn;
+ document.getElementById('input-wn-title').required = isWn;
+ document.getElementById('input-wn-handle').required = isWn;
+ document.getElementById('input-wn-datetime').required = isWn;
+
+ const stockBtn = document.getElementById('mode-btn-stock');
+ const wnBtn = document.getElementById('mode-btn-whatnot');
+ stockBtn.className = !isWn
+ ? "py-2 px-2.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-radar-green text-black shadow transition flex items-center justify-center gap-1.5"
+ : "py-2 px-2.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider text-slate-300 hover:bg-black/50 transition flex items-center justify-center gap-1.5";
+ wnBtn.className = isWn
+ ? "py-2 px-2.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-radar-whatnot text-black shadow transition flex items-center justify-center gap-1.5"
+ : "py-2 px-2.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider text-radar-whatnot hover:bg-radar-whatnot/10 transition flex items-center justify-center gap-1.5";
+
+ const titleEl = document.getElementById('report-modal-title');
+ const submitBtn = document.getElementById('report-submit-btn');
+ if (editingReportId) {
+ titleEl.innerHTML = isWn
+ ? '<i class="fas fa-bolt text-radar-whatnot mr-2"></i> Edit Whatnot Show'
+ : '<i class="fas fa-pen text-radar-green mr-2"></i> Edit Stock Find';
+ submitBtn.textContent = 'Save Changes';
+ } else {
+ titleEl.innerHTML = isWn
+ ? '<i class="fas fa-bolt text-radar-whatnot mr-2"></i> Post Upcoming Whatnot Show'
+ : '<i class="fas fa-satellite-dish text-radar-green mr-2"></i> Log Stock Find';
+ submitBtn.textContent = isWn ? 'Post Show Time' : 'Transmit Intel';
+ }
+ submitBtn.className = isWn
+ ? "flex-1 bg-radar-whatnot text-black py-3 rounded-xl font-black text-xs uppercase tracking-wider hover:brightness-110 transition shadow-[0_0_16px_rgba(255,216,0,0.35)]"
+ : "flex-1 bg-radar-green text-black py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider hover:bg-green-400 transition shadow-[0_0_16px_rgba(34,197,94,0.35)]";
+
+ if (isWn) {
+ const handleInput = document.getElementById('input-wn-handle');
+ if (handleInput && !handleInput.value.trim() && currentProfile.handle) {
+ handleInput.value = '@' + currentProfile.handle.replace(/^@+/, '');
+ }
+ const dtInput = document.getElementById('input-wn-datetime');
+ if (dtInput && !dtInput.value) {
+ dtInput.value = toDatetimeLocalValue(Date.now() + 2 * 60 * 60 * 1000);
+ }
+ }
+ };
+
+ window.openReportModal = function(initialType = 'stock') {
  if (currentProfile.banned) {
  openBannedModal();
  return;
@@ -3775,11 +4047,10 @@
  editingReportId = null;
  document.getElementById('report-form').reset();
  document.getElementById('custom-store-wrap').classList.add('hidden');
- document.getElementById('report-modal-title').innerHTML = '<i class="fas fa-satellite-dish text-radar-green mr-2"></i> Log Stock Find';
- document.getElementById('report-submit-btn').textContent = 'Transmit Intel';
  pendingFuzzedGPS = null;
  clearPendingPhoto();
  document.getElementById('gps-status-text').textContent = 'Optional — uses city center if off';
+ setReportPostType(initialType);
  const modal = document.getElementById('report-modal');
  modal.classList.remove('hidden');
  modal.classList.add('flex');
@@ -3801,10 +4072,19 @@
  }
 
  editingReportId = reportId;
- document.getElementById('report-modal-title').innerHTML = '<i class="fas fa-pen text-radar-green mr-2"></i> Edit Stock Find';
- document.getElementById('report-submit-btn').textContent = 'Save Changes';
+ const isWn = rep.postType === 'whatnot';
+ setReportPostType(isWn ? 'whatnot' : 'stock');
 
+ if (isWn) {
+ document.getElementById('input-wn-title').value = rep.car || rep.grail || '';
+ const cleanWn = (rep.whatnotHandle || rep.user || '').replace(/^@+/, '');
+ document.getElementById('input-wn-handle').value = cleanWn ? '@' + cleanWn : '';
+ const showMs = getWhatnotShowMs(rep);
+ document.getElementById('input-wn-datetime').value = showMs ? toDatetimeLocalValue(showMs) : '';
+ document.getElementById('input-wn-url').value = rep.showUrl || '';
+ } else {
  document.getElementById('input-car').value = rep.car || rep.grail || '';
+ }
 
  const raritySel = document.getElementById('input-rarity');
  const validRarities = Array.from(raritySel.options).map(o => o.value);
@@ -3881,18 +4161,45 @@
  openBannedModal();
  return;
  }
- const car = document.getElementById('input-car').value.trim();
- const rarity = document.getElementById('input-rarity').value;
+ const isWn = activeReportPostType === 'whatnot';
+ const notes = document.getElementById('input-details').value.trim();
+
+ let car, rarity, store, city, location, whatnotHandle, showTimeDate, showUrl, expireAtDate;
+
+ if (isWn) {
+ car = document.getElementById('input-wn-title').value.trim();
+ whatnotHandle = document.getElementById('input-wn-handle').value.trim().replace(/^@+/, '');
+ const rawDt = document.getElementById('input-wn-datetime').value;
+ showTimeDate = rawDt ? new Date(rawDt) : new Date(Date.now() + 2 * 60 * 60 * 1000);
+ if (Number.isNaN(showTimeDate.getTime())) {
+ showToast("Please choose a valid date and time for your Whatnot show.", true);
+ return;
+ }
+ showUrl = document.getElementById('input-wn-url').value.trim();
+ rarity = 'Whatnot Live';
+ store = 'Whatnot';
+ city = 'Live Stream';
+ location = null;
+ // Auto-expire 2 hours after the show starts
+ expireAtDate = new Date(showTimeDate.getTime() + 2 * 60 * 60 * 1000);
+ } else {
+ car = document.getElementById('input-car').value.trim();
+ rarity = document.getElementById('input-rarity').value;
  const storeSelect = document.getElementById('input-store-select').value;
  const storeCustom = document.getElementById('input-store-custom').value.trim();
- const store = storeSelect === 'Other' ? (storeCustom || 'UK Shop') : storeSelect;
- const city = document.getElementById('input-city').value.trim();
- const notes = document.getElementById('input-details').value.trim();
- const location = pendingFuzzedGPS || getApproxUKCoords(city);
+ store = storeSelect === 'Other' ? (storeCustom || 'UK Shop') : storeSelect;
+ city = document.getElementById('input-city').value.trim();
+ location = pendingFuzzedGPS || getApproxUKCoords(city);
+ whatnotHandle = null;
+ showTimeDate = null;
+ showUrl = null;
+ expireAtDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+ }
 
  if (editingReportId) {
  const targetId = editingReportId;
  const updatedFields = {
+ postType: isWn ? 'whatnot' : 'stock',
  car,
  grail: car,
  rarity,
@@ -3900,7 +4207,11 @@
  city,
  notes,
  photo: pendingPhotoDataUrl || null,
- location
+ location,
+ whatnotHandle,
+ showTime: showTimeDate,
+ showUrl,
+ expireAt: expireAtDate
  };
 
  if (!isDemoMode && db) {
@@ -3928,12 +4239,12 @@
  pendingFuzzedGPS = null;
  clearPendingPhoto();
  closeReportModal();
- showToast("✏️ Stock post updated!");
+ showToast(isWn ? "⚡ Whatnot show updated!" : "✏️ Stock post updated!");
  return;
  }
 
- const expireAtDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
  const newReport = {
+ postType: isWn ? 'whatnot' : 'stock',
  car,
  grail: car,
  rarity,
@@ -3946,6 +4257,9 @@
  isFounder: currentProfile.isFounder,
  founderNumber: currentProfile.founderNumber,
  isoGrail: getPrimaryISOGrail() || null,
+ whatnotHandle,
+ showTime: showTimeDate,
+ showUrl,
  confirmations: 1,
  confirmed: false,
  location,
@@ -3987,7 +4301,7 @@
  pendingFuzzedGPS = null;
  clearPendingPhoto();
  closeReportModal();
- showToast("📡 Stock intel transmitted to UK Radar!");
+ showToast(isWn ? "⚡ Upcoming Whatnot show posted to the feed!" : "📡 Stock intel transmitted to UK Radar!");
  });
 
  // ============================================================
