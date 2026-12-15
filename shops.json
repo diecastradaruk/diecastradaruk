@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T00:02:58.776Z",
+  "lastUpdated": "2026-12-15T20:20:25.466Z",
   "shops": [
     {
       "id": "modelmatic",
@@ -15,11 +15,10 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 821,
-      "new7d": 18,
+      "inStock": 822,
+      "new7d": 17,
       "arrivals30dTotal": 161,
       "dailyArrivals": [
-        0,
         0,
         0,
         0,
@@ -39,16 +38,17 @@
         0,
         0,
         2,
-        15,
-        0,
+        14,
+        1,
         0,
         1,
         0,
         0,
         0,
         0,
-        12,
-        5
+        0,
+        17,
+        0
       ],
       "latestDrops": [
         {
@@ -102,11 +102,10 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 659,
-      "new7d": 10,
+      "inStock": 652,
+      "new7d": 0,
       "arrivals30dTotal": 27,
       "dailyArrivals": [
-        0,
         0,
         2,
         0,
@@ -125,11 +124,12 @@
         0,
         0,
         0,
-        1,
         0,
+        1,
         0,
         1,
         10,
+        0,
         0,
         0,
         0,
@@ -240,11 +240,10 @@
       ],
       "status": "live",
       "tracked": 612,
-      "inStock": 310,
+      "inStock": 316,
       "new7d": 0,
       "arrivals30dTotal": 30,
       "dailyArrivals": [
-        0,
         0,
         0,
         0,
@@ -264,6 +263,7 @@
         0,
         0,
         7,
+        0,
         0,
         0,
         0,
@@ -298,18 +298,18 @@
           "createdAt": "2026-12-04T16:43:10+00:00"
         },
         {
+          "title": "Nissan LB-Super Silhouette 180SX 2026 TAS (RHD) 1:64 Scale Diecast Car – MINI GT",
+          "price": "£16.99",
+          "url": "https://diecastmodelcentre.co.uk/products/nissan-lb-super-silhouette-180sx-2026-tas-rhd-1-64-scale-diecast-car-mini-gt",
+          "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/Nissan-LB-Super-Silhouette-180SX-2026-TAS-RHD-164-Scale-Diecast-Car-MINI-GT-MINI-GT.jpg?v=1796424790",
+          "createdAt": "2026-12-04T16:43:10+00:00"
+        },
+        {
           "title": "Abarth 595 LB-Works X Abas Works 1000 TC Tribute (LHD) Blister Packaging 1:64 Scale Diecast Car – MINI GT",
           "price": "£16.99",
           "url": "https://diecastmodelcentre.co.uk/products/abarth-595-lb-works-x-abas-works-1000-tc-tribute-lhd-blister-packaging-1-64-scale-diecast-car-mini-gt",
           "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/Abarth-595-LB-Works-X-Abas-Works-1000-TC-Tribute-LHD-Blister-Packaging-164-Scale-Diecast-Car-MINI-GT-MINI-GT.jpg?v=1796424790",
           "createdAt": "2026-12-04T16:43:10+00:00"
-        },
-        {
-          "title": "Land Rover Defender 90 Team France Camel Trophy Australia 1986 Blister Packaging 1:64 Scale Diecast Car – MINI GT",
-          "price": "£16.99",
-          "url": "https://diecastmodelcentre.co.uk/products/land-rover-defender-90-team-france-camel-trophy-australia-1986-blister-packaging-1-64-scale-diecast-car-mini-gt",
-          "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/Land-Rover-Defender-90-Team-France-Camel-Trophy-Australia-1986-Blister-Packaging-164-Scale-Diecast-Car-MINI-GT-MINI-GT.jpg?v=1795733217",
-          "createdAt": "2026-11-26T15:07:38+00:00"
         }
       ]
     },
@@ -327,14 +327,13 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 846,
-      "new7d": 19,
-      "arrivals30dTotal": 129,
+      "inStock": 845,
+      "new7d": 21,
+      "arrivals30dTotal": 114,
       "dailyArrivals": [
-        17,
         2,
-        13,
-        36,
+        2,
+        47,
         15,
         7,
         0,
@@ -349,20 +348,35 @@
         0,
         4,
         1,
-        1,
-        8,
+        0,
+        9,
         0,
         0,
         0,
         0,
         3,
-        9,
-        1,
-        2,
         4,
-        0
+        5,
+        3,
+        4,
+        0,
+        2
       ],
       "latestDrops": [
+        {
+          "title": "NoRev 1:18 Scale Diecast, 1979 Mercedes Benz 450 SL (version US) Hart to Hart, Maple Yellow - 183727",
+          "price": "£89.95",
+          "url": "https://superfastdiecast.co.uk/products/norev-1-18-scale-diecast-1979-mercedes-benz-450-sl-version-us-hart-to-hart-yellow-183727",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/s-l1600_36e0e6b7-8c06-4903-ae1e-7de133f76bbb.webp?v=1797344812",
+          "createdAt": "2026-12-15T14:30:20+00:00"
+        },
+        {
+          "title": "NoRev 1:18 Scale Diecast, 1989 RENAULT Supercinq GT Turbo – \"Alain Oreille\" Edition, Blue - 185205",
+          "price": "£72.95",
+          "url": "https://superfastdiecast.co.uk/products/norev-1-18-scale-diecast-1989-renault-supercinq-gt-turbo-alain-oreille-edition-blue-185205",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/s-l1600_5f824131-b371-42f2-8c38-df38a28fa9c9.webp?v=1797343975",
+          "createdAt": "2026-12-15T14:13:36+00:00"
+        },
         {
           "title": "NoRev 1:43 Scale Diecast, 1978 Porsche 911 Turbo Jet Car, Pink - 750075",
           "price": "£17.95",
@@ -383,20 +397,6 @@
           "url": "https://superfastdiecast.co.uk/products/mitica-1-18-diecast-1999-iveco-fiat-daily-65c15-europ-assistance-recovery-truck-yellow-208004-d",
           "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/1000198042.jpg?v=1797155973",
           "createdAt": "2026-12-13T09:58:45+00:00"
-        },
-        {
-          "title": "MITICA 1:18 Diecast - 1999 Iveco Fiat Daily 65C15 ADAC Recovery Truck – Yellow - 208003-D",
-          "price": "£139.95",
-          "url": "https://superfastdiecast.co.uk/products/mitica-1-18-diecast-1999-iveco-fiat-daily-65c15-adac-recovery-truck-yellow-208003-d",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/1000198041.jpg?v=1797154959",
-          "createdAt": "2026-12-13T09:41:13+00:00"
-        },
-        {
-          "title": "MITICA 1:18 Diecast - 1999 Iveco Fiat Daily 65C15 Recovery Truck – White - 208001-D",
-          "price": "£139.95",
-          "url": "https://superfastdiecast.co.uk/products/mitica-1-18-diecast-1999-iveco-fiat-daily-65c15-recovery-truck-white-208001-d",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/1000198038.png?v=1797091846",
-          "createdAt": "2026-12-12T11:17:27+00:00"
         }
       ]
     },
@@ -414,7 +414,7 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 284,
+      "inStock": 283,
       "new7d": 0,
       "arrivals30dTotal": 1,
       "dailyArrivals": [
@@ -422,8 +422,8 @@
         0,
         0,
         0,
-        0,
         1,
+        0,
         0,
         0,
         0,
@@ -501,9 +501,9 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 996,
-      "new7d": 58,
-      "arrivals30dTotal": 339,
+      "inStock": 994,
+      "new7d": 23,
+      "arrivals30dTotal": 340,
       "dailyArrivals": [
         0,
         0,
@@ -513,30 +513,37 @@
         0,
         0,
         0,
+        198,
+        24,
         0,
-        222,
+        1,
         0,
         0,
         1,
         0,
-        0,
         1,
-        0,
-        1,
-        56,
+        55,
         0,
         0,
         0,
         0,
-        38,
+        37,
         14,
         1,
         3,
         0,
         0,
-        2
+        2,
+        3
       ],
       "latestDrops": [
+        {
+          "title": "Welly NEX 1/24 Scale Diecast 24023W - Porsche 911 Turbo - Black",
+          "price": "£44.00",
+          "url": "https://www.rmtoys.co.uk/products/welly-nex-124-scale-diecast-24023w-porsche-911-turbo-black",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/20261118102830.jpg?v=1795000381",
+          "createdAt": "2026-12-15T12:00:20+00:00"
+        },
         {
           "title": "KK Scale 1/12 Scale KKDC120065 - 1968 Fiat 500 F Custom - Blue",
           "price": "£145.00",
@@ -564,13 +571,354 @@
           "url": "https://www.rmtoys.co.uk/products/model-car-group-118-scale-mcg18353-ford-sierra-rs-cosworth-4x4-white",
           "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/mnhqgv0vapi.jpg?v=1744366575",
           "createdAt": "2026-12-09T10:39:01+00:00"
+        }
+      ]
+    },
+    {
+      "id": "agrmodels",
+      "name": "AGR Models",
+      "url": "https://agrmodels.uk",
+      "badge": "AG",
+      "color": "#10b981",
+      "shipping": "UK 1:64 Diecast Specialist",
+      "tags": [
+        "1:64",
+        "Mini GT",
+        "Kaido House"
+      ],
+      "status": "live",
+      "tracked": 780,
+      "inStock": 328,
+      "new7d": 6,
+      "arrivals30dTotal": 26,
+      "dailyArrivals": [
+        0,
+        10,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      "latestDrops": [
+        {
+          "title": "Mini GT Hyundai Ioniq 5 N Performance Blue Matt (1345) (1:64 Scale)",
+          "price": "£14.99",
+          "url": "https://agrmodels.uk/products/mini-gt-hyundai-ioniq-5-n-performance-blue-matt-1345-1-64-scale",
+          "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-1345.jpg?v=1797115276",
+          "createdAt": "2026-12-12T22:44:17+00:00"
         },
         {
-          "title": "Sun Star 1/18 Scale Diecast 4964R - 1984 Ford Escort MK3 RS Turbo - Black",
-          "price": "£138.00",
-          "url": "https://www.rmtoys.co.uk/products/sunstar-1-18-scale-diecast-4964r-1984-ford-escort-mk3-rs-turbo-black",
-          "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/2mru4lx4psn.jpg?v=1687184812",
-          "createdAt": "2026-12-09T10:38:56+00:00"
+          "title": "Mini GT Hyundai Ioniq 6 N Performance Blue Pearl (1344) (1:64 Scale)",
+          "price": "£14.99",
+          "url": "https://agrmodels.uk/products/mini-gt-hyundai-ioniq-6-n-performance-blue-pearl-1344-1-64-scale",
+          "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-1344.jpg?v=1797114528",
+          "createdAt": "2026-12-12T22:34:48+00:00"
+        },
+        {
+          "title": "Mini GT Nissan GT-R 2024 Nismo Tsukuba Production Lap Record (1333)",
+          "price": "£19.99",
+          "url": "https://agrmodels.uk/products/mini-gt-nissan-gt-r-2024-nismo-tsukuba-production-lap-record-1333",
+          "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-1333.jpg?v=1797113508",
+          "createdAt": "2026-12-12T22:19:14+00:00"
+        },
+        {
+          "title": "Mini GT Honda Civic EF Kaido Loop Spec V1 Pink (198) (1:64 Scale)",
+          "price": "£21.99",
+          "url": "https://agrmodels.uk/products/mini-gt-honda-civic-ef-kaido-loop-spec-v1-pink-198-1-64-scale",
+          "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-kaido-198.jpg?v=1797111158",
+          "createdAt": "2026-12-12T21:44:34+00:00"
+        },
+        {
+          "title": "Mini GT Nissan Skyline GT-R R32 KHTC V1 Kaido House (277) (1:64 Scale)",
+          "price": "£21.99",
+          "url": "https://agrmodels.uk/products/mini-gt-nissan-skyline-gt-r-r32-khtc-v1-kaido-house-277-1-64-scale",
+          "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-kaido-277.jpg?v=1797110397",
+          "createdAt": "2026-12-12T21:23:35+00:00"
+        }
+      ]
+    },
+    {
+      "id": "64collectorshub",
+      "name": "64 Collectors Hub",
+      "url": "https://64collectorshub.co.uk",
+      "badge": "64",
+      "color": "#38bdf8",
+      "shipping": "Free UK shipping over £25",
+      "tags": [
+        "1:64",
+        "Hot Wheels",
+        "Matchbox"
+      ],
+      "status": "live",
+      "tracked": 258,
+      "inStock": 234,
+      "new7d": 21,
+      "arrivals30dTotal": 64,
+      "dailyArrivals": [
+        6,
+        1,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        10,
+        3,
+        0,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        7,
+        1,
+        0,
+        0,
+        2,
+        1,
+        0,
+        17
+      ],
+      "latestDrops": [
+        {
+          "title": "Hot Wheels - Roller Toaster - Yellow - Experimotors 3/5 - 2026",
+          "price": "£5.99",
+          "url": "https://64collectorshub.co.uk/products/roller-toaster",
+          "image": "https://cdn.shopify.com/s/files/1/0956/6421/0247/files/IMG_5169.jpg?v=1797346514",
+          "createdAt": "2026-12-15T19:09:22+00:00"
+        },
+        {
+          "title": "Hot Wheels - Barbie Dream Camper - Pink - Mattel 1/5 - 2026",
+          "price": "£5.99",
+          "url": "https://64collectorshub.co.uk/products/barbie-dream-camper",
+          "image": "https://cdn.shopify.com/s/files/1/0956/6421/0247/files/IMG_5174.jpg?v=1797346551",
+          "createdAt": "2026-12-15T19:07:52+00:00"
+        },
+        {
+          "title": "Hot Wheels - Batmobile - Grey - Batman 1/5 - 2026",
+          "price": "£4.99",
+          "url": "https://64collectorshub.co.uk/products/batmobile",
+          "image": "https://cdn.shopify.com/s/files/1/0956/6421/0247/files/IMG_5179.jpg?v=1797349395",
+          "createdAt": "2026-12-15T19:06:43+00:00"
+        },
+        {
+          "title": "Hot Wheels - McMurtry Spéirling - Blue - Exoticars 25/250 - 2026",
+          "price": "£3.99",
+          "url": "https://64collectorshub.co.uk/products/mcmurtry-speirling-blue",
+          "image": "https://cdn.shopify.com/s/files/1/0956/6421/0247/files/IMG_5184.jpg?v=1797349424",
+          "createdAt": "2026-12-15T19:05:21+00:00"
+        },
+        {
+          "title": "Hot Wheels - McMurtry Spéirling - Grey - Peak Pursuit 237/250 - 2025",
+          "price": "£3.99",
+          "url": "https://64collectorshub.co.uk/products/mcmurtry-speirling-grey",
+          "image": "https://cdn.shopify.com/s/files/1/0956/6421/0247/files/IMG_5188.jpg?v=1797349468",
+          "createdAt": "2026-12-15T19:03:40+00:00"
+        }
+      ]
+    },
+    {
+      "id": "xscalemodelstore",
+      "name": "Xscale Model Store",
+      "url": "https://xscalemodelstore.co.uk",
+      "badge": "XS",
+      "color": "#f97316",
+      "shipping": "UK Diecast & Sealed Cases",
+      "tags": [
+        "1:64",
+        "Mini GT",
+        "Hot Wheels"
+      ],
+      "status": "live",
+      "tracked": 1000,
+      "inStock": 801,
+      "new7d": 10,
+      "arrivals30dTotal": 186,
+      "dailyArrivals": [
+        7,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        9,
+        0,
+        0,
+        9,
+        0,
+        0,
+        41,
+        0,
+        5,
+        42,
+        19,
+        0,
+        2,
+        13,
+        20,
+        5,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "latestDrops": [
+        {
+          "title": "Tarmac Works 1/64 Nissan GTR R35 LB Works Type 2 Liberty Walk",
+          "price": "£49.95",
+          "url": "https://xscalemodelstore.co.uk/products/tarmac-works-1-64-nissan-gtr-r35-lb-works-type-2-liberty-walk",
+          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4788.jpg?v=1797079177",
+          "createdAt": "2026-12-12T12:39:24+00:00"
+        },
+        {
+          "title": "Tarmac Works 1/64 Porsche RWB 964 Coca Cola",
+          "price": "£31.95",
+          "url": "https://xscalemodelstore.co.uk/products/tarmac-works-1-64-porsche-rwb-964-coca-cola",
+          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4785.jpg?v=1797079077",
+          "createdAt": "2026-12-12T12:37:38+00:00"
+        },
+        {
+          "title": "Tarmac Works 1/64 Mitsubishi Fuso Liberty Walk LB Truck",
+          "price": "£89.95",
+          "url": "https://xscalemodelstore.co.uk/products/tarmac-works-1-64-mitsubishi-fuso-liberty-walk-lb-truck",
+          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4776.jpg?v=1797078735",
+          "createdAt": "2026-12-12T12:30:54+00:00"
+        },
+        {
+          "title": "Mini GT Kaido House 1/64 #277 Nissan Skyline GTR R32 KHTC V1",
+          "price": "£23.95",
+          "url": "https://xscalemodelstore.co.uk/products/mini-gt-kaido-house-1-64-277-nissan-skyline-gtr-r32-khtc-v1",
+          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4762.jpg?v=1796831620",
+          "createdAt": "2026-12-09T15:52:58+00:00"
+        },
+        {
+          "title": "Mini GT 1/64 #1335 Toyota Vellfire 40 KUHL Gold",
+          "price": "£15.95",
+          "url": "https://xscalemodelstore.co.uk/products/mini-gt-1-64-1335-toyota-vellfire-40-kuhl-gold",
+          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4759.jpg?v=1796831502",
+          "createdAt": "2026-12-09T15:51:08+00:00"
+        }
+      ]
+    },
+    {
+      "id": "dashudiecast",
+      "name": "Dashu Diecast",
+      "url": "https://dashu-diecast.myshopify.com",
+      "badge": "DD",
+      "color": "#e879f9",
+      "shipping": "UK 1:64 Collectible Diecast",
+      "tags": [
+        "1:64",
+        "Pop Race",
+        "Mini GT"
+      ],
+      "status": "live",
+      "tracked": 458,
+      "inStock": 449,
+      "new7d": 16,
+      "arrivals30dTotal": 46,
+      "dailyArrivals": [
+        0,
+        0,
+        10,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16,
+        0
+      ],
+      "latestDrops": [
+        {
+          "title": "Preorder – BBR Ferrari F50 Rosso Corsa Hard Top 1:64",
+          "price": "£32.98",
+          "url": "https://dashu-diecast.myshopify.com/products/preorder-bbr-ferrari-f50-rosso-corsa-hard-top-1-64",
+          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/bbrfer64051-228x228.jpg?v=1797254989",
+          "createdAt": "2026-12-14T13:30:06+00:00"
+        },
+        {
+          "title": "Preorder – BBR Ferrari F40 Rosso Corsa 1:64",
+          "price": "£32.98",
+          "url": "https://dashu-diecast.myshopify.com/products/preorder-bbr-ferrari-f40-rosso-corsa-1-64",
+          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/bbrfer64052-228x228.jpg?v=1797254989",
+          "createdAt": "2026-12-14T13:30:06+00:00"
+        },
+        {
+          "title": "Preorder – BBR Ferrari F80 Giallo Modena 1:64",
+          "price": "£32.98",
+          "url": "https://dashu-diecast.myshopify.com/products/preorder-bbr-ferrari-f80-giallo-modena-1-64",
+          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/bbrfer64053-228x228.jpg?v=1797254988",
+          "createdAt": "2026-12-14T13:30:06+00:00"
+        },
+        {
+          "title": "Preorder – MINI GT Chevrolet Corvette #76 Greenwood Corvettes 1976 Le Mans 24 Hours (LHD) Blister 1:64",
+          "price": "£19.50",
+          "url": "https://dashu-diecast.myshopify.com/products/preorder-mini-gt-chevrolet-corvette-76-greenwood-corvettes-1976-le-mans-24-hours-lhd-blister-1-64",
+          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/mgt01453-bl-228x228.jpg?v=1797254987",
+          "createdAt": "2026-12-14T13:30:06+00:00"
+        },
+        {
+          "title": "Preorder – MINI GT Mercedes-Benz 560 SEC Blue-Black Metallic (RHD) 1:64",
+          "price": "£13.99",
+          "url": "https://dashu-diecast.myshopify.com/products/preorder-mini-gt-mercedes-benz-560-sec-blue-black-metallic-rhd-1-64",
+          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/mgt01443-r-228x228.jpg?v=1797254987",
+          "createdAt": "2026-12-14T13:30:05+00:00"
         }
       ]
     }
