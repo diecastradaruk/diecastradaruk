@@ -1011,108 +1011,6 @@
  </div>
  </div>
 
- <div id="wanted-garage-body" class="space-y-2.5">
- <!-- VIP Auto ISO Alerts Banner -->
- <div id="wanted-garage-vip-alerts-pill" class="hidden flex items-center justify-between gap-2 bg-radar-green/10 border border-radar-green/35 rounded-lg px-2.5 py-1.5">
- <span class="text-[10px] font-extrabold text-radar-neon uppercase tracking-wider flex items-center gap-1.5">
- <span class="w-1.5 h-1.5 rounded-full bg-radar-neon animate-pulse"></span>
- <span>🔔 Auto ISO Match Alerts Active</span>
- </span>
- <span class="text-[9px] font-mono text-slate-300">5-Car VIP Garage</span>
- </div>
-
- <!-- Free Tier 1-Car Upsell Note -->
- <div id="wanted-garage-free-note" class="bg-amber-500/10 border border-amber-500/35 rounded-lg p-2.5 space-y-1.5">
- <p class="text-[10px] text-slate-200 leading-snug">
- Free members get <strong class="text-white">1 Wanted Car</strong> slot (shown as your <strong class="text-radar-neon">#1 ISO Grail</strong>). Upgrade to <strong class="text-amber-300">VIP Trade Pass</strong> for <strong class="text-amber-300">5 slots</strong>, Auto ISO Match Alerts &amp; Trade DMs!
- </p>
- <button type="button" onclick="closeGarageModal(); switchTab('vip');" class="w-full py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-400 hover:text-black border border-amber-500/50 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider transition">
- 👑 Expand to 5 Cars &amp; Unlock DMs
- </button>
- </div>
-
- <p class="text-[10px] text-slate-400 leading-snug">
- Your <strong class="text-amber-300">#1 ISO Grail</strong> displays right after your @username on every post.
- </p>
- <form id="wanted-car-form" class="flex gap-2">
- <input type="text" id="wanted-car-input" maxlength="60" placeholder="e.g. Hot Wheels Skyline R34 STH" class="flex-1 bg-black border border-radar-border rounded-lg py-2 px-3 text-white text-xs placeholder-slate-500 focus:border-amber-400 outline-none">
- <button type="submit" id="wanted-car-add-btn" class="bg-amber-400 hover:bg-amber-300 text-black px-3.5 py-2 rounded-lg font-extrabold text-[11px] uppercase tracking-wider transition shrink-0">
- + Add
- </button>
- </form>
- <div id="wanted-garage-list" class="space-y-1.5"></div>
- </div>
- </div>
-
- <!-- Hunter Rank Progress -->
- <div class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2">
- <div class="flex items-center justify-between">
- <div>
- <div class="text-[10px] text-slate-400 uppercase tracking-wider font-mono">Hunter Rank</div>
- <div id="garage-rank-label" class="text-sm font-extrabold text-white mt-0.5">🔰 ROOKIE SPOTTER</div>
- </div>
- <div class="text-right">
- <div id="garage-xp-count" class="text-lg font-extrabold text-radar-green font-mono leading-none">50 XP</div>
- <div id="garage-spots-count" class="text-[10px] text-slate-400 uppercase mt-0.5">1 Stock Spot</div>
- </div>
- </div>
- <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
- <div id="garage-rank-bar" class="bg-radar-green h-2 rounded-full transition-all duration-300" style="width: 33%;"></div>
- </div>
- <div id="garage-rank-next" class="text-[10px] text-slate-400 font-mono text-right">Next rank: 2 more spots</div>
- </div>
-
- <!-- Followed UK Shops Summary -->
- <div class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2.5">
- <div class="flex items-center justify-between">
- <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono">🏪 Followed UK Shops</div>
- <button type="button" onclick="closeGarageModal(); switchTab('shops'); setShopsFilter('Following');" class="text-[10px] font-extrabold text-radar-green hover:underline uppercase tracking-wider">
- View All ➔
- </button>
- </div>
- <div id="garage-followed-shops" class="flex flex-wrap gap-1.5"></div>
- </div>
-
-
-
- <!-- Saved Finds Summary -->
- <div class="bg-black/60 border border-radar-border rounded-xl p-3.5 space-y-2">
- <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono">⭐ Saved Finds</div>
- <div id="garage-saved-finds" class="space-y-1.5"></div>
- </div>
-
- <!-- 🛡️ FOUNDER ADMIN PANEL (Visible ONLY to Founder Admin) -->
- <div id="garage-admin-panel" class="hidden bg-gradient-to-br from-red-950/60 via-black/80 to-amber-950/40 border border-red-500/50 rounded-xl p-3.5 space-y-2.5">
- <div class="flex items-center justify-between gap-2">
- <div class="text-xs font-black text-white flex items-center gap-1.5 uppercase tracking-wider">
- <span>🛡️</span><span>Founder Admin</span>
- </div>
- <span class="px-2 py-0.5 rounded-full bg-red-500/20 border border-red-400/60 text-amber-300 text-[9px] font-black uppercase tracking-wider">
- FOUNDER ADMIN ACTIVE
- </span>
- </div>
- <p class="text-[10px] text-slate-300 leading-snug">
- You can delete any post or ban spam accounts directly from the Feed. Manage banned hunters below:
- </p>
- <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono pt-1">
- Banned Accounts (<span id="admin-banned-count">0</span>)
- </div>
- <div id="admin-banned-list" class="space-y-1.5"></div>
- </div>
-
- <!-- Permanent Install App Button (Hidden only if already in standalone mode) -->
- <button id="garage-install-btn" type="button" onclick="closeGarageModal(); handleInstallAppClick();" class="w-full py-2.5 rounded-xl bg-radar-green/15 hover:bg-radar-green hover:text-black border border-radar-green/50 text-radar-green font-extrabold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2">
- <span>📲</span><span>Install App</span>
- </button>
-
- <!-- Sign Out / Status Button -->
- <button id="garage-auth-btn" type="button" onclick="handleGarageAuthAction()" class="w-full py-2.5 rounded-xl bg-red-950/60 hover:bg-red-900/70 border border-red-800/60 text-red-300 font-bold text-xs uppercase tracking-wider transition">
- Sign Out
- </button>
- </div>
- </div>
-
- <!-- ========================================== -->
  <!-- 7B. HUNTER ACCOUNT MODAL (USERNAME PILL) -->
  <!-- ========================================== -->
  <div id="account-modal" onclick="closeAccountModal()" class="fixed inset-0 bg-black/90 z-[118] hidden items-center justify-center backdrop-blur-sm p-4">
@@ -1866,6 +1764,27 @@
  const userEmail = (currentUser.email || '').toLowerCase();
  const inAdminEmails = ADMIN_EMAILS.map(e => e.toLowerCase()).includes(userEmail);
  return Boolean(inAdminEmails || currentProfile.isAdmin === true);
+ }
+
+ // Auto-hide logged intel older than 7 days so feed & radar stay fresh
+ const INTEL_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+ function getReportTimestampMs(r) {
+ const ts = r && r.timestamp;
+ if (!ts) return Date.now();
+ if (typeof ts.toMillis === 'function') return ts.toMillis();
+ if (typeof ts.toDate === 'function') return ts.toDate().getTime();
+ const parsed = new Date(ts).getTime();
+ return Number.isNaN(parsed) ? Date.now() : parsed;
+ }
+ function isReportExpired(r) {
+ if (!r) return false;
+ if (r.expireAt) {
+ const expMs = typeof r.expireAt.toMillis === 'function'
+ ? r.expireAt.toMillis()
+ : (typeof r.expireAt.toDate === 'function' ? r.expireAt.toDate().getTime() : new Date(r.expireAt).getTime());
+ if (!Number.isNaN(expMs) && Date.now() >= expMs) return true;
+ }
+ return (Date.now() - getReportTimestampMs(r)) >= INTEL_MAX_AGE_MS;
  }
 
  function isPostFromBannedUser(report) {
@@ -2918,7 +2837,7 @@
  function updateGarageSavedFinds() {
  const box = document.getElementById('garage-saved-finds');
  if (!box) return;
- const saved = allReports.filter(r => savedFindIds.includes(r.id) && !isPostFromBannedUser(r));
+ const saved = allReports.filter(r => savedFindIds.includes(r.id) && !isPostFromBannedUser(r) && !isReportExpired(r));
  if (saved.length === 0) {
  box.innerHTML = `<span class="text-[11px] text-slate-500">No saved finds yet — tap ⭐ on any Feed sighting.</span>`;
  return;
@@ -3025,7 +2944,7 @@
 
  let count = 0;
  allReports.forEach(r => {
- if (isPostFromBannedUser(r)) return;
+ if (isPostFromBannedUser(r) || isReportExpired(r)) return;
  const lat = r.location?.lat ?? r.lat;
  const lng = r.location?.lng ?? r.lng;
  if (!lat || !lng) return;
@@ -3437,7 +3356,7 @@
  if (titleEl) titleEl.textContent = 'Live UK Stock Feed';
 
  const filtered = allReports.filter(r => {
- if (isPostFromBannedUser(r)) return false;
+ if (isPostFromBannedUser(r) || isReportExpired(r)) return false;
  if (activeFeedStore !== 'All' && !(r.store || '').toLowerCase().includes(activeFeedStore.toLowerCase())) {
  return false;
  }
@@ -4013,6 +3932,7 @@
  return;
  }
 
+ const expireAtDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
  const newReport = {
  car,
  grail: car,
@@ -4029,7 +3949,8 @@
  confirmations: 1,
  confirmed: false,
  location,
- timestamp: new Date()
+ timestamp: new Date(),
+ expireAt: expireAtDate
  };
 
  if (!isDemoMode && db) {
