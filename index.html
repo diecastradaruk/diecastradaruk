@@ -360,7 +360,7 @@
  <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
  <button type="button" onclick="setFeedStoreFilter('All')" data-fstore="All" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-green text-black border border-radar-green transition">All Stores</button>
  <button type="button" onclick="setFeedStoreFilter('WantedISO')" data-fstore="WantedISO" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-radar-card text-amber-300 border border-amber-500/45 hover:border-amber-400 transition">🎯 Wanted / ISO</button>
- <button type="button" onclick="setFeedStoreFilter('WhatnotLive')" data-fstore="WhatnotLive" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-radar-card text-radar-whatnot border border-radar-whatnot/50 hover:border-radar-whatnot transition">⚡ Whatnot Live</button>
+ <button id="feed-pill-whatnot" type="button" onclick="setFeedStoreFilter('WhatnotLive')" data-fstore="WhatnotLive" class="hidden feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-radar-card text-radar-whatnot border border-radar-whatnot/50 hover:border-radar-whatnot transition">⚡ Whatnot Live</button>
  <button type="button" onclick="setFeedStoreFilter('Tesco')" data-fstore="Tesco" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Tesco</button>
  <button type="button" onclick="setFeedStoreFilter('Asda')" data-fstore="Asda" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Asda</button>
  <button type="button" onclick="setFeedStoreFilter('Smyths')" data-fstore="Smyths" class="feed-store-pill shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-radar-card text-slate-300 border border-radar-border hover:border-radar-green/50 transition">Smyths</button>
@@ -725,7 +725,7 @@
 
  <form id="report-form" class="space-y-3.5">
  <!-- Post Mode Toggle: Stock Find vs Upcoming Whatnot Live Show -->
- <div class="grid grid-cols-2 gap-1.5 bg-black/70 border border-radar-border p-1 rounded-xl">
+ <div id="report-mode-toggle-wrap" class="hidden grid-cols-2 gap-1.5 bg-black/70 border border-radar-border p-1 rounded-xl">
  <button type="button" id="mode-btn-stock" onclick="setReportPostType('stock')" class="py-2 px-2.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-radar-green text-black shadow transition flex items-center justify-center gap-1.5">
  <span>📡</span><span>Stock Find</span>
  </button>
@@ -1037,8 +1037,24 @@
  </span>
  </div>
  <p class="text-[10px] text-slate-300 leading-snug">
- You can delete any post or ban spam accounts directly from the Feed. Manage banned hunters below:
+ You can delete any post or ban spam accounts directly from the Feed. Manage features &amp; banned hunters below:
  </p>
+
+ <!-- Feature Toggle: Upcoming Whatnot Live Shows (OFF by default) -->
+ <div class="bg-black/65 border border-radar-whatnot/40 rounded-lg px-3 py-2.5 flex items-center justify-between gap-2">
+ <div class="min-w-0">
+ <div class="text-xs font-extrabold text-white flex items-center gap-1.5">
+ <span>⚡</span><span>Upcoming Whatnot Shows</span>
+ </div>
+ <div id="admin-whatnot-status-text" class="text-[10px] text-slate-400 font-mono mt-0.5">
+ Hidden from users (OFF)
+ </div>
+ </div>
+ <label class="relative inline-flex items-center cursor-pointer shrink-0">
+ <input type="checkbox" id="admin-whatnot-toggle" class="sr-only peer" onchange="toggleWhatnotFeatureAdmin(this.checked)">
+ <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-radar-whatnot"></div>
+ </label>
+ </div>
  <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono pt-1">
  Banned Accounts (<span id="admin-banned-count">0</span>)
  </div>
@@ -1571,6 +1587,78 @@
  // List of banned accounts: [{ uid, handle, bannedAt }]
  let bannedUsersList = [];
 
+ // Admin Feature Toggle: Upcoming Whatnot Live Shows (OFF by default)
+ let whatnotShowsEnabled = localStorage.getItem('dr_whatnot_shows_enabled') === 'true';
+
+ function syncWhatnotFeatureUI() {
+ const wnPill = document.getElementById('feed-pill-whatnot');
+ const modeWrap = document.getElementById('report-mode-toggle-wrap');
+ const adminToggle = document.getElementById('admin-whatnot-toggle');
+ const adminStatus = document.getElementById('admin-whatnot-status-text');
+
+ if (wnPill) {
+ wnPill.classList.toggle('hidden', !whatnotShowsEnabled);
+ }
+ if (modeWrap) {
+ if (whatnotShowsEnabled) {
+ modeWrap.classList.remove('hidden');
+ modeWrap.classList.add('grid');
+ } else {
+ modeWrap.classList.add('hidden');
+ modeWrap.classList.remove('grid');
+ }
+ }
+ if (adminToggle) {
+ adminToggle.checked = whatnotShowsEnabled;
+ }
+ if (adminStatus) {
+ adminStatus.textContent = whatnotShowsEnabled
+ ? 'Live for all users (ON)'
+ : 'Hidden from users (OFF)';
+ adminStatus.className = whatnotShowsEnabled
+ ? 'text-[10px] text-radar-whatnot font-mono font-bold mt-0.5'
+ : 'text-[10px] text-slate-400 font-mono mt-0.5';
+ }
+
+ // If turned OFF while user had WhatnotLive filter selected, fall back to All Stores
+ if (!whatnotShowsEnabled && activeFeedStore === 'WhatnotLive') {
+ setFeedStoreFilter('All');
+ return;
+ }
+ renderFeed();
+ }
+
+ window.toggleWhatnotFeatureAdmin = async function(enabled) {
+ if (!isAdminUser()) {
+ showToast("Founder Admin permission required.", true);
+ syncWhatnotFeatureUI();
+ return;
+ }
+ whatnotShowsEnabled = Boolean(enabled);
+ try {
+ localStorage.setItem('dr_whatnot_shows_enabled', String(whatnotShowsEnabled));
+ } catch {}
+ syncWhatnotFeatureUI();
+
+ if (!isDemoMode && db) {
+ try {
+ await setDoc(doc(db, 'meta', 'appConfig'), {
+ whatnotShowsEnabled,
+ updatedAt: serverTimestamp(),
+ updatedBy: currentProfile.handle || 'Founder'
+ }, { merge: true });
+ } catch (err) {
+ console.error("Failed to save Whatnot feature toggle:", err);
+ showToast("Saved locally, but could not sync toggle to Firebase.", true);
+ return;
+ }
+ }
+
+ showToast(whatnotShowsEnabled
+ ? "⚡ Upcoming Whatnot Shows turned ON for all users!"
+ : "🙈 Upcoming Whatnot Shows hidden (OFF).");
+ };
+
  // UK collectors with active Wanted / ISO Garages: [{ uid, handle, isFounder, founderNumber, isSubscriber, wantedCars }]
  let communityWantedProfiles = [];
 
@@ -2026,6 +2114,7 @@
 
  const adminActive = isAdminUser();
  panel.classList.toggle('hidden', !adminActive);
+ syncWhatnotFeatureUI();
  if (!adminActive) return;
 
  countEl.textContent = bannedUsersList.length;
@@ -3447,6 +3536,10 @@
  function renderWhatnotUpcomingBanner() {
  const slot = document.getElementById('whatnot-upcoming-banner-slot');
  if (!slot) return;
+ if (!whatnotShowsEnabled) {
+ slot.innerHTML = '';
+ return;
+ }
 
  const upcoming = allReports
  .filter(r => r.postType === 'whatnot' && !isPostFromBannedUser(r) && !isReportExpired(r))
@@ -3503,6 +3596,7 @@
 
  const filtered = allReports.filter(r => {
  if (isPostFromBannedUser(r) || isReportExpired(r)) return false;
+ if (!whatnotShowsEnabled && r.postType === 'whatnot') return false;
  if (activeFeedStore === 'WhatnotLive') {
  if (r.postType !== 'whatnot') return false;
  } else if (activeFeedStore !== 'All') {
@@ -4050,7 +4144,8 @@
  pendingFuzzedGPS = null;
  clearPendingPhoto();
  document.getElementById('gps-status-text').textContent = 'Optional — uses city center if off';
- setReportPostType(initialType);
+ const effectiveType = whatnotShowsEnabled ? initialType : 'stock';
+ setReportPostType(effectiveType);
  const modal = document.getElementById('report-modal');
  modal.classList.remove('hidden');
  modal.classList.add('flex');
@@ -5475,6 +5570,7 @@
  function initApp() {
  renderFunFact();
  renderCreatorVideosUI();
+ syncWhatnotFeatureUI();
  loadShopsData(false);
  initSmartInstall();
 
@@ -5612,6 +5708,16 @@
  }
  }, (err) => {
  console.warn("founding50 listener skipped:", err);
+ });
+
+ onSnapshot(doc(db, 'meta', 'appConfig'), (snap) => {
+ if (snap.exists() && typeof snap.data().whatnotShowsEnabled === 'boolean') {
+ whatnotShowsEnabled = snap.data().whatnotShowsEnabled;
+ try { localStorage.setItem('dr_whatnot_shows_enabled', String(whatnotShowsEnabled)); } catch {}
+ syncWhatnotFeatureUI();
+ }
+ }, (err) => {
+ console.warn("appConfig listener skipped:", err);
  });
 
  let reportsInitialLoadDone = false;
