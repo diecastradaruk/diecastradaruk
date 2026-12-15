@@ -1061,6 +1061,27 @@
  <div id="admin-banned-list" class="space-y-1.5"></div>
  </div>
 
+ <!-- 📤 Invite UK Collectors One-Tap Copy-Link Card -->
+ <div class="bg-gradient-to-r from-radar-green/15 via-black/70 to-amber-500/10 border border-radar-green/45 rounded-xl p-3.5 space-y-2">
+ <div class="flex items-center justify-between gap-2">
+ <div class="text-[10px] font-extrabold text-radar-neon uppercase tracking-wider font-mono">
+ 🇬🇧 Grow the UK Radar
+ </div>
+ <span id="garage-invite-spots-pill" class="text-[9px] font-mono font-bold text-amber-300">Founding 50 Open</span>
+ </div>
+ <p class="text-[11px] text-slate-300 leading-snug">
+ Know UK Hot Wheels or 1:64 collectors? Copy a ready-to-paste invite link for WhatsApp or Facebook groups.
+ </p>
+ <div class="grid grid-cols-2 gap-2 pt-0.5">
+ <button type="button" onclick="copyCollectorInviteLink(true)" class="py-2.5 px-3 rounded-xl bg-radar-green hover:bg-green-400 active:scale-95 text-black font-black text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-[0_0_14px_rgba(34,197,94,0.3)]">
+ <span>📋</span><span>Copy Invite</span>
+ </button>
+ <button type="button" onclick="copyCollectorInviteLink(false)" class="py-2.5 px-3 rounded-xl bg-black/70 hover:bg-radar-elevated border border-radar-border hover:border-radar-green/50 text-slate-200 font-extrabold text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5">
+ <span>🔗</span><span>Link Only</span>
+ </button>
+ </div>
+ </div>
+
  <!-- Permanent Install App Button (Hidden only if already in standalone mode) -->
  <button id="garage-install-btn" type="button" onclick="closeGarageModal(); handleInstallAppClick();" class="w-full py-2.5 rounded-xl bg-radar-green/15 hover:bg-radar-green hover:text-black border border-radar-green/50 text-radar-green font-extrabold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2">
  <span>📲</span><span>Install App</span>
@@ -2554,8 +2575,56 @@
  } else {
  el.innerHTML = `👑 <span class="text-amber-400 font-extrabold tracking-wide">FOUNDING 50 FULL</span> — TRADE PASS £1.49/MO`;
  }
+ const garageInvitePill = document.getElementById('garage-invite-spots-pill');
+ if (garageInvitePill) {
+ garageInvitePill.textContent = remaining > 0 ? `${remaining} / ${FOUNDERS_LIMIT} Founding Spots Left` : 'Live UK Radar';
+ }
  updateVIPTabUI();
  }
+
+ window.copyCollectorInviteLink = async function(withPitch = true) {
+ const appUrl = (window.location.origin && window.location.origin !== 'null')
+ ? `${window.location.origin}${window.location.pathname}`
+ : window.location.href;
+ const remaining = Math.max(0, FOUNDERS_LIMIT - foundersClaimed);
+ const handleTag = currentProfile.handle ? ` (invited by @${currentProfile.handle})` : '';
+
+ const textToCopy = withPitch
+ ? [
+ `📡 Join me on Diecast Radar UK${handleTag}!`,
+ `Live UK peg sightings (Tesco, Asda, Smyths, B&M), automated 1:64 shop stock alerts & collector Wanted/ISO trades.`,
+ remaining > 0 ? `👑 ${remaining}/${FOUNDERS_LIMIT} Founding Hunter spots left (Free For Life)!` : '',
+ `👉 ${appUrl}`
+ ].filter(Boolean).join('\n')
+ : appUrl;
+
+ try {
+ if (navigator.clipboard && navigator.clipboard.writeText) {
+ await navigator.clipboard.writeText(textToCopy);
+ showToast(withPitch
+ ? "📋 Invite message & link copied — ready to paste!"
+ : "🔗 App link copied to clipboard!");
+ return;
+ }
+ } catch {}
+
+ try {
+ const ta = document.createElement('textarea');
+ ta.value = textToCopy;
+ ta.setAttribute('readonly', '');
+ ta.style.position = 'fixed';
+ ta.style.opacity = '0';
+ document.body.appendChild(ta);
+ ta.select();
+ document.execCommand('copy');
+ document.body.removeChild(ta);
+ showToast(withPitch
+ ? "📋 Invite message & link copied — ready to paste!"
+ : "🔗 App link copied to clipboard!");
+ } catch {
+ showToast("Could not copy link on this browser.", true);
+ }
+ };
 
  function updateVIPTabUI() {
  const remaining = Math.max(0, FOUNDERS_LIMIT - foundersClaimed);
