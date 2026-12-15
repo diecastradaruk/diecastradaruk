@@ -21,16 +21,6 @@ const SHOPS = [
     tags: ['Mini GT', 'Corgi', 'Diecast']
   },
   {
-    id: 'gadsbys',
-    name: "Gadsby's Collectables",
-    url: 'https://www.gadsbyscollectables.co.uk',
-    collection: '1-64',
-    badge: 'GC',
-    color: '#a855f7',
-    shipping: 'Free UK delivery over £65',
-    tags: ['1:64', 'Mini GT', 'Hot Wheels']
-  },
-  {
     id: 'dmc',
     name: 'Diecast Model Centre',
     url: 'https://diecastmodelcentre.co.uk',
