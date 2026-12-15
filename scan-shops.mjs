@@ -68,6 +68,47 @@ const SHOPS = [
     color: '#ec4899',
     shipping: 'UK Diecast & Model Cars',
     tags: ['Diecast', '1:43', 'Corgi']
+  },
+    {
+    id: 'agrmodels',
+    name: 'AGR Models',
+    url: 'https://agrmodels.uk',
+    collection: 'mini-gt',
+    filter164: true,
+    badge: 'AG',
+    color: '#10b981',
+    shipping: 'UK 1:64 Diecast Specialist',
+    tags: ['1:64', 'Mini GT', 'Kaido House']
+  },
+  {
+    id: '64collectorshub',
+    name: '64 Collectors Hub',
+    url: 'https://64collectorshub.co.uk',
+    filter164: true,
+    badge: '64',
+    color: '#38bdf8',
+    shipping: 'Free UK shipping over £25',
+    tags: ['1:64', 'Hot Wheels', 'Matchbox']
+  },
+  {
+    id: 'xscalemodelstore',
+    name: 'Xscale Model Store',
+    url: 'https://xscalemodelstore.co.uk',
+    filter164: true,
+    badge: 'XS',
+    color: '#f97316',
+    shipping: 'UK Diecast & Sealed Cases',
+    tags: ['1:64', 'Mini GT', 'Hot Wheels']
+  },
+  {
+    id: 'dashudiecast',
+    name: 'Dashu Diecast',
+    url: 'https://dashu-diecast.myshopify.com',
+    filter164: true,
+    badge: 'DD',
+    color: '#e879f9',
+    shipping: 'UK 1:64 Collectible Diecast',
+    tags: ['1:64', 'Pop Race', 'Mini GT']
   }
 ];
 
