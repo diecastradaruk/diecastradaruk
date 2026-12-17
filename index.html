@@ -2672,8 +2672,31 @@
  }
  }
 
+ const STRIPE_TRADE_PASS_PAYMENT_LINK = "https://buy.stripe.com/test_9B6cN62c1aME6iO2Ze04800";
+
  window.subscribeTradePass = function() {
- showToast("⚡ £1.49/mo Trade Pass subscriptions open once all 50 Founding Hunter spots are claimed!");
+ const baseLink = (STRIPE_TRADE_PASS_PAYMENT_LINK || "").trim();
+ if (!baseLink) {
+ showToast("⚡ Add your Stripe payment link URL to STRIPE_TRADE_PASS_PAYMENT_LINK in index.html first.");
+ return;
+ }
+
+ if (!isDemoMode && !currentUser) {
+ showToast("Sign in first so we can link VIP Trade Pass to your account.", true);
+ openSignInModal();
+ return;
+ }
+
+ const uid = (currentUser && currentUser.uid) ? currentUser.uid : (currentProfile.uid || "");
+ const email = (currentUser && currentUser.email) ? currentUser.email : "";
+ const sep = baseLink.includes("?") ? "&" : "?";
+ const params = new URLSearchParams();
+ if (uid) params.set("client_reference_id", uid);
+ if (email) params.set("prefilled_email", email);
+
+ const checkoutUrl = params.toString() ? `${baseLink}${sep}${params.toString()}` : baseLink;
+ window.open(checkoutUrl, "_blank", "noopener,noreferrer");
+ showToast("⚡ Opening Stripe checkout...");
  };
 
  // ============================================================
