@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-17T12:10:34.200Z",
+  "lastUpdated": "2026-12-17T21:40:30.017Z",
   "shops": [
     {
       "id": "modelmatic",
@@ -15,13 +15,12 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 819,
-      "new7d": 17,
-      "arrivals30dTotal": 161,
+      "inStock": 822,
+      "new7d": 31,
+      "arrivals30dTotal": 175,
       "dailyArrivals": [
         0,
-        16,
-        21,
+        37,
         46,
         0,
         0,
@@ -30,8 +29,8 @@
         0,
         4,
         0,
-        10,
-        29,
+        0,
+        39,
         0,
         0,
         0,
@@ -45,46 +44,47 @@
         0,
         0,
         0,
+        0,
         17,
         0,
         0,
-        0
+        14
       ],
       "latestDrops": [
         {
-          "title": "[Pre-Order] #918 - Land Rover Defender 110 Crew Cab / James Bond \"Skyfall\"",
-          "price": "£23.00",
-          "url": "https://modelmatic.uk/products/918-land-rover-defender-110-crew-cab-james-bond-skyfall",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/2be7110cc7b37b0056ef3d1b6bbc742020260506055117865.jpg?v=1797236519",
-          "createdAt": "2026-12-14T08:26:24+00:00"
-        },
-        {
-          "title": "[Pre-Order] #917 - Aston Martin DBS / James Bond \"Casino Royale\"",
-          "price": "£23.00",
-          "url": "https://modelmatic.uk/products/917-aston-martin-dbs-james-bond-casino-royale",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/556c96c907b3cfa2afe13181aef45a9d20260506054713945.jpg?v=1797236480",
-          "createdAt": "2026-12-14T08:26:23+00:00"
-        },
-        {
-          "title": "[Pre-Order] #292 - Volkswagen T1 Street Battle Spec V1",
+          "title": "RWB993 \"Royal Ocean\"",
           "price": "£29.00",
-          "url": "https://modelmatic.uk/products/292-volkswagen-t1-street-battle-spec-v1",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/KHMG292.jpg?v=1797236114",
-          "createdAt": "2026-12-14T08:26:22+00:00"
+          "url": "https://modelmatic.uk/products/rwb993-royal-ocean",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_f34976cb-1b67-497d-8a3c-a3b98cce8a65.jpg?v=1797534875",
+          "createdAt": "2026-12-17T19:23:20+00:00"
         },
         {
-          "title": "[Pre-Order] #273 - Nissan Skyline GT-R (R32) KAIDO WORKS V1",
-          "price": "£29.00",
-          "url": "https://modelmatic.uk/products/273-nissan-skyline-gt-r-r32-kaido-works-v1",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/KHMG273.jpg?v=1797236037",
-          "createdAt": "2026-12-14T08:26:21+00:00"
+          "title": "Mazda RX7 FD & Pandem C8 - Christmas Two Car Set",
+          "price": "£53.00",
+          "url": "https://modelmatic.uk/products/mazda-rx7-fd-pandem-c8-christmas-two-car-set",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_b514efef-1c33-4278-b4c6-825b60953dfd.jpg?v=1797534365",
+          "createdAt": "2026-12-17T19:23:19+00:00"
         },
         {
-          "title": "[Pre-Order] #268 - Toyota AE86 Sprinter Trueno Kaido Racing Dev V1",
-          "price": "£29.00",
-          "url": "https://modelmatic.uk/products/268-toyota-ae86-sprinter-trueno-kaido-racing-dev-v1",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/KHMG268.jpg?v=1797235961",
-          "createdAt": "2026-12-14T08:26:20+00:00"
+          "title": "Pandem BMW E30 V1",
+          "price": "£27.00",
+          "url": "https://modelmatic.uk/products/pandem-bmw-e30-v1",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_c0ea84e4-6ebb-4bae-afbe-ebc721a9ed8a.jpg?v=1797533090",
+          "createdAt": "2026-12-17T19:23:18+00:00"
+        },
+        {
+          "title": "1976 Kenworth W900 with trailer \"Smokey and the Bandit\"",
+          "price": "£111.00",
+          "url": "https://modelmatic.uk/products/1976-kenworth-w900-with-trailer-smokey-and-the-bandit",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_e8fd5e57-f469-40a7-8db3-36a5ab5c0821.jpg?v=1797531425",
+          "createdAt": "2026-12-17T19:23:17+00:00"
+        },
+        {
+          "title": "1:64 Hino 700 LB-Walk Pink Transporter - Kayano Dist. Edition",
+          "price": "£235.00",
+          "url": "https://modelmatic.uk/products/1-64-hino-700-lb-walk-pink-transporter-kayano-dist-edition",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_08db5cda-d6fd-494b-8c35-7789eea8d9cd.jpg?v=1797530974",
+          "createdAt": "2026-12-17T19:23:16+00:00"
         }
       ]
     },
@@ -102,13 +102,13 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 677,
+      "inStock": 675,
       "new7d": 0,
       "arrivals30dTotal": 26,
       "dailyArrivals": [
         0,
-        0,
         3,
+        0,
         0,
         0,
         0,
@@ -125,9 +125,9 @@
         0,
         1,
         0,
-        0,
         1,
         10,
+        0,
         0,
         0,
         0,
@@ -201,7 +201,6 @@
         0,
         2,
         0,
-        0,
         21,
         0,
         0,
@@ -211,6 +210,7 @@
         0,
         0,
         7,
+        0,
         0,
         0,
         0,
@@ -276,20 +276,19 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 847,
+      "inStock": 845,
       "new7d": 19,
-      "arrivals30dTotal": 116,
+      "arrivals30dTotal": 104,
       "dailyArrivals": [
-        49,
-        10,
+        36,
+        15,
         7,
-        5,
         0,
         0,
+        0,
         1,
         1,
-        2,
-        1,
+        3,
         0,
         0,
         1,
@@ -301,17 +300,25 @@
         0,
         0,
         0,
+        0,
         3,
-        3,
+        4,
         6,
-        3,
-        3,
-        1,
+        2,
+        4,
         0,
         2,
+        1,
         4
       ],
       "latestDrops": [
+        {
+          "title": "NoRev 1:18 Scale Diecast, 1987 Peugeot 309 Gti, Vallelunga Red - 184880",
+          "price": "£72.95",
+          "url": "https://superfastdiecast.co.uk/products/norev-1-18-scale-diecast-1987-peugeot-309-gti-vallelunga-red-184880",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/s-l1600_a7743bdf-3e5c-4e84-afce-84b86f4e39a2.webp?v=1797543260",
+          "createdAt": "2026-12-17T21:35:48+00:00"
+        },
         {
           "title": "Norev 1:18 Scale Diecast Model Car - 1976 Volkswagen Golf Mk1 GTI, Red - 188472",
           "price": "£74.95",
@@ -325,13 +332,6 @@
           "url": "https://superfastdiecast.co.uk/products/norev-1-18-scale-diecast-model-car-1996-citroen-saxo-vts-poseiden-blue-181830",
           "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/s-l1600_ebc7ab52-43a5-4a9c-8ca9-024c19546e02.webp?v=1797504103",
           "createdAt": "2026-12-17T10:42:05+00:00"
-        },
-        {
-          "title": "Norev 1:18 Scale Diecast Model Car - 1969 Opel Diplomat V8, Cedar Green - 183690",
-          "price": "£72.95",
-          "url": "https://superfastdiecast.co.uk/products/norev-1-18-scale-diecast-model-car-1969-opel-diplomat-v8-cedar-green-183690",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/s-l1600_e1f8a1ed-7e82-46ab-8333-d65e6dcadc83.webp?v=1797494147",
-          "createdAt": "2026-12-17T07:57:20+00:00"
         },
         {
           "title": "OTTO 1:18 Scale Resin - Toyota Supra GT500 No.36 Castrol TOM’S Pedro de la Rosa / Michael Krumm JGTC Champion 1997 - OT1362",
@@ -369,8 +369,8 @@
       "dailyArrivals": [
         0,
         0,
-        0,
         1,
+        0,
         0,
         0,
         0,
@@ -451,7 +451,7 @@
       "status": "live",
       "tracked": 1000,
       "inStock": 994,
-      "new7d": 12,
+      "new7d": 11,
       "arrivals30dTotal": 344,
       "dailyArrivals": [
         0,
@@ -460,8 +460,8 @@
         0,
         0,
         0,
-        147,
-        76,
+        213,
+        10,
         0,
         1,
         0,
@@ -469,21 +469,21 @@
         0,
         0,
         1,
-        0,
         54,
         0,
         0,
         0,
+        0,
         38,
-        14,
-        1,
+        15,
         1,
         3,
         0,
+        0,
         2,
+        3,
         1,
-        2,
-        3
+        2
       ],
       "latestDrops": [
         {
@@ -509,14 +509,14 @@
         },
         {
           "title": "Welly NEX 1/24 Scale Diecast 24023W - Porsche 911 Turbo - Black",
-          "price": "£43.00",
+          "price": "£44.00",
           "url": "https://www.rmtoys.co.uk/products/welly-nex-124-scale-diecast-24023w-porsche-911-turbo-black",
           "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/20261118102830.jpg?v=1795000381",
           "createdAt": "2026-12-15T12:00:20+00:00"
         },
         {
           "title": "KK Scale 1/12 Scale KKDC120065 - 1968 Fiat 500 F Custom - Blue",
-          "price": "£143.00",
+          "price": "£144.00",
           "url": "https://www.rmtoys.co.uk/products/kk-scale-112-scale-kkdc120065-1968-fiat-500-f-custom-blue",
           "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/0itkmguqikk_52374bb6-6403-4b2c-9c74-2f2300667d59.jpg?v=1797246506",
           "createdAt": "2026-12-14T11:08:24+00:00"
@@ -539,34 +539,34 @@
       "tracked": 780,
       "inStock": 327,
       "new7d": 6,
-      "arrivals30dTotal": 24,
+      "arrivals30dTotal": 15,
       "dailyArrivals": [
-        12,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        2,
         3,
         0,
         0,
         0,
         0,
         0,
-        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        4,
         0,
         0,
         0,
@@ -624,12 +624,12 @@
       ],
       "status": "live",
       "tracked": 257,
-      "inStock": 232,
+      "inStock": 233,
       "new7d": 20,
       "arrivals30dTotal": 56,
       "dailyArrivals": [
-        0,
         7,
+        0,
         0,
         0,
         0,
@@ -649,15 +649,15 @@
         2,
         2,
         7,
-        0,
         1,
+        0,
         0,
         2,
         1,
         0,
-        0,
         16,
-        1
+        1,
+        0
       ],
       "latestDrops": [
         {
@@ -711,11 +711,10 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 795,
-      "new7d": 10,
-      "arrivals30dTotal": 180,
+      "inStock": 805,
+      "new7d": 41,
+      "arrivals30dTotal": 209,
       "dailyArrivals": [
-        0,
         0,
         0,
         0,
@@ -733,54 +732,55 @@
         5,
         54,
         7,
-        2,
+        0,
         0,
         13,
-        21,
-        4,
+        20,
+        5,
         0,
         0,
         5,
         0,
         0,
         0,
-        5
+        5,
+        31
       ],
       "latestDrops": [
         {
-          "title": "(PRE-ORDER) Mini GT Kaido House 1/64 #335 Subaru WRX STI Geometric V1",
-          "price": "£23.95",
-          "url": "https://xscalemodelstore.co.uk/products/pre-order-mini-gt-kaido-house-1-64-335-subaru-wrx-sti-geometric-v1",
-          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/mgtkhmg335-1000x1000.jpg?v=1797442301",
-          "createdAt": "2026-12-16T17:31:34+00:00"
+          "title": "Mini GT 1/64 #1178 PORSCHE 911 GT3 Weissach Ringtaxi",
+          "price": "£17.95",
+          "url": "https://xscalemodelstore.co.uk/products/mini-gt-1-64-1178-porsche-911-gt3-weissach-ringtaxi-1",
+          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4864.jpg?v=1797527237",
+          "createdAt": "2026-12-17T17:06:41+00:00"
         },
         {
-          "title": "(PRE-ORDER) Mini GT Kaido House 1/64 #329 Nissan Skyline GTR R34 V2 Areo",
-          "price": "£23.95",
-          "url": "https://xscalemodelstore.co.uk/products/pre-order-mini-gt-kaido-house-1-64-329-nissan-skyline-gtr-r34-v2-areo",
-          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/mgtkhmg329-1000x1000.jpg?v=1797442250",
-          "createdAt": "2026-12-16T17:30:41+00:00"
-        },
-        {
-          "title": "(PRE-ORDER) Mini GT Kaido House 1/64 #316 Volkswagen VW T1 Tamiya X",
-          "price": "£23.95",
-          "url": "https://xscalemodelstore.co.uk/products/pre-order-mini-gt-kaido-house-1-64-316-volkswagen-vw-t1-tamiya-x",
-          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/mgtkhmg316-1000x1000.jpg?v=1797442192",
-          "createdAt": "2026-12-16T17:29:41+00:00"
-        },
-        {
-          "title": "(PRE-ORDER) Mini GT 1/64 #1255 Dodge Charger Dominic Toretto Fast & Furious",
+          "title": "Mini GT 1/64 #1178 PORSCHE 911 GT3 Weissach Ringtaxi",
           "price": "£16.95",
-          "url": "https://xscalemodelstore.co.uk/products/pre-order-mini-gt-1-64-1255-dodge-charger-dominic-toretto-fast-furious",
-          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/mgt01255-bl-1000x1000.jpg?v=1797442127",
-          "createdAt": "2026-12-16T17:28:39+00:00"
+          "url": "https://xscalemodelstore.co.uk/products/mini-gt-1-64-1178-porsche-911-gt3-weissach-ringtaxi",
+          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4863.jpg?v=1797527167",
+          "createdAt": "2026-12-17T17:04:38+00:00"
         },
         {
-          "title": "(PRE-ORDER) Mini GT 1/64 #1253 Honda S2000 Johnny Tran Fast & Furious",
-          "price": "£16.95",
-          "url": "https://xscalemodelstore.co.uk/products/pre-order-mini-gt-1-64-1253-honda-s2000-johnny-tran-fast-furious",
-          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/mgt01253-bl-1000x1000.jpg?v=1797442073",
-          "createdAt": "2026-12-16T17:26:52+00:00"
+          "title": "Mini GT Kaido House 1/64 #265 Honda Civic EF V1",
+          "price": "£23.95",
+          "url": "https://xscalemodelstore.co.uk/products/mini-gt-kaido-house-1-64-265-honda-civic-ef-v1",
+          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4862.jpg?v=1797527004",
+          "createdAt": "2026-12-17T17:03:09+00:00"
+        },
+        {
+          "title": "Mini GT Kaido House 1/64 #287 Nissan Skyline 2000GTR V3",
+          "price": "£23.95",
+          "url": "https://xscalemodelstore.co.uk/products/mini-gt-kaido-house-1-64-287-nissan-skyline-2000gtr-v3",
+          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4861.jpg?v=1797526940",
+          "createdAt": "2026-12-17T17:02:12+00:00"
+        },
+        {
+          "title": "Hot Wheels 2027 D 1/64 Radford Type 62-2 Roadster",
+          "price": "£3.95",
+          "url": "https://xscalemodelstore.co.uk/products/hot-wheels-2027-d-1-64-radford-type-62-2-roadster",
+          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4847.jpg?v=1797519583",
+          "createdAt": "2026-12-17T14:59:17+00:00"
         }
       ]
     },
@@ -797,12 +797,12 @@
         "Mini GT"
       ],
       "status": "live",
-      "tracked": 458,
-      "inStock": 449,
-      "new7d": 16,
-      "arrivals30dTotal": 46,
+      "tracked": 470,
+      "inStock": 461,
+      "new7d": 28,
+      "arrivals30dTotal": 50,
       "dailyArrivals": [
-        10,
+        2,
         4,
         0,
         0,
@@ -828,46 +828,46 @@
         0,
         0,
         0,
-        0,
         16,
         0,
-        0
+        0,
+        12
       ],
       "latestDrops": [
         {
-          "title": "Preorder – BBR Ferrari F50 Rosso Corsa Hard Top 1:64",
-          "price": "£32.98",
-          "url": "https://dashu-diecast.myshopify.com/products/preorder-bbr-ferrari-f50-rosso-corsa-hard-top-1-64",
-          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/bbrfer64051-228x228.jpg?v=1797254989",
-          "createdAt": "2026-12-14T13:30:06+00:00"
+          "title": "Preorder – Mini GT Nissan LB-Super Silhouette S15 Silvia #555 Fausto Racing 2025 TDGP with Trophy RHD Blister 1:64",
+          "price": "£25.99",
+          "url": "https://dashu-diecast.myshopify.com/products/preorder-mini-gt-nissan-lb-super-silhouette-s15-silvia-555-fausto-racing-2025-tdgp-with-trophy-rhd-blister-1-64",
+          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/362862_1.jpg?v=1797527566",
+          "createdAt": "2026-12-17T17:13:01+00:00"
         },
         {
-          "title": "Preorder – BBR Ferrari F40 Rosso Corsa 1:64",
-          "price": "£32.98",
-          "url": "https://dashu-diecast.myshopify.com/products/preorder-bbr-ferrari-f40-rosso-corsa-1-64",
-          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/bbrfer64052-228x228.jpg?v=1797254989",
-          "createdAt": "2026-12-14T13:30:06+00:00"
+          "title": "Preorder – Mini GT Honda S2000 VeilSide Millennium Johnny Tran The Fast and the Furious LHD Blister 1:64",
+          "price": "£16.99",
+          "url": "https://dashu-diecast.myshopify.com/products/preorder-mini-gt-honda-s2000-veilside-millennium-johnny-tran-the-fast-and-the-furious-lhd-blister-1-64",
+          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/362904_1.jpg?v=1797527565",
+          "createdAt": "2026-12-17T17:13:01+00:00"
         },
         {
-          "title": "Preorder – BBR Ferrari F80 Giallo Modena 1:64",
-          "price": "£32.98",
-          "url": "https://dashu-diecast.myshopify.com/products/preorder-bbr-ferrari-f80-giallo-modena-1-64",
-          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/bbrfer64053-228x228.jpg?v=1797254988",
-          "createdAt": "2026-12-14T13:30:06+00:00"
+          "title": "Preorder – Mini GT Lamborghini Temerario Viola Pasifae LHD 1:64",
+          "price": "£15.98",
+          "url": "https://dashu-diecast.myshopify.com/products/preorder-mini-gt-lamborghini-temerario-viola-pasifae-lhd-1-64",
+          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/361505_1.jpg?v=1797527565",
+          "createdAt": "2026-12-17T17:13:01+00:00"
         },
         {
-          "title": "Preorder – MINI GT Chevrolet Corvette #76 Greenwood Corvettes 1976 Le Mans 24 Hours (LHD) Blister 1:64",
-          "price": "£19.50",
-          "url": "https://dashu-diecast.myshopify.com/products/preorder-mini-gt-chevrolet-corvette-76-greenwood-corvettes-1976-le-mans-24-hours-lhd-blister-1-64",
-          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/mgt01453-bl-228x228.jpg?v=1797254987",
-          "createdAt": "2026-12-14T13:30:06+00:00"
+          "title": "Preorder – Mini GT Lamborghini Temerario Viola Pasifae LHD Blister 1:64",
+          "price": "£16.99",
+          "url": "https://dashu-diecast.myshopify.com/products/preorder-mini-gt-lamborghini-temerario-viola-pasifae-lhd-blister-1-64",
+          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/361507_1.jpg?v=1797527564",
+          "createdAt": "2026-12-17T17:13:01+00:00"
         },
         {
-          "title": "Preorder – MINI GT Mercedes-Benz 560 SEC Blue-Black Metallic (RHD) 1:64",
-          "price": "£13.99",
-          "url": "https://dashu-diecast.myshopify.com/products/preorder-mini-gt-mercedes-benz-560-sec-blue-black-metallic-rhd-1-64",
-          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/mgt01443-r-228x228.jpg?v=1797254987",
-          "createdAt": "2026-12-14T13:30:05+00:00"
+          "title": "Preorder – Mini GT LB-Silhouette WORKS GT Nissan 35GT-RR Ver.1 ADVAN RHD Blister 1:64",
+          "price": "£16.99",
+          "url": "https://dashu-diecast.myshopify.com/products/preorder-mini-gt-lb-silhouette-works-gt-nissan-35gt-rr-ver-1-advan-rhd-blister-1-64",
+          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/362526_1.jpg?v=1797527564",
+          "createdAt": "2026-12-17T17:13:00+00:00"
         }
       ]
     }
