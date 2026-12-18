@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-18T17:12:19.611Z",
+  "lastUpdated": "2026-12-18T21:28:35.195Z",
   "shops": [
     {
       "id": "modelmatic",
@@ -19,24 +19,24 @@
       "new7d": 31,
       "arrivals30dTotal": 175,
       "dailyArrivals": [
-        21,
-        16,
+        37,
         46,
         0,
         0,
         0,
         0,
-        1,
-        3,
         0,
-        10,
-        29,
+        4,
+        0,
+        0,
+        39,
         0,
         0,
         0,
         0,
         2,
         15,
+        0,
         0,
         1,
         0,
@@ -47,8 +47,8 @@
         17,
         0,
         0,
-        1,
-        13
+        14,
+        0
       ],
       "latestDrops": [
         {
@@ -102,12 +102,12 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 652,
+      "inStock": 673,
       "new7d": 0,
       "arrivals30dTotal": 28,
       "dailyArrivals": [
-        0,
         3,
+        0,
         0,
         0,
         0,
@@ -125,8 +125,8 @@
         1,
         0,
         1,
-        1,
-        9,
+        10,
+        0,
         0,
         0,
         0,
@@ -276,30 +276,30 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 844,
-      "new7d": 17,
-      "arrivals30dTotal": 71,
+      "inStock": 842,
+      "new7d": 18,
+      "arrivals30dTotal": 72,
       "dailyArrivals": [
-        10,
-        8,
-        4,
-        0,
-        0,
-        1,
-        1,
-        3,
-        0,
-        0,
-        0,
-        1,
-        0,
-        5,
-        0,
-        2,
+        15,
         7,
         0,
         0,
         0,
+        1,
+        1,
+        3,
+        0,
+        0,
+        1,
+        0,
+        4,
+        1,
+        1,
+        8,
+        0,
+        0,
+        0,
+        0,
         3,
         4,
         5,
@@ -309,9 +309,16 @@
         2,
         1,
         3,
-        4
+        5
       ],
       "latestDrops": [
+        {
+          "title": "MCG 1:18 Scale Diecast Model Car - 1972 Mercedes S Class (W116) Beige - MCG18550",
+          "price": "£54.95",
+          "url": "https://superfastdiecast.co.uk/products/mcg-1-18-scale-diecast-model-car-1972-mercedes-s-class-w116-beige-mcg18550",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/mcg18550.png?v=1797615826",
+          "createdAt": "2026-12-18T19:02:56+00:00"
+        },
         {
           "title": "Mini GT 1:64 Kaido House - KH-47 V1 - KHMG333",
           "price": "£23.95",
@@ -339,13 +346,6 @@
           "url": "https://superfastdiecast.co.uk/products/norev-1-18-scale-diecast-1987-peugeot-309-gti-vallelunga-red-184880",
           "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/s-l1600_a7743bdf-3e5c-4e84-afce-84b86f4e39a2.webp?v=1797543260",
           "createdAt": "2026-12-17T21:35:48+00:00"
-        },
-        {
-          "title": "Norev 1:18 Scale Diecast Model Car - 1976 Volkswagen Golf Mk1 GTI, Red - 188472",
-          "price": "£74.95",
-          "url": "https://superfastdiecast.co.uk/products/norev-1-18-scale-diecast-model-car-1976-volkswagen-golf-mk1-gti-red-188472",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/s-l1600_39f3ef84-8d27-4a9f-862e-a420b08eef54.webp?v=1797505485",
-          "createdAt": "2026-12-17T11:06:02+00:00"
         }
       ]
     },
@@ -363,7 +363,7 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 281,
+      "inStock": 280,
       "new7d": 0,
       "arrivals30dTotal": 1,
       "dailyArrivals": [
@@ -451,16 +451,16 @@
       "status": "live",
       "tracked": 1000,
       "inStock": 994,
-      "new7d": 108,
-      "arrivals30dTotal": 404,
+      "new7d": 109,
+      "arrivals30dTotal": 405,
       "dailyArrivals": [
         0,
         0,
         0,
         0,
         0,
-        162,
-        36,
+        188,
+        10,
         0,
         0,
         0,
@@ -483,9 +483,16 @@
         3,
         1,
         2,
-        101
+        102
       ],
       "latestDrops": [
+        {
+          "title": "DeAgostini 1/43 Scale F220CMC029 - Fast and Furious Volkswagen Jetta A3 - White",
+          "price": "£76.00",
+          "url": "https://www.rmtoys.co.uk/products/deagostini-143-scale-f220cmc029-fast-and-furious-volkswagen-jetta-a3-white",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/54ixous4zug.jpg?v=1760698389",
+          "createdAt": "2026-12-18T19:09:47+00:00"
+        },
         {
           "title": "CORGI 1/43 SCALE D983 - MORRIS J VAN - ROYAL MAIL",
           "price": "£20.00",
@@ -502,7 +509,7 @@
         },
         {
           "title": "Whitebox 1/24 Scale WB124183 - Austin Mini Cooper S - Lt Blue/White",
-          "price": "£57.00",
+          "price": "£56.00",
           "url": "https://www.rmtoys.co.uk/products/whitebox-1-24-scale-wb124183-austin-mini-cooper-s-lt-blue-white",
           "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/dmsqdugoyxs.jpg?v=1738003165",
           "createdAt": "2026-12-18T13:49:37+00:00"
@@ -513,13 +520,6 @@
           "url": "https://www.rmtoys.co.uk/products/cararama-1-43-model-car-scale-453260-land-rover-defender-masal-red",
           "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/reqly23b2nj.jpg?v=1663287047",
           "createdAt": "2026-12-18T13:37:37+00:00"
-        },
-        {
-          "title": "MAISTO 1/18 - 31811 MERCEDES BENZ 280SE - WHITE",
-          "price": "£76.00",
-          "url": "https://www.rmtoys.co.uk/products/car-18-diecast-maisto-maisto-36",
-          "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/403yt5xbury.jpg?v=1687060387",
-          "createdAt": "2026-12-18T12:12:20+00:00"
         }
       ]
     },
@@ -537,7 +537,7 @@
       ],
       "status": "live",
       "tracked": 784,
-      "inStock": 329,
+      "inStock": 327,
       "new7d": 10,
       "arrivals30dTotal": 16,
       "dailyArrivals": [
@@ -558,14 +558,14 @@
         0,
         0,
         3,
-        0,
-        3,
-        0,
-        0,
+        1,
+        2,
         0,
         0,
         0,
-        6,
+        0,
+        2,
+        4,
         0,
         0,
         0,
@@ -626,9 +626,9 @@
       "tracked": 258,
       "inStock": 231,
       "new7d": 21,
-      "arrivals30dTotal": 53,
+      "arrivals30dTotal": 50,
       "dailyArrivals": [
-        3,
+        0,
         0,
         0,
         0,
@@ -648,14 +648,14 @@
         2,
         2,
         7,
-        0,
         1,
+        0,
         0,
         2,
         1,
         0,
-        0,
-        17,
+        16,
+        1,
         0,
         1
       ],
@@ -711,7 +711,7 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 800,
+      "inStock": 793,
       "new7d": 41,
       "arrivals30dTotal": 209,
       "dailyArrivals": [
@@ -723,15 +723,15 @@
         9,
         0,
         0,
-        3,
-        6,
+        9,
         0,
-        18,
-        23,
+        0,
+        41,
         0,
         5,
-        55,
-        6,
+        54,
+        7,
+        0,
         0,
         13,
         20,
@@ -742,8 +742,8 @@
         0,
         0,
         0,
-        0,
-        36,
+        5,
+        31,
         0
       ],
       "latestDrops": [
@@ -776,11 +776,11 @@
           "createdAt": "2026-12-17T17:02:12+00:00"
         },
         {
-          "title": "Hot Wheels 2027 D 1/64 Radford Type 62-2 Roadster",
-          "price": "£3.95",
-          "url": "https://xscalemodelstore.co.uk/products/hot-wheels-2027-d-1-64-radford-type-62-2-roadster",
-          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4847.jpg?v=1797519583",
-          "createdAt": "2026-12-17T14:59:17+00:00"
+          "title": "Hot Wheels 2027 D 1/64 Honda  E 2020 Red",
+          "price": "£2.95",
+          "url": "https://xscalemodelstore.co.uk/products/hot-wheels-2027-d-1-64-honda-e-2020-red",
+          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4857.jpg?v=1797519445",
+          "createdAt": "2026-12-17T14:57:17+00:00"
         }
       ]
     },
@@ -830,8 +830,8 @@
         16,
         0,
         0,
-        3,
-        9
+        12,
+        0
       ],
       "latestDrops": [
         {
