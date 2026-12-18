@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-18T11:50:36.380Z",
+  "lastUpdated": "2026-12-18T17:12:19.611Z",
   "shops": [
     {
       "id": "modelmatic",
@@ -15,19 +15,19 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 815,
+      "inStock": 814,
       "new7d": 31,
       "arrivals30dTotal": 175,
       "dailyArrivals": [
-        12,
-        25,
+        21,
+        16,
         46,
         0,
         0,
         0,
         0,
-        0,
-        4,
+        1,
+        3,
         0,
         10,
         29,
@@ -38,8 +38,8 @@
         2,
         15,
         0,
-        0,
         1,
+        0,
         0,
         0,
         0,
@@ -47,8 +47,8 @@
         17,
         0,
         0,
-        0,
-        14
+        1,
+        13
       ],
       "latestDrops": [
         {
@@ -102,9 +102,9 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 654,
+      "inStock": 652,
       "new7d": 0,
-      "arrivals30dTotal": 26,
+      "arrivals30dTotal": 28,
       "dailyArrivals": [
         0,
         3,
@@ -112,7 +112,7 @@
         0,
         0,
         0,
-        11,
+        13,
         0,
         0,
         0,
@@ -124,9 +124,9 @@
         0,
         1,
         0,
-        0,
         1,
-        10,
+        1,
+        9,
         0,
         0,
         0,
@@ -138,13 +138,6 @@
         0
       ],
       "latestDrops": [
-        {
-          "title": "Maisto Ducati Lenovo Team 2025 Bagnaia #63 1:18 Motorbike Model M34407:B",
-          "price": "£12.99",
-          "url": "https://www.jadlamracingmodels.com/products/maisto-ducati-lenovo-team-2025-bagnaia-63-1-18-motorbike-model-m34407-b",
-          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/m34407-b_1-f7cdba9f.jpg?v=1796749717",
-          "createdAt": "2026-12-08T17:17:47+00:00"
-        },
         {
           "title": "Hot Wheels Monster Trucks Attack Pack HWMT Attack Dragonizer 1:64 JPK01",
           "price": "£7.49",
@@ -172,6 +165,13 @@
           "url": "https://www.jadlamracingmodels.com/products/bburago-audi-sport-quattro-s1-e2-group-b-rally-1985-1-43",
           "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/b18-38326_1-f6d5345a.jpg?v=1796749527",
           "createdAt": "2026-12-08T17:17:23+00:00"
+        },
+        {
+          "title": "Hot Wheels Premium Pop Culture F/A-18E Super Hornet Top Gun Maverick HVJ37 1:64",
+          "price": "£8.99",
+          "url": "https://www.jadlamracingmodels.com/products/hot-wheels-premium-pop-culture-f-a-18e-super-hornet-top-gun-maverick-hvj37-1-64",
+          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/hxd63-978a-hvj37_1-e597e844.jpg?v=1796749280",
+          "createdAt": "2026-12-08T17:02:09+00:00"
         }
       ]
     },
@@ -188,10 +188,10 @@
         "1:64"
       ],
       "status": "live",
-      "tracked": 611,
-      "inStock": 317,
-      "new7d": 0,
-      "arrivals30dTotal": 30,
+      "tracked": 605,
+      "inStock": 311,
+      "new7d": 12,
+      "arrivals30dTotal": 42,
       "dailyArrivals": [
         0,
         0,
@@ -199,7 +199,6 @@
         0,
         0,
         2,
-        0,
         0,
         21,
         0,
@@ -222,43 +221,44 @@
         0,
         0,
         0,
-        0
+        0,
+        12
       ],
       "latestDrops": [
         {
-          "title": "Abarth 595 LB-Works X Abas Works 1000 TC Tribute (LHD) 1:64 Scale Diecast Car – MINI GT",
-          "price": "£15.99",
-          "url": "https://diecastmodelcentre.co.uk/products/abarth-595-lb-works-x-abas-works-1000-tc-tribute-lhd-1-64-scale-diecast-car-mini-gt",
-          "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/Abarth-595-LB-Works-X-Abas-Works-1000-TC-Tribute-LHD-164-Scale-Diecast-Car-MINI-GT-MINI-GT.jpg?v=1796424796",
-          "createdAt": "2026-12-04T16:43:21+00:00"
+          "title": "BMW M4 GT3 EVO Turner Motorsport #96 IMSA Long Beach 2025 1:64 Scale Diecast Car – MINI GT",
+          "price": "£18.50",
+          "url": "https://diecastmodelcentre.co.uk/products/bmw-m4-gt3-evo-turner-motorsport-96-imsa-long-beach-2025-1-64-scale-diecast-car-mini-gt",
+          "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/tsm_20mgt01458-bl_e96957c9-6578-401e-a067-b5e5ff933b3f.jpg?v=1797610940",
+          "createdAt": "2026-12-18T16:22:15+00:00"
         },
         {
-          "title": "Abarth 595 LB-Works X Abas Works 1000 TC Tribute (RHD) 1:64 Scale Diecast Car – MINI GT",
-          "price": "£15.99",
-          "url": "https://diecastmodelcentre.co.uk/products/abarth-595-lb-works-x-abas-works-1000-tc-tribute-rhd-1-64-scale-diecast-car-mini-gt",
-          "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/Abarth-595-LB-Works-X-Abas-Works-1000-TC-Tribute-RHD-164-Scale-Diecast-Car-MINI-GT-MINI-GT.jpg?v=1796424797",
-          "createdAt": "2026-12-04T16:43:21+00:00"
+          "title": "Lamborghini Temerario GT3 Pfaff #9 IMSA Sebring 12HRS 2026 1:64 Scale Diecast Car – MINI GT",
+          "price": "£18.50",
+          "url": "https://diecastmodelcentre.co.uk/products/lamborghini-temerario-gt3-pfaff-9-imsa-sebring-12hrs-2026-1-64-scale-diecast-car-mini-gt",
+          "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/tsm_20mgt01457-bl_938a0b92-8d77-4f5c-91db-7bf210e305cf.jpg?v=1797610938",
+          "createdAt": "2026-12-18T16:22:13+00:00"
         },
         {
-          "title": "Ford Mustang Dark Horse 2024 Grabber Blue (RHD) 1:64 Scale Diecast Car – MINI GT",
-          "price": "£13.99",
-          "url": "https://diecastmodelcentre.co.uk/products/ford-mustang-dark-horse-2024-grabber-blue-rhd-1-64-scale-diecast-car-mini-gt",
-          "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/Ford-Mustang-Dark-Horse-2024-Grabber-Blue-RHD-164-Scale-Diecast-Car-MINI-GT-MINI-GT.jpg?v=1796424792",
-          "createdAt": "2026-12-04T16:43:10+00:00"
+          "title": "Acura ARX-06 Meyer Shank Racing #60 IMSA Daytona 24HRS 2026 1:64 Scale Diecast Car – MINI GT",
+          "price": "£18.50",
+          "url": "https://diecastmodelcentre.co.uk/products/acura-arx-06-meyer-shank-racing-60-imsa-daytona-24hrs-2026-1-64-scale-diecast-car-mini-gt",
+          "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/tsm_20mgt01456-bl_0978d3c0-3d82-4d29-8cfb-1dbc32ff4aaa.jpg?v=1797610936",
+          "createdAt": "2026-12-18T16:22:11+00:00"
         },
         {
-          "title": "Nissan LB-Super Silhouette 180SX 2026 TAS (RHD) 1:64 Scale Diecast Car – MINI GT",
+          "title": "McLaren F1 GTR Gulf Racing #24 Le Mans 24HR 1995 1:64 Scale Diecast Car – MINI GT",
           "price": "£16.99",
-          "url": "https://diecastmodelcentre.co.uk/products/nissan-lb-super-silhouette-180sx-2026-tas-rhd-1-64-scale-diecast-car-mini-gt",
-          "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/Nissan-LB-Super-Silhouette-180SX-2026-TAS-RHD-164-Scale-Diecast-Car-MINI-GT-MINI-GT.jpg?v=1796424790",
-          "createdAt": "2026-12-04T16:43:10+00:00"
+          "url": "https://diecastmodelcentre.co.uk/products/mclaren-f1-gtr-gulf-racing-24-le-mans-24hr-1995-1-64-scale-diecast-car-mini-gt",
+          "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/tsm_20mgt01455-bl_b8cb3035-fb6b-44eb-99d9-d0d32ce44637.jpg?v=1797610935",
+          "createdAt": "2026-12-18T16:22:10+00:00"
         },
         {
-          "title": "Abarth 595 LB-Works X Abas Works 1000 TC Tribute (LHD) Blister Packaging 1:64 Scale Diecast Car – MINI GT",
-          "price": "£16.99",
-          "url": "https://diecastmodelcentre.co.uk/products/abarth-595-lb-works-x-abas-works-1000-tc-tribute-lhd-blister-packaging-1-64-scale-diecast-car-mini-gt",
-          "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/Abarth-595-LB-Works-X-Abas-Works-1000-TC-Tribute-LHD-Blister-Packaging-164-Scale-Diecast-Car-MINI-GT-MINI-GT.jpg?v=1796424790",
-          "createdAt": "2026-12-04T16:43:10+00:00"
+          "title": "Ford Puma Rally1 M-Sport Ford WRT #1 Rally Monte Carlo 2026 1:64 Scale Diecast Car – MINI GT",
+          "price": "£18.50",
+          "url": "https://diecastmodelcentre.co.uk/products/ford-puma-rally1-m-sport-ford-wrt-1-rally-monte-carlo-2026-1-64-scale-diecast-car-mini-gt",
+          "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/tsm_20mgt01454-bl_776bd43b-1524-4936-ae69-aad51e3b23fb.jpg?v=1797610932",
+          "createdAt": "2026-12-18T16:22:06+00:00"
         }
       ]
     },
@@ -277,41 +277,62 @@
       "status": "live",
       "tracked": 1000,
       "inStock": 844,
-      "new7d": 14,
-      "arrivals30dTotal": 69,
+      "new7d": 17,
+      "arrivals30dTotal": 71,
       "dailyArrivals": [
-        11,
-        7,
+        10,
+        8,
+        4,
+        0,
+        0,
+        1,
+        1,
+        3,
+        0,
+        0,
+        0,
+        1,
+        0,
         5,
         0,
-        0,
-        1,
-        1,
         2,
-        1,
-        0,
-        0,
-        1,
-        0,
-        4,
-        1,
-        1,
-        8,
-        0,
-        0,
-        0,
-        2,
-        3,
         7,
+        0,
+        0,
+        0,
         3,
+        4,
+        5,
         3,
-        1,
+        4,
         0,
         2,
-        4,
-        1
+        1,
+        3,
+        4
       ],
       "latestDrops": [
+        {
+          "title": "Mini GT 1:64 Kaido House - KH-47 V1 - KHMG333",
+          "price": "£23.95",
+          "url": "https://superfastdiecast.co.uk/products/mini-gt-1-64-kaido-house-kh-47-v1-khmg333",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/images_ce4711fa-2726-439f-acb6-8653b9578352.jpg?v=1797606552",
+          "createdAt": "2026-12-18T15:09:53+00:00"
+        },
+        {
+          "title": "Mini GT 1:64 Kaido House - NISSAN SKYLINE GT-R R34 KAIDO WORKS (V2 AERO) RS V1 - KHMG329",
+          "price": "£23.95",
+          "url": "https://superfastdiecast.co.uk/products/mini-gt-1-64-kaido-house-nissan-skyline-gt-r-r34-kaido-works-v2-aero-rs-v1-khmg329",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/KHMG329.jpg?v=1797605902",
+          "createdAt": "2026-12-18T15:00:49+00:00"
+        },
+        {
+          "title": "Mini GT 1:64 Kaido House - VOLKSWAGEN T1 TAMIYA X KAIDO HOUSE SAND SCORCHER - KHMG316",
+          "price": "£23.95",
+          "url": "https://superfastdiecast.co.uk/products/mini-gt-1-64-kaido-house-volkswagen-t1-tamiya-x-kaido-house-sand-scorcher-khmg316",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/KHMG316.jpg?v=1797605591",
+          "createdAt": "2026-12-18T14:54:05+00:00"
+        },
         {
           "title": "NoRev 1:18 Scale Diecast, 1987 Peugeot 309 GTi, Vallelunga Red - 184880",
           "price": "£72.95",
@@ -325,27 +346,6 @@
           "url": "https://superfastdiecast.co.uk/products/norev-1-18-scale-diecast-model-car-1976-volkswagen-golf-mk1-gti-red-188472",
           "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/s-l1600_39f3ef84-8d27-4a9f-862e-a420b08eef54.webp?v=1797505485",
           "createdAt": "2026-12-17T11:06:02+00:00"
-        },
-        {
-          "title": "Norev 1:18 Scale Diecast Model Car - 1996 Citroen Saxo VTS, Poseiden Blue - 181830",
-          "price": "£74.95",
-          "url": "https://superfastdiecast.co.uk/products/norev-1-18-scale-diecast-model-car-1996-citroen-saxo-vts-poseiden-blue-181830",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/s-l1600_ebc7ab52-43a5-4a9c-8ca9-024c19546e02.webp?v=1797504103",
-          "createdAt": "2026-12-17T10:42:05+00:00"
-        },
-        {
-          "title": "OTTO 1:18 Scale Resin - Toyota Supra GT500 No.36 Castrol TOM’S Pedro de la Rosa / Michael Krumm JGTC Champion 1997 - OT1362",
-          "price": "£119.95",
-          "url": "https://superfastdiecast.co.uk/products/otto-1-18-scale-resin-toyota-supra-gt500-no-36-castrol-tom-s-pedro-de-la-rosa-michael-krumm-jgtc-champion-1997-ot1362",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/ot1362-01.jpg?v=1797425657",
-          "createdAt": "2026-12-16T12:55:49+00:00"
-        },
-        {
-          "title": "NoRev 1:18 Scale Diecast, 1979 Mercedes Benz 450 SL (version US) Hart to Hart, Maple Yellow - 183727",
-          "price": "£89.95",
-          "url": "https://superfastdiecast.co.uk/products/norev-1-18-scale-diecast-1979-mercedes-benz-450-sl-version-us-hart-to-hart-yellow-183727",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/s-l1600_36e0e6b7-8c06-4903-ae1e-7de133f76bbb.webp?v=1797344812",
-          "createdAt": "2026-12-15T14:30:20+00:00"
         }
       ]
     },
@@ -368,8 +368,8 @@
       "arrivals30dTotal": 1,
       "dailyArrivals": [
         0,
-        0,
         1,
+        0,
         0,
         0,
         0,
@@ -451,16 +451,16 @@
       "status": "live",
       "tracked": 1000,
       "inStock": 994,
-      "new7d": 95,
-      "arrivals30dTotal": 395,
+      "new7d": 108,
+      "arrivals30dTotal": 404,
       "dailyArrivals": [
         0,
         0,
         0,
         0,
         0,
-        135,
-        68,
+        162,
+        36,
         0,
         0,
         0,
@@ -468,58 +468,58 @@
         0,
         0,
         1,
-        0,
         47,
         0,
         0,
         0,
-        36,
-        11,
-        1,
+        0,
+        34,
+        12,
         1,
         3,
         0,
-        1,
         0,
+        1,
         3,
-        3,
-        85
+        1,
+        2,
+        101
       ],
       "latestDrops": [
         {
-          "title": "MOTORMAX 1/24 73353 MINI COOPER S COUNTRYMAN GREEN",
-          "price": "£38.00",
-          "url": "https://www.rmtoys.co.uk/products/car-24-diecast-motor-max-motor-max-1",
-          "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/r0eajjqn3k1_9b6425e4-b6f0-4174-91d0-8f8bdd461169.jpg?v=1733846772",
-          "createdAt": "2026-12-18T11:49:28+00:00"
+          "title": "CORGI 1/43 SCALE D983 - MORRIS J VAN - ROYAL MAIL",
+          "price": "£20.00",
+          "url": "https://www.rmtoys.co.uk/products/car-43-diecast-corgi-corgi-9",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/mlesmnqgcwd_655e9e34-60dc-410e-a661-4e8172d7215d.jpg?v=1663209831",
+          "createdAt": "2026-12-18T16:43:12+00:00"
         },
         {
-          "title": "Matchbox Dinky 1/43 Scale DY-18 - 1968 Jaguar E Type Mk1 1/2 - Red",
+          "title": "Dinky 1/43 Scale DY033/A  -  1962 Mercedes Benz 300SL Roadster Blue",
           "price": "£27.00",
-          "url": "https://www.rmtoys.co.uk/products/car-jaguar-43-diecast-dinky-dinky-dy-18",
-          "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/xj3meixavi1.jpg?v=1663077002",
-          "createdAt": "2026-12-18T11:49:23+00:00"
+          "url": "https://www.rmtoys.co.uk/products/dinky-1-43-scale-dy033-a-1962-mercedes-benz-300sl-roadster-blue",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/xtmxrrebqws_ded78938-494f-4d49-9084-7b69857a5ad9.jpg?v=1663181856",
+          "createdAt": "2026-12-18T16:30:53+00:00"
         },
         {
-          "title": "Lansdowne Models 1/43 Scale LDM64 - 1950 Bentley Mk VI 4-Dr Saloon - Dark Green",
-          "price": "£113.00",
-          "url": "https://www.rmtoys.co.uk/products/car-bentley-43-white-metal-lansdowne-models-lansdowne-models-ldm64",
-          "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/1fzqhr1vzgo_8d520cb5-70ac-46ac-8028-f486e5cd8a22.jpg?v=1686968206",
-          "createdAt": "2026-12-18T11:49:20+00:00"
+          "title": "Whitebox 1/24 Scale WB124183 - Austin Mini Cooper S - Lt Blue/White",
+          "price": "£57.00",
+          "url": "https://www.rmtoys.co.uk/products/whitebox-1-24-scale-wb124183-austin-mini-cooper-s-lt-blue-white",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/dmsqdugoyxs.jpg?v=1738003165",
+          "createdAt": "2026-12-18T13:49:37+00:00"
         },
         {
-          "title": "SOLIDO CORGI 1/43 - ACv4172 AUSTIN A35 - BLACK",
-          "price": "£51.00",
-          "url": "https://www.rmtoys.co.uk/products/car-a35-43-diecast-solido-solido",
-          "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/ylnl33bovju_f76d8db6-d834-452c-85ed-779de374bd81.jpg?v=1686985558",
-          "createdAt": "2026-12-18T11:49:19+00:00"
+          "title": "Cararama 1/43 Model Car Scale 453260 - Land Rover Defender - Masal Red",
+          "price": "£23.00",
+          "url": "https://www.rmtoys.co.uk/products/cararama-1-43-model-car-scale-453260-land-rover-defender-masal-red",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/reqly23b2nj.jpg?v=1663287047",
+          "createdAt": "2026-12-18T13:37:37+00:00"
         },
         {
-          "title": "Atlas Editions 1/43 Scale 4 672 108 BMW 320si E90 C.Turkington 20009 BTCC Champ",
-          "price": "£51.00",
-          "url": "https://www.rmtoys.co.uk/products/car-bmw-43-diecast-atlas-editions-atlas-editions-4-672-108",
-          "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/eafxhlm4pfs_3c7b285f-2bd0-423c-a667-54919ed061d4.jpg?v=1663207802",
-          "createdAt": "2026-12-18T11:49:09+00:00"
+          "title": "MAISTO 1/18 - 31811 MERCEDES BENZ 280SE - WHITE",
+          "price": "£76.00",
+          "url": "https://www.rmtoys.co.uk/products/car-18-diecast-maisto-maisto-36",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/403yt5xbury.jpg?v=1687060387",
+          "createdAt": "2026-12-18T12:12:20+00:00"
         }
       ]
     },
@@ -536,10 +536,10 @@
         "Kaido House"
       ],
       "status": "live",
-      "tracked": 780,
-      "inStock": 327,
-      "new7d": 6,
-      "arrivals30dTotal": 12,
+      "tracked": 784,
+      "inStock": 329,
+      "new7d": 10,
+      "arrivals30dTotal": 16,
       "dailyArrivals": [
         0,
         0,
@@ -557,8 +557,8 @@
         0,
         0,
         0,
-        1,
-        2,
+        3,
+        0,
         3,
         0,
         0,
@@ -570,43 +570,43 @@
         0,
         0,
         0,
-        0
+        4
       ],
       "latestDrops": [
+        {
+          "title": "Mini GT Porsche 911 GT3 RS Weissach RingTaxi (1178) (1:64 Scale)",
+          "price": "£15.99",
+          "url": "https://agrmodels.uk/products/mini-gt-porsche-911-gt3-rs-weissach-ringtaxi-1178-1-64-scale",
+          "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-1178.jpg?v=1797603622",
+          "createdAt": "2026-12-18T14:28:02+00:00"
+        },
+        {
+          "title": "Mini GT Land Rover Defender 110 1998 Camel Trophy CT-10 USA (1309)",
+          "price": "£16.99",
+          "url": "https://agrmodels.uk/products/mini-gt-land-rover-defender-110-1998-camel-trophy-ct-10-usa-1309",
+          "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-1309.jpg?v=1797602102",
+          "createdAt": "2026-12-18T14:06:10+00:00"
+        },
+        {
+          "title": "Mini GT Toyota Vellfire 40 KUHL Gold Metallic (1335) (1:64 Scale)",
+          "price": "£14.99",
+          "url": "https://agrmodels.uk/products/mini-gt-toyota-vellfire-40-kuhl-gold-metallic-1335-1-64-scale",
+          "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-1335.jpg?v=1797601106",
+          "createdAt": "2026-12-18T13:42:57+00:00"
+        },
+        {
+          "title": "Mini GT Paddock Service Kaido House BBS Tent V2 (1:64 Scale)",
+          "price": "£10.99",
+          "url": "https://agrmodels.uk/products/mini-gt-paddock-service-kaido-house-bbs-tent-v2-1-64-scale",
+          "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-kaido-307.jpg?v=1797599280",
+          "createdAt": "2026-12-18T13:27:26+00:00"
+        },
         {
           "title": "Mini GT Hyundai Ioniq 5 N Performance Blue Matt (1345) (1:64 Scale)",
           "price": "£14.99",
           "url": "https://agrmodels.uk/products/mini-gt-hyundai-ioniq-5-n-performance-blue-matt-1345-1-64-scale",
           "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-1345.jpg?v=1797115276",
           "createdAt": "2026-12-12T22:44:17+00:00"
-        },
-        {
-          "title": "Mini GT Hyundai Ioniq 6 N Performance Blue Pearl (1344) (1:64 Scale)",
-          "price": "£14.99",
-          "url": "https://agrmodels.uk/products/mini-gt-hyundai-ioniq-6-n-performance-blue-pearl-1344-1-64-scale",
-          "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-1344.jpg?v=1797114528",
-          "createdAt": "2026-12-12T22:34:48+00:00"
-        },
-        {
-          "title": "Mini GT Nissan GT-R 2024 Nismo Tsukuba Production Lap Record (1333)",
-          "price": "£19.99",
-          "url": "https://agrmodels.uk/products/mini-gt-nissan-gt-r-2024-nismo-tsukuba-production-lap-record-1333",
-          "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-1333.jpg?v=1797113508",
-          "createdAt": "2026-12-12T22:19:14+00:00"
-        },
-        {
-          "title": "Mini GT Honda Civic EF Kaido Loop Spec V1 Pink (198) (1:64 Scale)",
-          "price": "£21.99",
-          "url": "https://agrmodels.uk/products/mini-gt-honda-civic-ef-kaido-loop-spec-v1-pink-198-1-64-scale",
-          "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-kaido-198.jpg?v=1797111158",
-          "createdAt": "2026-12-12T21:44:34+00:00"
-        },
-        {
-          "title": "Mini GT Nissan Skyline GT-R R32 KHTC V1 Kaido House (277) (1:64 Scale)",
-          "price": "£21.99",
-          "url": "https://agrmodels.uk/products/mini-gt-nissan-skyline-gt-r-r32-khtc-v1-kaido-house-277-1-64-scale",
-          "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-kaido-277.jpg?v=1797110397",
-          "createdAt": "2026-12-12T21:23:35+00:00"
         }
       ]
     },
@@ -626,9 +626,9 @@
       "tracked": 258,
       "inStock": 231,
       "new7d": 21,
-      "arrivals30dTotal": 57,
+      "arrivals30dTotal": 53,
       "dailyArrivals": [
-        7,
+        3,
         0,
         0,
         0,
@@ -655,8 +655,8 @@
         1,
         0,
         0,
-        16,
-        1,
+        17,
+        0,
         1
       ],
       "latestDrops": [
@@ -719,32 +719,32 @@
         0,
         0,
         0,
-        0,
         5,
         9,
         0,
         0,
-        9,
+        3,
+        6,
         0,
-        0,
-        41,
+        18,
+        23,
         0,
         5,
-        54,
-        7,
-        0,
+        55,
+        6,
         0,
         13,
-        21,
-        4,
+        20,
+        5,
         0,
         0,
         5,
         0,
         0,
         0,
-        5,
-        31
+        0,
+        36,
+        0
       ],
       "latestDrops": [
         {
@@ -800,9 +800,9 @@
       "tracked": 470,
       "inStock": 461,
       "new7d": 28,
-      "arrivals30dTotal": 50,
+      "arrivals30dTotal": 48,
       "dailyArrivals": [
-        6,
+        4,
         0,
         0,
         0,
@@ -827,11 +827,11 @@
         0,
         0,
         0,
-        0,
         16,
         0,
         0,
-        12
+        3,
+        9
       ],
       "latestDrops": [
         {
