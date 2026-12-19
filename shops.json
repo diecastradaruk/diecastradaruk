@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-19T11:18:08.544Z",
+  "lastUpdated": "2026-12-19T16:20:36.448Z",
   "shops": [
     {
       "id": "modelmatic",
@@ -17,16 +17,16 @@
       "tracked": 1000,
       "inStock": 814,
       "new7d": 31,
-      "arrivals30dTotal": 175,
+      "arrivals30dTotal": 154,
       "dailyArrivals": [
-        37,
+        16,
         46,
         0,
         0,
         0,
         0,
-        0,
-        4,
+        1,
+        3,
         0,
         10,
         29,
@@ -46,8 +46,8 @@
         17,
         0,
         0,
-        0,
-        14,
+        1,
+        13,
         0
       ],
       "latestDrops": [
@@ -102,9 +102,9 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 655,
-      "new7d": 0,
-      "arrivals30dTotal": 28,
+      "inStock": 667,
+      "new7d": 4,
+      "arrivals30dTotal": 33,
       "dailyArrivals": [
         3,
         0,
@@ -125,7 +125,7 @@
         0,
         0,
         1,
-        10,
+        11,
         0,
         0,
         0,
@@ -134,44 +134,44 @@
         0,
         0,
         0,
-        0,
+        4,
         0
       ],
       "latestDrops": [
         {
-          "title": "Hot Wheels Monster Trucks Attack Pack HWMT Attack Dragonizer 1:64 JPK01",
-          "price": "£7.49",
-          "url": "https://www.jadlamracingmodels.com/products/hot-wheels-monster-trucks-attack-pack-hwmt-attack-dragonizer-1-64-jpk01",
-          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/jmk92-jpk01_2-190fd71e.jpg?v=1796749643",
-          "createdAt": "2026-12-08T17:17:38+00:00"
+          "title": "MiniGT James Bond 007: Spectre Land Rover Defender 110 Crew Cab 1:64 ENG 934",
+          "price": "£18.49",
+          "url": "https://www.jadlamracingmodels.com/products/minigt-james-bond-007-spectre-land-rover-defender-110-crew-cab-1-64-eng-934",
+          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/mgt00934-007e_1.jpg?v=1797586263",
+          "createdAt": "2026-12-18T09:31:11+00:00"
         },
         {
-          "title": "Hot Wheels Pop Culture HW Custom GMC Panel Van 4LB Mattel JJT84",
-          "price": "£8.99",
-          "url": "https://www.jadlamracingmodels.com/products/hot-wheels-pop-culture-hw-custom-gmc-panel-van-4lb-mattel-jjt84",
-          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/hxd63-978a-jrp33_80567-c71e5922.jpg?v=1796749631",
-          "createdAt": "2026-12-08T17:17:37+00:00"
+          "title": "MiniGT x Tamiya Sand Scorcher Volkswagen T1 Kaido House 1:64 Diecast Car 316",
+          "price": "£23.99",
+          "url": "https://www.jadlamracingmodels.com/products/minigt-x-tamiya-sand-scorcher-volkswagen-t1-kaido-house-1-64-diecast-car-316",
+          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/mgtkhmg316_1.jpg?v=1797586263",
+          "createdAt": "2026-12-18T09:31:11+00:00"
         },
         {
-          "title": "Hot Wheels Monster Trucks Attack Pack HWMT Attack Mega Wrex JMK94",
-          "price": "£7.49",
-          "url": "https://www.jadlamracingmodels.com/products/hot-wheels-monster-trucks-attack-pack-hwmt-attack-mega-wrex-jmk94",
-          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/jmk92-jmk94_1-92f7d83d.jpg?v=1796749626",
-          "createdAt": "2026-12-08T17:17:36+00:00"
+          "title": "MiniGT x Fast & Furious: Dom's Charger & Johnny's Honda 2000 1:64 Bundle",
+          "price": "£32.99",
+          "url": "https://www.jadlamracingmodels.com/products/minigt-x-fast-furious-doms-charger-johnnys-honda-2000-1-64-bundle",
+          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/mgt-ff-3_1.jpg?v=1797586256",
+          "createdAt": "2026-12-18T09:31:10+00:00"
         },
         {
-          "title": "Bburago Audi Sport Quattro S1 E2 Group B Rally 1985 1:43",
-          "price": "£17.99",
-          "url": "https://www.jadlamracingmodels.com/products/bburago-audi-sport-quattro-s1-e2-group-b-rally-1985-1-43",
-          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/b18-38326_1-f6d5345a.jpg?v=1796749527",
-          "createdAt": "2026-12-08T17:17:23+00:00"
+          "title": "MiniGT James Bond 007: No Time to Die Aston Martin DB5 1:64 Diecast ENG 931",
+          "price": "£17.49",
+          "url": "https://www.jadlamracingmodels.com/products/minigt-james-bond-007-no-time-to-die-aston-martin-db5-1-64-diecast-eng-931",
+          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/mgt00931-007e_1.jpg?v=1797586256",
+          "createdAt": "2026-12-18T09:31:10+00:00"
         },
         {
-          "title": "Hot Wheels Premium Pop Culture F/A-18E Super Hornet Top Gun Maverick HVJ37 1:64",
-          "price": "£8.99",
-          "url": "https://www.jadlamracingmodels.com/products/hot-wheels-premium-pop-culture-f-a-18e-super-hornet-top-gun-maverick-hvj37-1-64",
-          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/hxd63-978a-hvj37_1-e597e844.jpg?v=1796749280",
-          "createdAt": "2026-12-08T17:02:09+00:00"
+          "title": "Bburago Audi Sport Quattro S1 E2 Group B Rally 1985 1:24 Diecast Model",
+          "price": "£21.95",
+          "url": "https://www.jadlamracingmodels.com/products/bburago-audi-sport-quattro-s1-e2-group-b-rally-1985-1-24-diecast-model",
+          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/b18-28072_1-37005593.jpg?v=1796749685",
+          "createdAt": "2026-12-08T17:17:43+00:00"
         }
       ]
     },
@@ -199,8 +199,8 @@
         0,
         2,
         0,
-        0,
         21,
+        0,
         0,
         0,
         0,
@@ -276,40 +276,40 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 841,
+      "inStock": 840,
       "new7d": 16,
       "arrivals30dTotal": 63,
       "dailyArrivals": [
-        6,
-        6,
-        0,
-        0,
-        1,
-        0,
-        3,
-        1,
-        0,
-        0,
-        1,
-        0,
-        4,
-        1,
-        1,
         8,
-        0,
-        0,
-        0,
-        1,
         4,
-        7,
-        3,
-        3,
+        0,
+        0,
         1,
+        1,
+        3,
+        0,
+        0,
+        0,
+        1,
+        0,
+        5,
         0,
         2,
+        7,
+        0,
+        0,
+        0,
+        3,
         4,
+        5,
+        3,
+        4,
+        0,
+        2,
         1,
-        5
+        3,
+        4,
+        2
       ],
       "latestDrops": [
         {
@@ -363,12 +363,12 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 288,
+      "inStock": 287,
       "new7d": 0,
       "arrivals30dTotal": 1,
       "dailyArrivals": [
-        0,
         1,
+        0,
         0,
         0,
         0,
@@ -451,15 +451,15 @@
       "status": "live",
       "tracked": 1000,
       "inStock": 994,
-      "new7d": 109,
-      "arrivals30dTotal": 405,
+      "new7d": 111,
+      "arrivals30dTotal": 406,
       "dailyArrivals": [
         0,
         0,
         0,
         0,
-        116,
-        82,
+        158,
+        39,
         0,
         0,
         0,
@@ -467,23 +467,23 @@
         0,
         0,
         1,
-        0,
         47,
         0,
         0,
         0,
+        0,
         34,
-        11,
-        1,
+        12,
         1,
         3,
         0,
+        0,
         1,
+        3,
         0,
         3,
-        3,
-        1,
-        101
+        101,
+        3
       ],
       "latestDrops": [
         {
@@ -508,18 +508,18 @@
           "createdAt": "2026-12-18T16:30:53+00:00"
         },
         {
+          "title": "Maisto 1/24 Scale 31926-RD - Volkswagen Beetle - Red",
+          "price": "£34.00",
+          "url": "https://www.rmtoys.co.uk/products/maisto-124-scale-31926-rd-volkswagen-beetle-red",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/20260806103542.jpg?v=1786010317",
+          "createdAt": "2026-12-18T14:01:13+00:00"
+        },
+        {
           "title": "Whitebox 1/24 Scale WB124183 - Austin Mini Cooper S - Lt Blue/White",
           "price": "£56.00",
           "url": "https://www.rmtoys.co.uk/products/whitebox-1-24-scale-wb124183-austin-mini-cooper-s-lt-blue-white",
           "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/dmsqdugoyxs.jpg?v=1738003165",
           "createdAt": "2026-12-18T13:49:37+00:00"
-        },
-        {
-          "title": "Cararama 1/43 Model Car Scale 453260 - Land Rover Defender - Masal Red",
-          "price": "£23.00",
-          "url": "https://www.rmtoys.co.uk/products/cararama-1-43-model-car-scale-453260-land-rover-defender-masal-red",
-          "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/reqly23b2nj.jpg?v=1663287047",
-          "createdAt": "2026-12-18T13:37:37+00:00"
         }
       ]
     },
@@ -556,8 +556,8 @@
         0,
         0,
         0,
-        0,
         3,
+        0,
         3,
         0,
         0,
@@ -569,8 +569,8 @@
         0,
         0,
         0,
-        0,
-        4
+        4,
+        0
       ],
       "latestDrops": [
         {
@@ -654,8 +654,8 @@
         1,
         0,
         0,
-        16,
-        1,
+        17,
+        0,
         1,
         0
       ],
@@ -711,16 +711,16 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 799,
-      "new7d": 41,
+      "inStock": 796,
+      "new7d": 36,
       "arrivals30dTotal": 209,
       "dailyArrivals": [
         0,
         0,
         0,
-        0,
         5,
         9,
+        0,
         0,
         0,
         9,
@@ -729,21 +729,21 @@
         41,
         0,
         5,
-        54,
-        7,
-        0,
+        55,
+        6,
         0,
         13,
-        21,
+        20,
+        5,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        32,
         4,
-        0,
-        0,
-        5,
-        0,
-        0,
-        0,
-        5,
-        31,
         0
       ],
       "latestDrops": [
@@ -797,10 +797,10 @@
         "Mini GT"
       ],
       "status": "live",
-      "tracked": 470,
-      "inStock": 461,
-      "new7d": 28,
-      "arrivals30dTotal": 44,
+      "tracked": 478,
+      "inStock": 469,
+      "new7d": 36,
+      "arrivals30dTotal": 52,
       "dailyArrivals": [
         0,
         0,
@@ -826,48 +826,48 @@
         0,
         0,
         0,
-        0,
         16,
         0,
         0,
+        0,
         12,
-        0
+        8
       ],
       "latestDrops": [
         {
-          "title": "Preorder – Mini GT Nissan LB-Super Silhouette S15 Silvia #555 Fausto Racing 2025 TDGP with Trophy RHD Blister 1:64",
-          "price": "£25.99",
-          "url": "https://dashu-diecast.myshopify.com/products/preorder-mini-gt-nissan-lb-super-silhouette-s15-silvia-555-fausto-racing-2025-tdgp-with-trophy-rhd-blister-1-64",
-          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/362862_1.jpg?v=1797527566",
-          "createdAt": "2026-12-17T17:13:01+00:00"
+          "title": "Preorder – Tarmac Works Ferrari F40 GTE #59 Piero Nappi 1996 Le Mans 24 Hours 1:64",
+          "price": "£28.49",
+          "url": "https://dashu-diecast.myshopify.com/products/preorder-tarmac-works-ferrari-f40-gte-59-piero-nappi-1996-le-mans-24-hours-1-64",
+          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/362931_1.jpg?v=1797682366",
+          "createdAt": "2026-12-19T12:13:01+00:00"
         },
         {
-          "title": "Preorder – Mini GT Honda S2000 VeilSide Millennium Johnny Tran The Fast and the Furious LHD Blister 1:64",
-          "price": "£16.99",
-          "url": "https://dashu-diecast.myshopify.com/products/preorder-mini-gt-honda-s2000-veilside-millennium-johnny-tran-the-fast-and-the-furious-lhd-blister-1-64",
-          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/362904_1.jpg?v=1797527565",
-          "createdAt": "2026-12-17T17:13:01+00:00"
+          "title": "Preorder – INNO64 RWB 930 Cement Grey 1:64",
+          "price": "£25.49",
+          "url": "https://dashu-diecast.myshopify.com/products/preorder-inno64-rwb-930-cement-grey-1-64",
+          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/362941_1.jpg?v=1797682366",
+          "createdAt": "2026-12-19T12:13:01+00:00"
         },
         {
-          "title": "Preorder – Mini GT Lamborghini Temerario Viola Pasifae LHD 1:64",
-          "price": "£15.98",
-          "url": "https://dashu-diecast.myshopify.com/products/preorder-mini-gt-lamborghini-temerario-viola-pasifae-lhd-1-64",
-          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/361505_1.jpg?v=1797527565",
-          "createdAt": "2026-12-17T17:13:01+00:00"
+          "title": "Preorder – INNO64 LB-Silhouette Works GT 35GT-RR Silver and Blue 1:64",
+          "price": "£26.99",
+          "url": "https://dashu-diecast.myshopify.com/products/preorder-inno64-lb-silhouette-works-gt-35gt-rr-silver-and-blue-1-64",
+          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/362940_1.jpg?v=1797682365",
+          "createdAt": "2026-12-19T12:13:01+00:00"
         },
         {
-          "title": "Preorder – Mini GT Lamborghini Temerario Viola Pasifae LHD Blister 1:64",
-          "price": "£16.99",
-          "url": "https://dashu-diecast.myshopify.com/products/preorder-mini-gt-lamborghini-temerario-viola-pasifae-lhd-blister-1-64",
-          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/361507_1.jpg?v=1797527564",
-          "createdAt": "2026-12-17T17:13:01+00:00"
+          "title": "Preorder – INNO64 DarwinPro R35 Lifetime WBK Green 1:64",
+          "price": "£23.99",
+          "url": "https://dashu-diecast.myshopify.com/products/preorder-inno64-darwinpro-r35-lifetime-wbk-green-1-64",
+          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/362939_1.jpg?v=1797682365",
+          "createdAt": "2026-12-19T12:13:00+00:00"
         },
         {
-          "title": "Preorder – Mini GT LB-Silhouette WORKS GT Nissan 35GT-RR Ver.1 ADVAN RHD Blister 1:64",
-          "price": "£16.99",
-          "url": "https://dashu-diecast.myshopify.com/products/preorder-mini-gt-lb-silhouette-works-gt-nissan-35gt-rr-ver-1-advan-rhd-blister-1-64",
-          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/362526_1.jpg?v=1797527564",
-          "createdAt": "2026-12-17T17:13:00+00:00"
+          "title": "Preorder – INNO64 Pandem Rocket Bunny Pocket Bunny R34 Blue 1:64",
+          "price": "£23.99",
+          "url": "https://dashu-diecast.myshopify.com/products/preorder-inno64-pandem-rocket-bunny-pocket-bunny-r34-blue-1-64",
+          "image": "https://cdn.shopify.com/s/files/1/1036/2726/0245/files/362938_1.jpg?v=1797682364",
+          "createdAt": "2026-12-19T12:13:00+00:00"
         }
       ]
     }
