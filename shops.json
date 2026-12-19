@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-19T03:21:31.475Z",
+  "lastUpdated": "2026-12-19T11:18:08.544Z",
   "shops": [
     {
       "id": "modelmatic",
@@ -28,8 +28,8 @@
         0,
         4,
         0,
-        0,
-        39,
+        10,
+        29,
         0,
         0,
         0,
@@ -43,8 +43,8 @@
         0,
         0,
         0,
-        12,
-        5,
+        17,
+        0,
         0,
         0,
         14,
@@ -53,35 +53,35 @@
       "latestDrops": [
         {
           "title": "RWB993 \"Royal Ocean\"",
-          "price": "£42.00",
+          "price": "£29.00",
           "url": "https://modelmatic.uk/products/rwb993-royal-ocean",
           "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_f34976cb-1b67-497d-8a3c-a3b98cce8a65.jpg?v=1797534875",
           "createdAt": "2026-12-17T19:23:20+00:00"
         },
         {
           "title": "Mazda RX7 FD & Pandem C8 - Christmas Two Car Set",
-          "price": "£76.00",
+          "price": "£53.00",
           "url": "https://modelmatic.uk/products/mazda-rx7-fd-pandem-c8-christmas-two-car-set",
           "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_b514efef-1c33-4278-b4c6-825b60953dfd.jpg?v=1797534365",
           "createdAt": "2026-12-17T19:23:19+00:00"
         },
         {
           "title": "Pandem BMW E30 V1",
-          "price": "£38.00",
+          "price": "£27.00",
           "url": "https://modelmatic.uk/products/pandem-bmw-e30-v1",
           "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_c0ea84e4-6ebb-4bae-afbe-ebc721a9ed8a.jpg?v=1797533090",
           "createdAt": "2026-12-17T19:23:18+00:00"
         },
         {
           "title": "1976 Kenworth W900 with trailer \"Smokey and the Bandit\"",
-          "price": "£160.00",
+          "price": "£111.00",
           "url": "https://modelmatic.uk/products/1976-kenworth-w900-with-trailer-smokey-and-the-bandit",
           "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_e8fd5e57-f469-40a7-8db3-36a5ab5c0821.jpg?v=1797531425",
           "createdAt": "2026-12-17T19:23:17+00:00"
         },
         {
           "title": "1:64 Hino 700 LB-Walk Pink Transporter - Kayano Dist. Edition",
-          "price": "£339.00",
+          "price": "£235.00",
           "url": "https://modelmatic.uk/products/1-64-hino-700-lb-walk-pink-transporter-kayano-dist-edition",
           "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_08db5cda-d6fd-494b-8c35-7789eea8d9cd.jpg?v=1797530974",
           "createdAt": "2026-12-17T19:23:16+00:00"
@@ -102,7 +102,7 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 656,
+      "inStock": 655,
       "new7d": 0,
       "arrivals30dTotal": 28,
       "dailyArrivals": [
@@ -111,8 +111,8 @@
         0,
         0,
         0,
-        5,
-        8,
+        13,
+        0,
         0,
         0,
         0,
@@ -197,8 +197,8 @@
         0,
         0,
         0,
-        0,
         2,
+        0,
         0,
         21,
         0,
@@ -276,18 +276,18 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 839,
-      "new7d": 17,
-      "arrivals30dTotal": 72,
+      "inStock": 841,
+      "new7d": 16,
+      "arrivals30dTotal": 63,
       "dailyArrivals": [
-        15,
-        7,
-        0,
+        6,
+        6,
         0,
         0,
         1,
-        1,
+        0,
         3,
+        1,
         0,
         0,
         1,
@@ -299,19 +299,26 @@
         0,
         0,
         0,
-        0,
+        1,
+        4,
+        7,
         3,
-        9,
+        3,
         1,
-        2,
-        4,
         0,
         2,
-        1,
         4,
-        4
+        1,
+        5
       ],
       "latestDrops": [
+        {
+          "title": "Mini GT 1:64 Kaido House - SUBARU IMPREZA WRX STI GEOMETRIC V1 - KHMG335",
+          "price": "£23.95",
+          "url": "https://superfastdiecast.co.uk/products/mini-gt-1-64-kaido-house-subaru-impreza-wrx-sti-geometric-v1-khmg335",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/KHMG335_Subaru_WRX_STI_Geometric_V1_rev2__21961.jpg?v=1797674371",
+          "createdAt": "2026-12-19T09:59:54+00:00"
+        },
         {
           "title": "MCG 1:18 Scale Diecast Model Car - 1972 Mercedes S Class (W116) Beige - MCG18550",
           "price": "£54.95",
@@ -323,7 +330,7 @@
           "title": "Mini GT 1:64 Kaido House - KH-47 V1 - KHMG333",
           "price": "£23.95",
           "url": "https://superfastdiecast.co.uk/products/mini-gt-1-64-kaido-house-kh-47-v1-khmg333",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/images_ce4711fa-2726-439f-acb6-8653b9578352.jpg?v=1797606552",
+          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/unnamed_c4fd6cdb-1bdd-48a9-8117-e17ab18ff34d.jpg?v=1797674784",
           "createdAt": "2026-12-18T15:09:53+00:00"
         },
         {
@@ -339,13 +346,6 @@
           "url": "https://superfastdiecast.co.uk/products/mini-gt-1-64-kaido-house-volkswagen-t1-tamiya-x-kaido-house-sand-scorcher-khmg316",
           "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/KHMG316.jpg?v=1797605591",
           "createdAt": "2026-12-18T14:54:05+00:00"
-        },
-        {
-          "title": "NoRev 1:18 Scale Diecast, 1987 Peugeot 309 GTi, Vallelunga Red - 184880",
-          "price": "£72.95",
-          "url": "https://superfastdiecast.co.uk/products/norev-1-18-scale-diecast-1987-peugeot-309-gti-vallelunga-red-184880",
-          "image": "https://cdn.shopify.com/s/files/1/0765/6033/5159/files/s-l1600_a7743bdf-3e5c-4e84-afce-84b86f4e39a2.webp?v=1797543260",
-          "createdAt": "2026-12-17T21:35:48+00:00"
         }
       ]
     },
@@ -363,7 +363,7 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 289,
+      "inStock": 288,
       "new7d": 0,
       "arrivals30dTotal": 1,
       "dailyArrivals": [
@@ -458,9 +458,8 @@
         0,
         0,
         0,
-        0,
-        198,
-        0,
+        116,
+        82,
         0,
         0,
         0,
@@ -468,55 +467,56 @@
         0,
         0,
         1,
+        0,
         47,
         0,
         0,
         0,
-        0,
         34,
-        12,
+        11,
+        1,
         1,
         3,
         0,
-        0,
         1,
+        0,
+        3,
         3,
         1,
-        2,
-        102
+        101
       ],
       "latestDrops": [
         {
           "title": "DeAgostini 1/43 Scale F220CMC029 - Fast and Furious Volkswagen Jetta A3 - White",
-          "price": "£109.00",
+          "price": "£76.00",
           "url": "https://www.rmtoys.co.uk/products/deagostini-143-scale-f220cmc029-fast-and-furious-volkswagen-jetta-a3-white",
           "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/54ixous4zug.jpg?v=1760698389",
           "createdAt": "2026-12-18T19:09:47+00:00"
         },
         {
           "title": "CORGI 1/43 SCALE D983 - MORRIS J VAN - ROYAL MAIL",
-          "price": "£29.00",
+          "price": "£20.00",
           "url": "https://www.rmtoys.co.uk/products/car-43-diecast-corgi-corgi-9",
           "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/mlesmnqgcwd_655e9e34-60dc-410e-a661-4e8172d7215d.jpg?v=1663209831",
           "createdAt": "2026-12-18T16:43:12+00:00"
         },
         {
           "title": "Dinky 1/43 Scale DY033/A  -  1962 Mercedes Benz 300SL Roadster Blue",
-          "price": "£38.00",
+          "price": "£27.00",
           "url": "https://www.rmtoys.co.uk/products/dinky-1-43-scale-dy033-a-1962-mercedes-benz-300sl-roadster-blue",
           "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/xtmxrrebqws_ded78938-494f-4d49-9084-7b69857a5ad9.jpg?v=1663181856",
           "createdAt": "2026-12-18T16:30:53+00:00"
         },
         {
           "title": "Whitebox 1/24 Scale WB124183 - Austin Mini Cooper S - Lt Blue/White",
-          "price": "£81.00",
+          "price": "£56.00",
           "url": "https://www.rmtoys.co.uk/products/whitebox-1-24-scale-wb124183-austin-mini-cooper-s-lt-blue-white",
           "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/dmsqdugoyxs.jpg?v=1738003165",
           "createdAt": "2026-12-18T13:49:37+00:00"
         },
         {
           "title": "Cararama 1/43 Model Car Scale 453260 - Land Rover Defender - Masal Red",
-          "price": "£32.00",
+          "price": "£23.00",
           "url": "https://www.rmtoys.co.uk/products/cararama-1-43-model-car-scale-453260-land-rover-defender-masal-red",
           "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/reqly23b2nj.jpg?v=1663287047",
           "createdAt": "2026-12-18T13:37:37+00:00"
@@ -636,8 +636,8 @@
         2,
         0,
         1,
-        0,
-        3,
+        1,
+        2,
         0,
         0,
         0,
@@ -646,8 +646,8 @@
         1,
         2,
         2,
-        4,
-        3,
+        7,
+        0,
         1,
         0,
         2,
@@ -711,7 +711,7 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 790,
+      "inStock": 799,
       "new7d": 41,
       "arrivals30dTotal": 209,
       "dailyArrivals": [
@@ -734,8 +734,8 @@
         0,
         0,
         13,
-        20,
-        5,
+        21,
+        4,
         0,
         0,
         5,
@@ -776,11 +776,11 @@
           "createdAt": "2026-12-17T17:02:12+00:00"
         },
         {
-          "title": "Hot Wheels 2027 D 1/64 Honda  E 2020 Red",
-          "price": "£2.95",
-          "url": "https://xscalemodelstore.co.uk/products/hot-wheels-2027-d-1-64-honda-e-2020-red",
-          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4857.jpg?v=1797519445",
-          "createdAt": "2026-12-17T14:57:17+00:00"
+          "title": "Hot Wheels 2027 D 1/64 Radford Type 62-2 Roadster",
+          "price": "£3.95",
+          "url": "https://xscalemodelstore.co.uk/products/hot-wheels-2027-d-1-64-radford-type-62-2-roadster",
+          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4847.jpg?v=1797519583",
+          "createdAt": "2026-12-17T14:59:17+00:00"
         }
       ]
     },
@@ -800,9 +800,8 @@
       "tracked": 470,
       "inStock": 461,
       "new7d": 28,
-      "arrivals30dTotal": 48,
+      "arrivals30dTotal": 44,
       "dailyArrivals": [
-        4,
         0,
         0,
         0,
@@ -818,6 +817,7 @@
         0,
         0,
         16,
+        0,
         0,
         0,
         0,
