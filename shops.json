@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21T03:23:57.479Z",
+  "lastUpdated": "2026-12-21T13:55:11.447Z",
   "shops": [
     {
       "id": "modelmatic",
@@ -15,8 +15,8 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 809,
-      "new7d": 19,
+      "inStock": 807,
+      "new7d": 14,
       "arrivals30dTotal": 92,
       "dailyArrivals": [
         0,
@@ -26,8 +26,8 @@
         0,
         4,
         0,
-        0,
-        39,
+        10,
+        29,
         0,
         0,
         0,
@@ -41,8 +41,8 @@
         0,
         0,
         0,
-        12,
-        5,
+        17,
+        0,
         0,
         0,
         14,
@@ -102,15 +102,15 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 643,
-      "new7d": 5,
-      "arrivals30dTotal": 31,
+      "inStock": 647,
+      "new7d": 6,
+      "arrivals30dTotal": 33,
       "dailyArrivals": [
         0,
         0,
         0,
-        5,
-        8,
+        13,
+        0,
         0,
         0,
         0,
@@ -123,7 +123,7 @@
         0,
         0,
         1,
-        11,
+        12,
         0,
         0,
         0,
@@ -132,24 +132,24 @@
         0,
         0,
         0,
+        6,
         0,
-        5,
         0,
         0
       ],
       "latestDrops": [
         {
-          "title": "MiniGT James Bond 007: Spectre Land Rover Defender 110 Crew Cab 1:64 ENG 934",
-          "price": "£18.49",
-          "url": "https://www.jadlamracingmodels.com/products/minigt-james-bond-007-spectre-land-rover-defender-110-crew-cab-1-64-eng-934",
-          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/mgt00934-007e_1.jpg?v=1797586263",
-          "createdAt": "2026-12-18T09:31:11+00:00"
-        },
-        {
           "title": "MiniGT x Tamiya Sand Scorcher Volkswagen T1 Kaido House 1:64 Diecast Car 316",
           "price": "£23.99",
           "url": "https://www.jadlamracingmodels.com/products/minigt-x-tamiya-sand-scorcher-volkswagen-t1-kaido-house-1-64-diecast-car-316",
           "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/mgtkhmg316_1.jpg?v=1797586263",
+          "createdAt": "2026-12-18T09:31:11+00:00"
+        },
+        {
+          "title": "MiniGT James Bond 007: Spectre Land Rover Defender 110 Crew Cab 1:64 ENG 934",
+          "price": "£18.49",
+          "url": "https://www.jadlamracingmodels.com/products/minigt-james-bond-007-spectre-land-rover-defender-110-crew-cab-1-64-eng-934",
+          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/mgt00934-007e_1.jpg?v=1797586263",
           "createdAt": "2026-12-18T09:31:11+00:00"
         },
         {
@@ -160,17 +160,17 @@
           "createdAt": "2026-12-18T09:31:11+00:00"
         },
         {
+          "title": "MiniGT Subaru WRX STI Geometric V1 Kaido House 1:64 Diecast Car",
+          "price": "£23.99",
+          "url": "https://www.jadlamracingmodels.com/products/minigt-subaru-wrx-sti-geometric-v1-kaido-house-1-64-diecast-car",
+          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/mgtkhmg335_1.jpg?v=1797586268",
+          "createdAt": "2026-12-18T09:31:11+00:00"
+        },
+        {
           "title": "MiniGT x Fast & Furious: Dom's Charger & Johnny's Honda 2000 1:64 Bundle",
           "price": "£32.99",
           "url": "https://www.jadlamracingmodels.com/products/minigt-x-fast-furious-doms-charger-johnnys-honda-2000-1-64-bundle",
           "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/mgt-ff-3_1.jpg?v=1797586256",
-          "createdAt": "2026-12-18T09:31:10+00:00"
-        },
-        {
-          "title": "MiniGT James Bond 007: No Time to Die Aston Martin DB5 1:64 Diecast ENG 931",
-          "price": "£17.49",
-          "url": "https://www.jadlamracingmodels.com/products/minigt-james-bond-007-no-time-to-die-aston-martin-db5-1-64-diecast-eng-931",
-          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/mgt00931-007e_1.jpg?v=1797586256",
           "createdAt": "2026-12-18T09:31:10+00:00"
         }
       ]
@@ -189,16 +189,16 @@
       ],
       "status": "live",
       "tracked": 607,
-      "inStock": 313,
+      "inStock": 311,
       "new7d": 14,
       "arrivals30dTotal": 44,
       "dailyArrivals": [
         0,
         0,
-        0,
         2,
         0,
-        21,
+        15,
+        6,
         0,
         0,
         0,
@@ -282,33 +282,33 @@
       "dailyArrivals": [
         0,
         0,
-        0,
         1,
         1,
         3,
         0,
         0,
+        0,
         1,
         0,
-        4,
-        1,
-        1,
-        8,
+        5,
         0,
+        2,
+        7,
         0,
         0,
         0,
         3,
-        9,
-        1,
-        2,
         4,
+        5,
+        3,
+        3,
+        1,
         0,
-        2,
+        3,
+        3,
         1,
-        4,
-        4,
-        1,
+        5,
+        0,
         0
       ],
       "latestDrops": [
@@ -363,7 +363,7 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 282,
+      "inStock": 278,
       "new7d": 0,
       "arrivals30dTotal": 0,
       "dailyArrivals": [
@@ -451,14 +451,13 @@
       "status": "live",
       "tracked": 1000,
       "inStock": 994,
-      "new7d": 111,
-      "arrivals30dTotal": 405,
+      "new7d": 122,
+      "arrivals30dTotal": 414,
       "dailyArrivals": [
         0,
         0,
-        0,
-        199,
-        0,
+        145,
+        51,
         0,
         0,
         0,
@@ -466,60 +465,61 @@
         0,
         0,
         1,
-        46,
         0,
+        46,
         0,
         0,
         0,
         32,
         12,
-        1,
-        3,
+        0,
+        4,
         0,
         0,
         1,
         3,
-        1,
-        2,
-        103,
         0,
-        1
+        3,
+        98,
+        3,
+        0,
+        15
       ],
       "latestDrops": [
         {
-          "title": "Auto World 1/18 Scale AMM1038/06 - 1967 Ford Mustang GT 2+2 - Pale Yellow",
+          "title": "Greenlight 1/64 Scale 29773 - Ford Crown Victoria NYC Taxi - Yellow",
+          "price": "£23.00",
+          "url": "https://www.rmtoys.co.uk/products/greenlight-1-64-scale-29773-ford-crown-victoria-nyc-taxi-yellow",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/s32tjpnieth.jpg?v=1663248423",
+          "createdAt": "2026-12-21T12:23:56+00:00"
+        },
+        {
+          "title": "Burago 1/24 Scale 18-28026 - F1 Red Bull RB18 - #1 Max Verstappen",
+          "price": "£57.00",
+          "url": "https://www.rmtoys.co.uk/products/burago-1-24-scale-18-28026-f1-red-bull-rb18-1-max-verstappen",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/ylbzxqrjmr5.jpg?v=1702379566",
+          "createdAt": "2026-12-21T10:35:06+00:00"
+        },
+        {
+          "title": "Solido 1/18 Scale Diecast S1804301 - 1999 Nissan Skyline R34 GTR Bayisde Blue",
+          "price": "£113.00",
+          "url": "https://www.rmtoys.co.uk/products/solido-118-scale-diecast-s1804301-1999-nissan-skyline-r34-gtr-bayisde-blue",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/pp3mkjy1cc1.jpg?v=1756912665",
+          "createdAt": "2026-12-21T10:24:55+00:00"
+        },
+        {
+          "title": "KK Scale 1/18 Scale Diecast KKDC180694 - Ferrari F40 - Red",
           "price": "£126.00",
-          "url": "https://www.rmtoys.co.uk/products/car-ford-18-diecast-autoworld-autoworld-amm1038-06",
-          "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/34oczl5mvlb_3a65db38-77c1-4f2c-8d8b-7f7da25dcd5a.jpg?v=1686889591",
-          "createdAt": "2026-12-20T22:32:47+00:00"
+          "url": "https://www.rmtoys.co.uk/products/kk-scale-1-18-scale-diecast-kkdc180694-ferrari-f40-red",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/rtjdo2pmsja.jpg?v=1701376607",
+          "createdAt": "2026-12-21T10:13:57+00:00"
         },
         {
-          "title": "DeAgostini 1/43 Scale F220CMC029 - Fast and Furious Volkswagen Jetta A3 - White",
-          "price": "£76.00",
-          "url": "https://www.rmtoys.co.uk/products/deagostini-143-scale-f220cmc029-fast-and-furious-volkswagen-jetta-a3-white",
-          "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/54ixous4zug.jpg?v=1760698389",
-          "createdAt": "2026-12-18T19:09:47+00:00"
-        },
-        {
-          "title": "CORGI 1/43 SCALE D983 - MORRIS J VAN - ROYAL MAIL",
-          "price": "£20.00",
-          "url": "https://www.rmtoys.co.uk/products/car-43-diecast-corgi-corgi-9",
-          "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/mlesmnqgcwd_655e9e34-60dc-410e-a661-4e8172d7215d.jpg?v=1663209831",
-          "createdAt": "2026-12-18T16:43:12+00:00"
-        },
-        {
-          "title": "Dinky 1/43 Scale DY033/A  -  1962 Mercedes Benz 300SL Roadster Blue",
-          "price": "£27.00",
-          "url": "https://www.rmtoys.co.uk/products/dinky-1-43-scale-dy033-a-1962-mercedes-benz-300sl-roadster-blue",
-          "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/xtmxrrebqws_ded78938-494f-4d49-9084-7b69857a5ad9.jpg?v=1663181856",
-          "createdAt": "2026-12-18T16:30:53+00:00"
-        },
-        {
-          "title": "Maisto 1/24 Scale 31926-RD - Volkswagen Beetle - Red",
-          "price": "£34.00",
-          "url": "https://www.rmtoys.co.uk/products/maisto-124-scale-31926-rd-volkswagen-beetle-red",
-          "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/20260806103542.jpg?v=1786010317",
-          "createdAt": "2026-12-18T14:01:13+00:00"
+          "title": "CMR 1/18 Scale CMR192 - Jaguar D-Type 24h Le Mans 1955 #6 Winner Hawthorn/Bueb",
+          "price": "£101.00",
+          "url": "https://www.rmtoys.co.uk/products/cmr-1-18-scale-cmr192-jaguar-d-type-24h-le-mans-1955-6-winner-hawthorn-bueb",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/qy3hevwy25w.jpg?v=1701436897",
+          "createdAt": "2026-12-21T10:02:57+00:00"
         }
       ]
     },
@@ -536,10 +536,10 @@
         "Kaido House"
       ],
       "status": "live",
-      "tracked": 784,
-      "inStock": 326,
-      "new7d": 4,
-      "arrivals30dTotal": 16,
+      "tracked": 787,
+      "inStock": 329,
+      "new7d": 7,
+      "arrivals30dTotal": 19,
       "dailyArrivals": [
         0,
         0,
@@ -554,8 +554,8 @@
         0,
         0,
         0,
-        0,
         3,
+        0,
         3,
         0,
         0,
@@ -567,12 +567,33 @@
         0,
         0,
         0,
+        2,
+        2,
         0,
-        4,
-        0,
-        0
+        3
       ],
       "latestDrops": [
+        {
+          "title": "Mini GT Volkswagen ID Buzz Porsche Renndienst (1340) (1:64 Scale)",
+          "price": "£14.99",
+          "url": "https://agrmodels.uk/products/mini-gt-volkswagen-id-buzz-porsche-renndienst-1340-1-64-scale",
+          "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-1340.jpg?v=1797843045",
+          "createdAt": "2026-12-21T08:57:29+00:00"
+        },
+        {
+          "title": "Mini GT Nissan Skyline 2000GT-R (KPGC10) Kaido Works V3 (287) (1:64)",
+          "price": "£21.99",
+          "url": "https://agrmodels.uk/products/mini-gt-nissan-skyline-2000gt-r-kpgc10-kaido-works-v3-287-1-64",
+          "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-kaido-287.jpg?v=1797841317",
+          "createdAt": "2026-12-21T08:26:22+00:00"
+        },
+        {
+          "title": "Mini GT Honda Civic EF Kaido Sports V1 Orange (265) (1:64 Scale)",
+          "price": "£21.99",
+          "url": "https://agrmodels.uk/products/mini-gt-honda-civic-ef-kaido-sports-v1-orange-265-1-64-scale",
+          "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-kaido-265.jpg?v=1797839721",
+          "createdAt": "2026-12-21T07:59:16+00:00"
+        },
         {
           "title": "Mini GT Porsche 911 GT3 RS Weissach RingTaxi (1178) (1:64 Scale)",
           "price": "£15.99",
@@ -586,27 +607,6 @@
           "url": "https://agrmodels.uk/products/mini-gt-land-rover-defender-110-1998-camel-trophy-ct-10-usa-1309",
           "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-1309.jpg?v=1797602102",
           "createdAt": "2026-12-18T14:06:10+00:00"
-        },
-        {
-          "title": "Mini GT Toyota Vellfire 40 KUHL Gold Metallic (1335) (1:64 Scale)",
-          "price": "£14.99",
-          "url": "https://agrmodels.uk/products/mini-gt-toyota-vellfire-40-kuhl-gold-metallic-1335-1-64-scale",
-          "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-1335.jpg?v=1797601106",
-          "createdAt": "2026-12-18T13:42:57+00:00"
-        },
-        {
-          "title": "Mini GT Paddock Service Kaido House BBS Tent V2 (1:64 Scale)",
-          "price": "£10.99",
-          "url": "https://agrmodels.uk/products/mini-gt-paddock-service-kaido-house-bbs-tent-v2-1-64-scale",
-          "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-kaido-307.jpg?v=1797599280",
-          "createdAt": "2026-12-18T13:27:26+00:00"
-        },
-        {
-          "title": "Mini GT Hyundai Ioniq 5 N Performance Blue Matt (1345) (1:64 Scale)",
-          "price": "£14.99",
-          "url": "https://agrmodels.uk/products/mini-gt-hyundai-ioniq-5-n-performance-blue-matt-1345-1-64-scale",
-          "image": "https://cdn.shopify.com/s/files/1/0832/9107/8993/files/minigt-1345.jpg?v=1797115276",
-          "createdAt": "2026-12-12T22:44:17+00:00"
         }
       ]
     },
@@ -634,8 +634,8 @@
         2,
         0,
         1,
-        0,
-        3,
+        1,
+        2,
         0,
         0,
         0,
@@ -644,8 +644,8 @@
         1,
         2,
         2,
-        5,
-        2,
+        7,
+        0,
         1,
         0,
         2,
@@ -711,7 +711,7 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 789,
+      "inStock": 783,
       "new7d": 36,
       "arrivals30dTotal": 209,
       "dailyArrivals": [
@@ -730,13 +730,13 @@
         54,
         7,
         0,
+        9,
+        14,
+        11,
+        4,
         0,
-        13,
-        20,
         5,
         0,
-        0,
-        5,
         0,
         0,
         0,
@@ -799,7 +799,7 @@
       "status": "live",
       "tracked": 478,
       "inStock": 469,
-      "new7d": 36,
+      "new7d": 20,
       "arrivals30dTotal": 52,
       "dailyArrivals": [
         0,
@@ -814,7 +814,6 @@
         0,
         0,
         0,
-        0,
         16,
         0,
         0,
@@ -826,11 +825,12 @@
         0,
         0,
         16,
+        0,
         0,
         0,
         12,
-        0,
         8,
+        0,
         0
       ],
       "latestDrops": [
