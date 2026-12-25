@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-25T04:00:48.124Z",
+  "lastUpdated": "2026-12-25T12:53:48.932Z",
   "shops": [
     {
       "id": "modelmatic",
@@ -22,8 +22,8 @@
         0,
         4,
         0,
-        0,
-        39,
+        10,
+        29,
         0,
         0,
         0,
@@ -37,8 +37,8 @@
         0,
         0,
         0,
-        12,
-        5,
+        17,
+        0,
         0,
         0,
         14,
@@ -53,14 +53,14 @@
       "latestDrops": [
         {
           "title": "Hot Wheels Mainline Case - 2026 M (5785-97KMYJ)",
-          "price": "£203.00",
+          "price": "£202.00",
           "url": "https://modelmatic.uk/products/hot-wheels-mainline-case-2026-m-5785-97kmyj",
           "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/IMG_3356_06c0d508-272e-4618-a4ce-a729dc916d8a.jpg?v=1798041692",
           "createdAt": "2026-12-23T16:01:50+00:00"
         },
         {
           "title": "Hot Wheels Mainline Case - 2026 M (5785-97KMXK)",
-          "price": "£203.00",
+          "price": "£202.00",
           "url": "https://modelmatic.uk/products/hot-wheels-mainline-case-2026-m-5785-97kmxk",
           "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/IMG_3357_0fb93c7a-0e84-4bf2-a1da-9f895a89e028.jpg?v=1798041649",
           "createdAt": "2026-12-23T16:01:49+00:00"
@@ -74,14 +74,14 @@
         },
         {
           "title": "Mazda RX7 FD & Pandem C8 - Christmas Two Car Set",
-          "price": "£53.00",
+          "price": "£52.00",
           "url": "https://modelmatic.uk/products/mazda-rx7-fd-pandem-c8-christmas-two-car-set",
           "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_b514efef-1c33-4278-b4c6-825b60953dfd.jpg?v=1797534365",
           "createdAt": "2026-12-17T19:23:19+00:00"
         },
         {
           "title": "Pandem BMW E30 V1",
-          "price": "£27.00",
+          "price": "£26.00",
           "url": "https://modelmatic.uk/products/pandem-bmw-e30-v1",
           "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/1_c0ea84e4-6ebb-4bae-afbe-ebc721a9ed8a.jpg?v=1797533090",
           "createdAt": "2026-12-17T19:23:18+00:00"
@@ -102,11 +102,11 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 618,
-      "new7d": 6,
-      "arrivals30dTotal": 28,
+      "inStock": 617,
+      "new7d": 0,
+      "arrivals30dTotal": 21,
       "dailyArrivals": [
-        8,
+        0,
         0,
         0,
         0,
@@ -128,8 +128,8 @@
         0,
         0,
         0,
+        7,
         0,
-        6,
         0,
         0,
         0,
@@ -167,11 +167,11 @@
           "createdAt": "2026-12-18T09:31:11+00:00"
         },
         {
-          "title": "MiniGT x Fast & Furious: Dom's Charger & Johnny's Honda 2000 1:64 Bundle",
-          "price": "£32.99",
-          "url": "https://www.jadlamracingmodels.com/products/minigt-x-fast-furious-doms-charger-johnnys-honda-2000-1-64-bundle",
-          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/mgt-ff-3_1.jpg?v=1797586256",
-          "createdAt": "2026-12-18T09:31:10+00:00"
+          "title": "MiniGT KH-47 V1 Kaido House 1:64 Diecast Car",
+          "price": "£23.99",
+          "url": "https://www.jadlamracingmodels.com/products/minigt-kh-47-v1-kaido-house-1-64-diecast-car",
+          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/mgtkhmg333_1.jpg?v=1797586263",
+          "createdAt": "2026-12-18T09:31:11+00:00"
         }
       ]
     },
@@ -193,8 +193,8 @@
       "new7d": 14,
       "arrivals30dTotal": 42,
       "dailyArrivals": [
-        0,
-        21,
+        2,
+        19,
         0,
         0,
         0,
@@ -278,33 +278,33 @@
       "tracked": 1000,
       "inStock": 843,
       "new7d": 16,
-      "arrivals30dTotal": 61,
+      "arrivals30dTotal": 60,
       "dailyArrivals": [
-        1,
         3,
         0,
         0,
+        0,
         1,
         0,
-        4,
-        1,
+        5,
+        0,
         1,
         8,
         0,
         0,
         0,
-        0,
         3,
-        9,
-        1,
-        2,
         4,
+        5,
+        3,
+        3,
+        1,
         0,
         2,
-        1,
-        4,
         4,
         1,
+        5,
+        0,
         0,
         8,
         3,
@@ -451,7 +451,7 @@
       "status": "live",
       "tracked": 1000,
       "inStock": 990,
-      "new7d": 153,
+      "new7d": 63,
       "arrivals30dTotal": 246,
       "dailyArrivals": [
         0,
@@ -460,35 +460,35 @@
         0,
         0,
         0,
-        0,
         1,
-        43,
         0,
+        43,
         0,
         0,
         0,
         30,
         10,
-        1,
-        3,
+        0,
+        4,
         0,
         0,
         1,
         2,
         0,
         2,
-        95,
+        90,
+        5,
         0,
-        0,
+        14,
         19,
-        18,
-        16,
-        5
+        15,
+        10,
+        0
       ],
       "latestDrops": [
         {
           "title": "Greenlight 1/64 Scale 44955-F - 1976 Ford Gran Torino - Starsky and Hutch",
-          "price": "£27.00",
+          "price": "£26.00",
           "url": "https://www.rmtoys.co.uk/products/greenlight-164-scale-44955-f-1976-ford-gran-torino-starsky-and-hutch",
           "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/hczbqgh4eii.jpg?v=1776253802",
           "createdAt": "2026-12-24T09:08:17+00:00"
@@ -509,7 +509,7 @@
         },
         {
           "title": "Fabbri 1/43 Scale Diecast - AMC Hornet - 007 The Man With The Golden Gun",
-          "price": "£27.00",
+          "price": "£26.00",
           "url": "https://www.rmtoys.co.uk/products/fabbri-1-43-scale-diecast-amc-hornet-the-man-with-the-golden-gun",
           "image": "https://cdn.shopify.com/s/files/1/1524/5012/products/f2e4henjqj4.jpg?v=1698751651",
           "createdAt": "2026-12-24T08:17:43+00:00"
@@ -550,8 +550,8 @@
         0,
         0,
         0,
-        0,
         3,
+        0,
         3,
         0,
         0,
@@ -566,8 +566,8 @@
         0,
         4,
         0,
-        0,
         3,
+        0,
         0,
         0,
         0
@@ -623,15 +623,15 @@
         "Matchbox"
       ],
       "status": "live",
-      "tracked": 260,
-      "inStock": 221,
-      "new7d": 2,
-      "arrivals30dTotal": 40,
+      "tracked": 262,
+      "inStock": 223,
+      "new7d": 4,
+      "arrivals30dTotal": 42,
       "dailyArrivals": [
         0,
         1,
-        0,
-        3,
+        1,
+        2,
         0,
         0,
         0,
@@ -657,9 +657,23 @@
         0,
         0,
         0,
-        0
+        2
       ],
       "latestDrops": [
+        {
+          "title": "Hot Wheels - TMNT Party Wagon - Screen Time - 235/250 - 2026 - Long Card",
+          "price": "£3.99",
+          "url": "https://64collectorshub.co.uk/products/hot-wheels-tmnt-party-wagon-screen-time-235-250-2026-long-card",
+          "image": "https://cdn.shopify.com/s/files/1/0956/6421/0247/files/IMG_5805.jpg?v=1798172032",
+          "createdAt": "2026-12-25T04:16:55+00:00"
+        },
+        {
+          "title": "Hot Wheels Premium - Nissan 240SX S14 & Silvia S15 - Car Culture 2-Pack",
+          "price": "£14.99",
+          "url": "https://64collectorshub.co.uk/products/hot-wheels-premium-nissan-240sx-s14-silvia-s15-car-culture-2-pack",
+          "image": "https://cdn.shopify.com/s/files/1/0956/6421/0247/files/IMG_5793.jpg?v=1798171684",
+          "createdAt": "2026-12-25T04:12:41+00:00"
+        },
         {
           "title": "Fast & Furious 25th Anniversary 1x NOS Blind Capsule With Mystery Figure and Car",
           "price": "£19.99",
@@ -680,20 +694,6 @@
           "url": "https://64collectorshub.co.uk/products/roller-toaster",
           "image": "https://cdn.shopify.com/s/files/1/0956/6421/0247/files/IMG_5169.jpg?v=1797346514",
           "createdAt": "2026-12-15T19:09:22+00:00"
-        },
-        {
-          "title": "Hot Wheels - Barbie Dream Camper - Pink - Mattel 1/5 - 2026",
-          "price": "£5.99",
-          "url": "https://64collectorshub.co.uk/products/barbie-dream-camper",
-          "image": "https://cdn.shopify.com/s/files/1/0956/6421/0247/files/IMG_5174.jpg?v=1797346551",
-          "createdAt": "2026-12-15T19:07:52+00:00"
-        },
-        {
-          "title": "Hot Wheels - Batmobile - Grey - Batman 1/5 - 2026",
-          "price": "£4.99",
-          "url": "https://64collectorshub.co.uk/products/batmobile",
-          "image": "https://cdn.shopify.com/s/files/1/0956/6421/0247/files/IMG_5179.jpg?v=1797349395",
-          "createdAt": "2026-12-15T19:06:43+00:00"
         }
       ]
     },
@@ -711,9 +711,9 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 756,
-      "new7d": 6,
-      "arrivals30dTotal": 201,
+      "inStock": 752,
+      "new7d": 7,
+      "arrivals30dTotal": 202,
       "dailyArrivals": [
         0,
         0,
@@ -728,11 +728,11 @@
         0,
         0,
         13,
-        20,
+        21,
+        4,
+        0,
         5,
         0,
-        0,
-        5,
         0,
         0,
         0,
@@ -744,9 +744,16 @@
         0,
         0,
         0,
-        6
+        7
       ],
       "latestDrops": [
+        {
+          "title": "(PRE-ORDER) Premium Hot Wheels 1/64 Car Culture Modern Classics Full Set of 5",
+          "price": "£59.95",
+          "url": "https://xscalemodelstore.co.uk/products/pre-order-premium-hot-wheels-1-64-car-culture-modern-classics-full-set-of-5",
+          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/UntitledDesign.png?v=1798191246",
+          "createdAt": "2026-12-25T09:32:38+00:00"
+        },
         {
           "title": "(PRE-ORDER) Mini GT 1/64 #1464 Nissan LB Super Silhouette S15 Red Retro Liberty Walk",
           "price": "£15.95",
@@ -774,13 +781,6 @@
           "url": "https://xscalemodelstore.co.uk/products/mini-gt-1-64-1365-porsche-911-carrera-rs-gulf-blue",
           "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4896.jpg?v=1798132288",
           "createdAt": "2026-12-24T17:11:17+00:00"
-        },
-        {
-          "title": "Mini GT 1/64 #1243 Ford XB Falcon Gt #33 Bathurst Blue",
-          "price": "£17.95",
-          "url": "https://xscalemodelstore.co.uk/products/mini-gt-1-64-1243-ford-xb-falcon-gt-33-bathurst-blue",
-          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4894.jpg?v=1798132229",
-          "createdAt": "2026-12-24T17:10:20+00:00"
         }
       ]
     },
@@ -810,7 +810,6 @@
         0,
         0,
         0,
-        0,
         16,
         0,
         0,
@@ -821,12 +820,13 @@
         0,
         0,
         0,
-        16,
+        2,
+        14,
         0,
         0,
         12,
-        0,
         8,
+        0,
         0,
         0,
         0,
