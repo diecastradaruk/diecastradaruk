@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31T04:34:20.425Z",
+  "lastUpdated": "2026-12-31T13:44:02.069Z",
   "shops": [
     {
       "id": "modelmatic",
@@ -15,9 +15,9 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 800,
-      "new7d": 18,
-      "arrivals30dTotal": 69,
+      "inStock": 801,
+      "new7d": 24,
+      "arrivals30dTotal": 75,
       "dailyArrivals": [
         0,
         0,
@@ -31,8 +31,8 @@
         0,
         0,
         0,
-        12,
-        5,
+        17,
+        0,
         0,
         0,
         14,
@@ -44,47 +44,47 @@
         2,
         0,
         0,
-        0,
         2,
         0,
         0,
-        16
+        16,
+        6
       ],
       "latestDrops": [
         {
-          "title": "[Pre-Order] Hot Wheels Mainline Case - 2027 C",
-          "price": "£201.00",
-          "url": "https://modelmatic.uk/products/pre-order-hot-wheels-mainline-case-2027-c",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/IMG_3354_b84ecc6d-0f88-4540-88c8-8502e9c1fb0a.jpg?v=1798634233",
-          "createdAt": "2026-12-30T12:38:55+00:00"
+          "title": "[Pre-Order] #916 - Aston Martin V8 Vantage – Weapons Off / James Bond \"The Living Daylights\"",
+          "price": "£23.00",
+          "url": "https://modelmatic.uk/products/916-aston-martin-v8-vantage-weapons-off-james-bond-the-living-daylights",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/6673572df1970ac112aa62ac89a496d720260420163419036.jpg?v=1798724243",
+          "createdAt": "2026-12-31T13:41:44+00:00"
         },
         {
-          "title": "[Pre-Order] Hot Wheels Mainline Case - 2027 B",
-          "price": "£201.00",
-          "url": "https://modelmatic.uk/products/pre-order-hot-wheels-mainline-case-2027-b",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/IMG_3354_b84ecc6d-0f88-4540-88c8-8502e9c1fb0a.jpg?v=1798634233",
-          "createdAt": "2026-12-30T12:38:55+00:00"
+          "title": "[Pre-Order] #307 - Kaido House BBS Tent V2",
+          "price": "£16.00",
+          "url": "https://modelmatic.uk/products/307-kaido-house-bbs-tent-v2",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/KHMG307.jpg?v=1798723964",
+          "createdAt": "2026-12-31T13:41:43+00:00"
         },
         {
-          "title": "Hot Wheels J-Imports (2026) #04 — Datsun 620 (Black)",
-          "price": "£10.00",
-          "url": "https://modelmatic.uk/products/hot-wheels-j-imports-2026-04-datsun-620-black",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/4_d37318af-181a-4f51-9e22-1ba7273f8db5.jpg?v=1798546671",
-          "createdAt": "2026-12-30T12:29:07+00:00"
+          "title": "[Pre-Order] #304 - Chevrolet Camaro KAIDO WORKS TA V1",
+          "price": "£29.00",
+          "url": "https://modelmatic.uk/products/304-chevrolet-camaro-kaido-works-ta-v1",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/KHMG304.jpg?v=1798723794",
+          "createdAt": "2026-12-31T13:41:42+00:00"
         },
         {
-          "title": "Hot Wheels J-Imports (2026) #03 — Mazda MX-5 Miata (Red/Orange)",
-          "price": "£10.00",
-          "url": "https://modelmatic.uk/products/hot-wheels-j-imports-2026-03-mazda-mx-5-miata-red-orange",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/3_b0fde72e-d2e4-425e-924d-d0374aecd0bf.jpg?v=1798546671",
-          "createdAt": "2026-12-30T12:29:06+00:00"
+          "title": "[Pre-Order] #277 - Nissan Skyline GT-R (R32) KHTC V1",
+          "price": "£29.00",
+          "url": "https://modelmatic.uk/products/277-nissan-skyline-gt-r-r32-khtc-v1",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/KHMG277.jpg?v=1798723488",
+          "createdAt": "2026-12-31T13:41:42+00:00"
         },
         {
-          "title": "Hot Wheels J-Imports (2026) #02 — '82 Toyota Supra (White)",
-          "price": "£10.00",
-          "url": "https://modelmatic.uk/products/hot-wheels-j-imports-2026-02-82-toyota-supra-white",
-          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/2_f4d41640-7042-4f67-b9b8-ff7d17dc9ccb.jpg?v=1798546671",
-          "createdAt": "2026-12-30T12:29:06+00:00"
+          "title": "[Pre-Order] #255 - Honda NSX Kaido Racing V1",
+          "price": "£29.00",
+          "url": "https://modelmatic.uk/products/255-honda-nsx-kaido-racing-v1",
+          "image": "https://cdn.shopify.com/s/files/1/0685/9363/files/KHMG255.jpg?v=1798635196",
+          "createdAt": "2026-12-31T13:41:41+00:00"
         }
       ]
     },
@@ -102,7 +102,7 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 546,
+      "inStock": 544,
       "new7d": 0,
       "arrivals30dTotal": 24,
       "dailyArrivals": [
@@ -114,7 +114,6 @@
         0,
         1,
         15,
-        0,
         0,
         0,
         0,
@@ -135,9 +134,17 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "latestDrops": [
+        {
+          "title": "MiniGT x Tamiya Sand Scorcher Volkswagen T1 Kaido House 1:64 Diecast Car 316",
+          "price": "£23.99",
+          "url": "https://www.jadlamracingmodels.com/products/minigt-x-tamiya-sand-scorcher-volkswagen-t1-kaido-house-1-64-diecast-car-316",
+          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/mgtkhmg316_1.jpg?v=1797586263",
+          "createdAt": "2026-12-18T09:31:11+00:00"
+        },
         {
           "title": "MiniGT James Bond 007: Spectre Land Rover Defender 110 Crew Cab 1:64 ENG 934",
           "price": "£18.49",
@@ -150,13 +157,6 @@
           "price": "£23.99",
           "url": "https://www.jadlamracingmodels.com/products/minigt-nissan-skyline-gt-r-r34-kaido-house-v2-aero-rs-v1-1-64-diecast-car",
           "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/mgtkhmg329_1.jpg?v=1797586264",
-          "createdAt": "2026-12-18T09:31:11+00:00"
-        },
-        {
-          "title": "MiniGT x Tamiya Sand Scorcher Volkswagen T1 Kaido House 1:64 Diecast Car 316",
-          "price": "£23.99",
-          "url": "https://www.jadlamracingmodels.com/products/minigt-x-tamiya-sand-scorcher-volkswagen-t1-kaido-house-1-64-diecast-car-316",
-          "image": "https://cdn.shopify.com/s/files/1/0865/4992/2129/files/mgtkhmg316_1.jpg?v=1797586263",
           "createdAt": "2026-12-18T09:31:11+00:00"
         },
         {
@@ -189,7 +189,7 @@
       ],
       "status": "live",
       "tracked": 684,
-      "inStock": 376,
+      "inStock": 370,
       "new7d": 77,
       "arrivals30dTotal": 98,
       "dailyArrivals": [
@@ -218,8 +218,8 @@
         0,
         0,
         0,
-        0,
-        56,
+        6,
+        50,
         21,
         0,
         0
@@ -254,11 +254,11 @@
           "createdAt": "2026-12-28T16:09:26+00:00"
         },
         {
-          "title": "Jaguar XKR (LHD) Die Another Day Japanese Blister Packaging 1:64 Scale Diecast Car – MINI GT",
-          "price": "£19.99",
-          "url": "https://diecastmodelcentre.co.uk/products/jaguar-xkr-lhd-die-another-day-japanese-blister-packaging-1-64-scale-diecast-car-mini-gt",
-          "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/Jaguar-XKR-LHD-Die-Another-Day-Japanese-Blister-Packaging-164-Scale-Diecast-Car-MINI-GT-MINI-GT.jpg?v=1798498067",
-          "createdAt": "2026-12-28T16:09:26+00:00"
+          "title": "Hyundai Casper Butter Cream Yellow Pearl (LHD) Korea Exclusive 1:64 Scale Diecast Car – MINI GT",
+          "price": "£15.99",
+          "url": "https://diecastmodelcentre.co.uk/products/hyundai-casper-butter-cream-yellow-pearl-lhd-korea-exclusive-1-64-scale-diecast-car-mini-gt",
+          "image": "https://cdn.shopify.com/s/files/1/0081/4599/3809/files/Hyundai-Casper-Butter-Cream-Yellow-Pearl-LHD-Korea-Exclusive-164-Scale-Diecast-Car-MINI-GT-MINI-GT.jpg?v=1798498065",
+          "createdAt": "2026-12-28T16:09:18+00:00"
         }
       ]
     },
@@ -280,25 +280,25 @@
       "new7d": 0,
       "arrivals30dTotal": 56,
       "dailyArrivals": [
-        4,
-        1,
-        1,
-        8,
+        5,
         0,
+        2,
+        7,
         0,
         0,
         0,
         3,
-        9,
-        1,
-        2,
         4,
+        5,
+        3,
+        3,
+        1,
         0,
-        2,
+        3,
+        3,
         1,
-        4,
-        4,
-        1,
+        5,
+        0,
         0,
         8,
         3,
@@ -363,7 +363,7 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 303,
+      "inStock": 304,
       "new7d": 0,
       "arrivals30dTotal": 0,
       "dailyArrivals": [
@@ -451,17 +451,16 @@
       "status": "live",
       "tracked": 1000,
       "inStock": 990,
-      "new7d": 23,
-      "arrivals30dTotal": 251,
+      "new7d": 22,
+      "arrivals30dTotal": 254,
       "dailyArrivals": [
-        0,
         1,
+        0,
         41,
         0,
         0,
         0,
-        0,
-        28,
+        27,
         9,
         0,
         3,
@@ -471,21 +470,43 @@
         2,
         0,
         2,
-        89,
+        87,
+        3,
+        0,
+        14,
+        20,
+        14,
+        8,
         0,
         0,
-        19,
-        18,
+        0,
+        0,
         15,
         4,
-        0,
-        0,
-        0,
-        2,
-        15,
-        2
+        3
       ],
       "latestDrops": [
+        {
+          "title": "Maisto 1/18 Scale Diecast 36849 - Mercedes CLK-GTR Street Version - Silver",
+          "price": "£76.00",
+          "url": "https://www.rmtoys.co.uk/products/maisto-118-scale-diecast-36849-mercedes-clk-gtr-street-version-silver",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/n04fag1iynd.jpg?v=1754906327",
+          "createdAt": "2026-12-31T11:45:52+00:00"
+        },
+        {
+          "title": "Altaya 1/43 Scale 1724B - Audi Quattro A2 31. Acropolis Rally 1984 #10",
+          "price": "£32.00",
+          "url": "https://www.rmtoys.co.uk/products/altaya-1-43-scale-1724b-audi-quattro-a2-31-acropolis-rally-1984-10",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/gbpfpnmflo2.jpg?v=1738011148",
+          "createdAt": "2026-12-31T08:30:14+00:00"
+        },
+        {
+          "title": "Hachette 1/24 Scale G113U009 - Subaru Impreza S9 WRC Wales 2003 P.Solberg",
+          "price": "£63.00",
+          "url": "https://www.rmtoys.co.uk/products/hachette-1-24-scale-g113u009-subaru-impreza-s9-wrc-wales-2003-p-solberg",
+          "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/i1l0u5svcjb.jpg?v=1738004777",
+          "createdAt": "2026-12-31T08:10:03+00:00"
+        },
         {
           "title": "Solido 1/18 Scale S1803001 - Ford GT40 - #9 24H Le Mans Gulf",
           "price": "£112.00",
@@ -499,27 +520,6 @@
           "url": "https://www.rmtoys.co.uk/products/otto-models-118-scale-resin-ot1145-bmw-30-csl-white",
           "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/2fetebueuxr_2e337b59-7faa-45e6-9f84-76bc793a2920.jpg?v=1770111484",
           "createdAt": "2026-12-30T09:50:57+00:00"
-        },
-        {
-          "title": "Maisto 1/18 Scale Diecast 31464 - 1978 Pontiac Firebird Trans Am - Black",
-          "price": "£81.00",
-          "url": "https://www.rmtoys.co.uk/products/maisto-1-18-scale-diecast-31464-1978-pontiac-firebird-trans-am-black",
-          "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/ypp025mikeb.jpg?v=1738012063",
-          "createdAt": "2026-12-29T17:37:37+00:00"
-        },
-        {
-          "title": "Spark 1/43 Scale Resin S4137 - 1962 MGB Roadster - Green",
-          "price": "£100.00",
-          "url": "https://www.rmtoys.co.uk/products/spark-1-43-scale-resin-s4137-1962-mgb-roadster-green",
-          "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/camwy0h3pmx.jpg?v=1738034077",
-          "createdAt": "2026-12-29T15:33:59+00:00"
-        },
-        {
-          "title": "Model Car Group 1/18 Scale MCG18359 - Ferrari Dino 246 GT - Red",
-          "price": "£105.00",
-          "url": "https://www.rmtoys.co.uk/products/model-car-group-1-18-scale-mcg18359-ferrari-dino-246-gt-red",
-          "image": "https://cdn.shopify.com/s/files/1/1524/5012/files/pegmzlvsqtf.jpg?v=1738006329",
-          "createdAt": "2026-12-29T13:35:47+00:00"
         }
       ]
     },
@@ -544,8 +544,8 @@
         0,
         0,
         0,
-        0,
         3,
+        0,
         3,
         0,
         0,
@@ -557,9 +557,8 @@
         0,
         0,
         0,
-        0,
-        4,
-        0,
+        2,
+        2,
         0,
         3,
         0,
@@ -568,9 +567,10 @@
         0,
         0,
         0,
-        8,
         0,
-        5
+        8,
+        5,
+        0
       ],
       "latestDrops": [
         {
@@ -624,7 +624,7 @@
       ],
       "status": "live",
       "tracked": 275,
-      "inStock": 232,
+      "inStock": 228,
       "new7d": 15,
       "arrivals30dTotal": 51,
       "dailyArrivals": [
@@ -711,22 +711,22 @@
       ],
       "status": "live",
       "tracked": 1000,
-      "inStock": 736,
-      "new7d": 24,
-      "arrivals30dTotal": 169,
+      "inStock": 737,
+      "new7d": 30,
+      "arrivals30dTotal": 175,
       "dailyArrivals": [
         0,
         5,
         54,
         7,
         0,
+        7,
+        8,
+        19,
+        4,
         0,
-        13,
-        20,
         5,
         0,
-        0,
-        5,
         0,
         0,
         0,
@@ -738,49 +738,49 @@
         0,
         0,
         0,
-        6,
-        1,
+        7,
+        0,
         0,
         0,
         0,
         17,
-        0
+        6
       ],
       "latestDrops": [
         {
-          "title": "Tarmac Works 1/64 Aston Martin DBS Superleggera",
-          "price": "£16.95",
-          "url": "https://xscalemodelstore.co.uk/products/tarmac-works-1-64-aston-martin-dbs-superleggera",
-          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4956.jpg?v=1798559645",
-          "createdAt": "2026-12-29T15:53:01+00:00"
+          "title": "Silver Series Hot Wheels 1/64 Toy Story Dodge 77 Van",
+          "price": "£5.95",
+          "url": "https://xscalemodelstore.co.uk/products/silver-series-hot-wheels-1-64-toy-story-dodge-77-van",
+          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4968.jpg?v=1798718695",
+          "createdAt": "2026-12-31T12:04:47+00:00"
         },
         {
-          "title": "Tarmac Works 1/64 Toyota Soarer JZZ30 Vertex",
-          "price": "£17.95",
-          "url": "https://xscalemodelstore.co.uk/products/tarmac-works-1-64-toyota-soarer-jzz30-vertex",
-          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4955.jpg?v=1798559189",
-          "createdAt": "2026-12-29T15:46:20+00:00"
+          "title": "Silver Series Hot Wheels 1/64 Toy Story MST Suzuka",
+          "price": "£5.95",
+          "url": "https://xscalemodelstore.co.uk/products/silver-series-hot-wheels-1-64-toy-story-mst-suzuka",
+          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4967.jpg?v=1798718638",
+          "createdAt": "2026-12-31T12:03:49+00:00"
         },
         {
-          "title": "Tarmac Works 1/64 Porsche 911 GT3 R Nurburgring 24hr 2024",
-          "price": "£28.95",
-          "url": "https://xscalemodelstore.co.uk/products/tarmac-works-1-64-porsche-911-gt3-r-nurburgring-24hr-2024",
-          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4957.jpg?v=1798559130",
-          "createdAt": "2026-12-29T15:45:12+00:00"
+          "title": "Silver Series Hot Wheels 1/64 Toy Story Fandango",
+          "price": "£5.95",
+          "url": "https://xscalemodelstore.co.uk/products/silver-series-hot-wheels-1-64-toy-story-fandango",
+          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4966.jpg?v=1798718600",
+          "createdAt": "2026-12-31T12:03:09+00:00"
         },
         {
-          "title": "Silver Series Hot Wheels 1/64 Audi Full Set of 5",
-          "price": "£25.95",
-          "url": "https://xscalemodelstore.co.uk/products/silver-series-hot-wheels-1-64-audi-full-set-of-5",
-          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4952.jpg?v=1798558825",
-          "createdAt": "2026-12-29T15:40:02+00:00"
+          "title": "Silver Series Hot Wheels 1/64 Toy Story Grand Cross",
+          "price": "£5.95",
+          "url": "https://xscalemodelstore.co.uk/products/silver-series-hot-wheels-1-64-toy-story-grand-cross",
+          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4965.jpg?v=1798718557",
+          "createdAt": "2026-12-31T12:02:29+00:00"
         },
         {
-          "title": "Silver Series Hot Wheels 1/64 J Imports Full Set of 5",
-          "price": "£25.95",
-          "url": "https://xscalemodelstore.co.uk/products/silver-series-hot-wheels-1-64-j-imports-full-set-of-5",
-          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4951.jpg?v=1798558718",
-          "createdAt": "2026-12-29T15:38:18+00:00"
+          "title": "Silver Series Hot Wheels 1/64 Toy Story Volkswagen VW Beetle",
+          "price": "£5.95",
+          "url": "https://xscalemodelstore.co.uk/products/silver-series-hot-wheels-1-64-toy-story-volkswagen-vw-beetle",
+          "image": "https://cdn.shopify.com/s/files/1/1088/2934/4082/files/IMG_4963.jpg?v=1798718505",
+          "createdAt": "2026-12-31T12:01:18+00:00"
         }
       ]
     },
@@ -804,7 +804,6 @@
       "dailyArrivals": [
         0,
         0,
-        0,
         16,
         0,
         0,
@@ -816,11 +815,12 @@
         0,
         0,
         16,
+        0,
         0,
         0,
         12,
-        0,
         8,
+        0,
         0,
         0,
         0,
